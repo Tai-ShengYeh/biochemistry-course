@@ -58,7 +58,7 @@ ITEMS = [
  # tools/draw_w11_base_pairs.py 程式繪製,重跑本腳本不可再覆蓋它。
  # ("w11_dna_helix", "exec-947ca1e2-3532-407c-91df-9d73bb6cdc3f.png", True, [(0.23,.30),(0.23,.64),(0.68,.31),(0.69,.67)], "Base-pair hydrogen bonds repeat along the double helix."),
  ("w12_deltaG", "exec-204e79b5-4166-4c0a-bb69-0b7711a85769.png", True, [(0.17,.45),(0.47,.45),(0.78,.20),(0.73,.66)], "Two reaction-coordinate plots share the same axes."),
- ("w12_atp_cycle", "exec-17af2da5-7e50-4de5-8fbc-6501bfdacfd8.png", True, [(0.48,.28),(0.48,.72),(0.15,.48),(0.82,.48)], "ATP/ADP cycle connects three forms of cellular work."),
+# ("w12_atp_cycle", "exec-17af2da5-7e50-4de5-8fbc-6501bfdacfd8.png", True, [(0.48,.28),(0.48,.72),(0.15,.48),(0.82,.48)], "ATP/ADP cycle connects three forms of cellular work."),
  ("w13_glycolysis", "exec-64981498-bd88-41c0-8a72-017cdb42f9b0.png", True, [(0.39,.16),(0.39,.47),(0.39,.86),(0.82,.51)], "Intermediates after cleavage represent two molecules each."),
  ("w13_fermentation", "exec-2a1079fa-d6f8-4a8f-b73a-1c67f757d259.png", True, [(0.50,.20),(0.25,.54),(0.75,.54),(0.50,.66)], "Pyruvate is repeated at the start of both fermentation branches."),
  ("w14_tca", "exec-7f58e874-7d83-4672-897b-c4aa79fd418c.png", True, [(0.50,.24),(0.76,.50),(0.50,.78),(0.24,.50)], "Oxaloacetate is regenerated each cycle."),

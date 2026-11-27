@@ -225,7 +225,8 @@
         "w12_atp_cycle_labeled.png"
       ],
       "marker_count": 4,
-      "repeated_structures": "ATP/ADP cycle connects three forms of cellular work."
+      "repeated_structures": "ATP/ADP cycle connects three forms of cellular work.",
+      "note": "2026-11-19 下方 ADP 原 AI 圖只畫一個磷酸（其實是 AMP），改由 tools/fix_w12_atp_adp.py 以 ADP 自己的筆觸補成兩個磷酸、+ Pi 右移；標號 ① 改指 ATP 末端磷酸鍵（對應 w18 標圖牆「高能磷酸鍵」）。不再由 build_redrawn_assets 產生。"
     },
     {
       "topic": "w13_glycolysis",
