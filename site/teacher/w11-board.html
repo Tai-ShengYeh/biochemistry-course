@@ -38,7 +38,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 <div><span class="master" id="master">00:00</span> <button class="go" onclick="toggleMaster()" id="mbtn">上課開始</button></div></header>
 <main>
 <div>
-<div class="note">按每段的「開始這段」會啟動該段倒數，右邊 QR 會切到那一段學生要掃的。<b>課前要做</b>：印 <a href="w11-pass-sheet.pdf" target="_blank" rel="noopener">W11 通關單</a>（A4 雙面，一人一張）；查 W10 點名表，記下還沒通關、還沒交訂正的人（第 1 段要補）。<br><b>通關 ③ 還一週課件 W06</b>（W10 沒有要求補做，補做表整張往後挪一週）；W11 課件小遊戲當練習。<b>新規則</b>：寫紙本的時候手機放講台籃子；簽名前隨機抽 2 位用嘴巴說一個術語。W10 板子寫「LingoAct 試用改到 W11」，這份流程<b>沒有排進去</b>；要試的話，可以拿第 75–84 分「標圖②」那段來用。<br><b>學生下課後沒有讀書時間</b>：今天每件事都在教室做完，不出回家作業；連續坐著聽不超過 10 分鐘。</div>
+<div class="note">按每段的「開始這段」會啟動該段倒數，右邊 QR 會切到那一段學生要掃的。<b>課前要做</b>：印 <a href="w11-pass-sheet.pdf" target="_blank" rel="noopener">W11 通關單</a>（A4 雙面，一人一張）；查 W10 點名表，記下還沒通關、還沒交訂正的人（第 1 段要補）。<br><b>通關 ③ 還一週課件 W06</b>（W10 沒有要求補做，補做表整張往後挪一週）；W11 課件小遊戲當練習。<b>新規則</b>：寫紙本的時候手機放講台籃子；簽名前隨機抽 2 位用嘴巴說一個術語。W10 板子寫「LingoAct 試用改到 W11」，這份流程<b>沒有排進去</b>；要試的話，可以拿第 75–84 分「標圖②」那段來用。<br><b>12/3 試用 Edcafe 錄音（只試這一次，不好就回原流程）</b>：第 84–100 分的 ② 改成「每人錄一句」，取代「隨機抽 2 位」。<b>上課前</b>：在 Edcafe 開好一份語音作答，自己用手機錄一句中文「今天的術語是核苷酸，意思是 DNA 的積木」，看轉出來的文字對不對。<b>文字大致對 → 今天用錄音；錯很多、打不開或要學生註冊 → 今天照原流程抽問，不用改通關單</b>（通關單兩種都能用）。
+<div class="edc" style="margin-top:6px">Edcafe 作答連結（貼上後只存在這台電腦）：<input id="edcUrl" type="url" placeholder="https://…" style="width:min(420px,100%);font:inherit;font-size:14px;padding:2px 6px;border:1px solid var(--line);border-radius:6px"> <a id="edcGo" target="_blank" rel="noopener" style="display:none">開啟 ↗</a>　<span class="sub">給學生掃的 QR 請投影 Edcafe 自己的分享 QR</span></div>
+<b>學生下課後沒有讀書時間</b>：今天每件事都在教室做完，不出回家作業；連續坐著聽不超過 10 分鐘。</div>
 <div class="part">第一節　核苷酸：DNA 的積木</div>
 <section class="blk" id="b1" data-min="5" data-qr="w10">
   <div class="hd">
@@ -111,7 +113,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
     <div class="ttl"><h2>公布通關卡</h2><div class="sub">先講怎樣可以早點走</div></div>
     <div class="timer"><span class="clock">05:00</span><button class="go" onclick="startBlock('b8')">開始這段</button></div>
   </div>
-  <div class="show"><div class="showt">投影：今日通關卡（三格都打勾就收書包）</div><div class="cards"><div class="card"><div class="ck">① 互補股</div><div class="cv">第 65–75 分的三題寫完（手機在籃子），給老師看 ✓</div></div><div class="card"><div class="ck">② 離場卡</div><div class="cv">手機在籃子寫 → 可能被抽問說一個術語 → 老師簽名</div></div><div class="card"><div class="ck">③ 還一週課件 W06</div><div class="cv">拿回手機 → 填「學號 姓名」→ W06 完成 3 個以上小遊戲 → 給老師看</div></div><div class="card"><div class="ck">時間</div><div class="cv">離場卡 3＋課件 3 個遊戲約 6 ≈ 9 分鐘；84 分開始，快的約 93 分能走</div></div></div></div>
+  <div class="show"><div class="showt">投影：今日通關卡（三格都打勾就收書包）</div><div class="cards"><div class="card"><div class="ck">① 互補股</div><div class="cv">第 65–75 分的三題寫完（手機在籃子），給老師看 ✓</div></div><div class="card"><div class="ck">② 離場卡＋說一句</div><div class="cv">手機在籃子寫 → 老師簽名 → 拿手機錄一句「今天的術語是＿＿，意思是＿＿」給老師看已送出（今天不錄的話：可能被抽問說一個術語）</div></div><div class="card"><div class="ck">③ 還一週課件 W06</div><div class="cv">拿回手機 → 填「學號 姓名」→ W06 完成 3 個以上小遊戲 → 給老師看</div></div><div class="card"><div class="ck">時間</div><div class="cv">離場卡 3＋課件 3 個遊戲約 6 ≈ 9 分鐘；84 分開始，快的約 93 分能走</div></div></div></div>
   <ol class="steps"><li>投影通關卡，講清楚：<b>三格打勾就可以先走</b>，最晚照表定時間下課</li><li>提醒：課件這週做 <b>W11</b>，不是 W10</li></ol>
 </section>
 <section class="blk" id="b9" data-min="10" data-qr="page">
@@ -148,7 +150,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
     <div class="ttl"><h2>通關：離場卡 → 還一週課件 W06 → 下課</h2><div class="sub">先紙本（手機在籃子）→ 老師簽名 → 拿手機做 W06</div></div>
     <div class="timer"><span class="clock">16:00</span><button class="go" onclick="startBlock('b12')">開始這段</button></div>
   </div>
-  <ol class="steps"><li><b>手機在籃子</b>，寫通關單背面的離場卡 ②：今天的一個術語（中文｜越南語｜英文）＋「今天最難的是＿＿＿（Hôm nay khó nhất là ＿＿＿）」</li><li>寫完舉手 → <b>隨機抽 2 位</b>用嘴巴說出離場卡上的術語是什麼意思（中文、越南文都可以）→ 說得出來就簽名，說不出來就和老師一起看課程頁再說一次 → 簽名後去籃子拿手機</li><li>掃 QR 開 <b>W06 酵素（一）課件</b> → 第一次會問姓名，<b>填「學號 姓名」</b>（填錯點 👤 可以改）</li><li>完成 <b>3 個以上</b>小遊戲 → 手機給老師看：上方「完成遊戲 3/5 以上」＋👤 姓名 → 老師在點名表打勾 → <b>整張通關單交回</b> → 下課</li><li>5/5 全部做完加平時分；先走的可以留下來幫一位同學，他也通關就加平時分</li><li>頁面顯示 📴（沒上傳）也沒關係，老師看過畫面、打勾就算</li><li>表定下課時間到還沒通關的照常下課，W12 開場 5 分鐘補完；最常出現的「最難」記在下面備註</li></ol>
+  <ol class="steps"><li><b>手機在籃子</b>，寫通關單背面的離場卡 ②：今天的一個術語（中文｜越南語｜英文）＋「今天最難的是＿＿＿（Hôm nay khó nhất là ＿＿＿）」</li><li>寫完舉手 → 老師看過離場卡、在 ② 簽名 → 去籃子拿手機</li><li><b>【用 Edcafe 時】</b>拿到手機先開 Edcafe 錄一句：「今天的術語是＿＿，意思是＿＿。」（Thuật ngữ hôm nay là ＿＿, nghĩa là ＿＿）中文說不出來，後半句可以說越南文 → 手機給老師看「已送出」→ 老師在通關單 ② 勾「錄音交了」<br><b>改回原流程的時機</b>：前 3 位學生 2 分鐘內交不出去（打不開、要註冊、錄不了），就全班改回原流程，不要硬撐</li><li><b>【原流程／不用 Edcafe 時】</b>簽名前<b>隨機抽 2 位</b>用嘴巴說出離場卡上的術語是什麼意思（中文、越南文都可以）→ 說得出來就勾「被抽問說出來了」，說不出來就和老師一起看課程頁再說一次</li><li>掃 QR 開 <b>W06 酵素（一）課件</b> → 第一次會問姓名，<b>填「學號 姓名」</b>（填錯點 👤 可以改）</li><li>完成 <b>3 個以上</b>小遊戲 → 手機給老師看：上方「完成遊戲 3/5 以上」＋👤 姓名 → 老師在點名表打勾 → <b>整張通關單交回</b> → 下課</li><li>5/5 全部做完加平時分；先走的可以留下來幫一位同學，他也通關就加平時分</li><li>頁面顯示 📴（沒上傳）也沒關係，老師看過畫面、打勾就算</li><li>表定下課時間到還沒通關的照常下課，W12 開場 5 分鐘補完；最常出現的「最難」記在下面備註</li><li>錄音每人約多 1 分鐘，會壓到 ③ 的時間；課後抽 3 個人的錄音，對照轉出來的文字，記在下面備註：「轉文字準／不準」，決定下週還要不要用</li></ol>
   <div class="links"><a class="lnk" target="_blank" rel="noopener" href="https://tai-shengyeh.github.io/biochemistry-course/vi-a2/lessons/w06.html">W06 課件（學生） ↗</a><a class="lnk" target="_blank" rel="noopener" href="https://tai-shengyeh.github.io/biochemistry-course/vi-a2/lessons/w11.html">W11 課件（練習） ↗</a><a class="lnk" target="_blank" rel="noopener" href="https://tai-shengyeh.github.io/biochemistry-course/teacher/dashboard.html">教師儀表板（課後核對） ↗</a></div>
 </section>
 
@@ -176,6 +178,9 @@ function cnt(){document.getElementById('cnt').textContent=Object.values(st.prese
 st.tally=st.tally||{};
 function deltas(){const a=parseInt(st.tally.p1),b=parseInt(st.tally.p2);document.getElementById('pd').textContent=(isNaN(a)||isNaN(b))?'':(a+' → '+b+' 人');}
 document.querySelectorAll('.tin').forEach(el=>{el.value=st.tally[el.dataset.k]||'';el.oninput=()=>{st.tally[el.dataset.k]=el.value;save();deltas();};});deltas();
+const edc=document.getElementById('edcUrl'),edcGo=document.getElementById('edcGo');
+function edcShow(){const u=(st.edcafe||'').trim();edc.value=u;edcGo.style.display=/^https?:\/\//.test(u)?'inline':'none';edcGo.href=u||'#';}
+edc.oninput=()=>{st.edcafe=edc.value.trim();save();edcGo.style.display=/^https?:\/\//.test(st.edcafe)?'inline':'none';edcGo.href=st.edcafe||'#';};edcShow();
 const memo=document.getElementById('memo');memo.value=st.memo||'';memo.oninput=()=>{st.memo=memo.value;save();};
 let mStart=st.mStart||null;const mEl=document.getElementById('master'),mBtn=document.getElementById('mbtn');
 function toggleMaster(){ if(mStart){mStart=null;mBtn.textContent='上課開始';mEl.textContent='00:00';} else {mStart=Date.now();mBtn.textContent='重設';} st.mStart=mStart;save(); }
