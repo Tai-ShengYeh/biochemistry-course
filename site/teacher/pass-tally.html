@@ -63,8 +63,7 @@ const KEY='bio_pass_tally';
 const WEEKS=[
  {id:'w10',label:'W10 脂質與細胞膜',gates:[{k:'g1',t:'① 訂正'},{k:'g2',t:'② 離場卡'},{k:'g3',t:'③ 課件 W06',na:true}]},
  {id:'w11',label:'W11 核苷酸與核酸',gates:[{k:'g1',t:'① 互補股三題'},{k:'g2',t:'② 離場卡＋抽問'},{k:'g3',t:'③ 課件 W06'}]},
- {id:'w12',label:'W12 自由能與 ATP',gates:[{k:'g1',t:'① 能量耦合三題'},{k:'g2',t:'② 離場卡＋抽問'},{k:'g3',t:'③ 課件 W07'}]},
- {id:'w13',label:'W13 糖解作用與發酵',gates:[{k:'g1',t:'① 糖解能量帳'},{k:'g2',t:'② 離場卡＋抽問'},{k:'g3',t:'③ 課件 W08'}]},
+ {id:'w12-13',tab:'W12＋13',label:'W12＋13 能量、ATP 與糖解',gates:[{k:'g1',t:'① 能量耦合'},{k:'g2',t:'② 糖解能量帳'},{k:'g3',t:'③ 離場卡＋抽問'}]},
  {id:'w14',label:'W14 檸檬酸循環',gates:[{k:'g1',t:'① 檸檬酸循環帳'},{k:'g2',t:'② 離場卡＋抽問'},{k:'g3',t:'③ 課件 W05'}]},
  {id:'w15',label:'W15 氧化磷酸化',gates:[{k:'g1',t:'① 電子路線與總帳'},{k:'g2',t:'② 離場卡＋抽問'},{k:'g3',t:'③ 課件 W04'}]},
  {id:'w16',label:'W16 脂肪酸與胺基酸代謝',gates:[{k:'g1',t:'① 計算與判斷'},{k:'g2',t:'② 離場卡＋抽問'},{k:'g3',t:'③ 課件 W03'}]}
@@ -81,9 +80,11 @@ if(!st.rows){st.rows=[];for(let i=0;i<11;i++)st.rows.push({name:'',c:{}});}
   save();
 })();
 st.memo=st.memo||{};
+const qw=new URLSearchParams(location.search).get('week');
+if(qw&&WEEKS.some(w=>w.id===qw))st.sel=qw;
 if(!WEEKS.some(w=>w.id===st.sel))st.sel='w10';
 const tabs=document.getElementById('tabs');
-tabs.innerHTML=WEEKS.map(w=>`<button data-w="${w.id}">${w.id.toUpperCase()}</button>`).join('');
+tabs.innerHTML=WEEKS.map(w=>`<button data-w="${w.id}">${w.tab||w.id.toUpperCase()}</button>`).join('');
 tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.sel=b.dataset.w;save();render();});
 const memo=document.getElementById('memo');memo.oninput=()=>{st.memo[st.sel]=memo.value;save();};
 
@@ -92,7 +93,7 @@ function render(){
   const SEL=WEEKS.filter(w=>w.id===st.sel);
   tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w===st.sel));
   document.getElementById('wkt').textContent=SEL[0].label;
-  document.getElementById('memot').textContent=st.sel.toUpperCase()+' 離場卡上最常寫的「今天最難的是」';
+  document.getElementById('memot').textContent=(SEL[0].tab||st.sel.toUpperCase())+' 離場卡上最常寫的「今天最難的是」';
   memo.value=st.memo[st.sel]||'';
   let h='<tr><th>學生</th>';
   SEL.forEach(w=>w.gates.forEach(g=>h+=`<th>${g.t}${g.na?'<br><span class="sub">沒執行</span>':''}</th>`));
@@ -165,7 +166,7 @@ function stats(){
 document.getElementById('addrow').onclick=()=>{st.rows.push({name:'',c:{}});save();render();};
 document.getElementById('clear').onclick=()=>{if(confirm('清空這頁的全部紀錄？這個動作不能復原。')){localStorage.removeItem(KEY);location.reload();}};
 document.getElementById('csv').onclick=()=>{
-  const cols=[];WEEKS.forEach(w=>w.gates.filter(g=>!g.na).forEach(g=>cols.push({k:w.id+g.k,t:w.id.toUpperCase()+' '+g.t})));
+  const cols=[];WEEKS.forEach(w=>w.gates.filter(g=>!g.na).forEach(g=>cols.push({k:w.id+g.k,t:(w.tab||w.id.toUpperCase())+' '+g.t})));
   const lab={'':'','ok':'當堂','mk':'補完','no':'沒完成','ab':'缺席'};
   const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
   let out=['學生',...cols.map(c=>c.t)].map(q).join(',')+'\n';
