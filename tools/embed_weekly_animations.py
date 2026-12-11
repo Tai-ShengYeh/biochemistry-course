@@ -13,6 +13,8 @@ def media(w,base):
 <p><a href="{path}" target="_blank" rel="noopener">另開實驗室 ↗</a></p></div>'''
 for w in WEEKS:
     if w==2:continue
+    # Weeks with a redesigned ledger-lab.html keep their hand-edited lab slide (see docs/w13-improvements.md).
+    if (SITE/f'assets/animations/w{w:02}/ledger-lab.html').exists():continue
     p=SITE/f'vi-a2/w{w:02}.html';s=p.read_text(encoding='utf-8')
     path=f'../assets/animations/w{w:02}/simulation.html'
     replacement=f'''<section class="animation-slide learning-lab-slide" id="animation">
