@@ -281,7 +281,7 @@ const ro=new ResizeObserver(draw);ro.observe(svg);
 $('copy').onclick=()=>{navigator.clipboard.writeText($('logT').value).then(()=>{$('copyMsg').textContent='已複製。'}).catch(()=>{$('logT').select();$('copyMsg').textContent='無法自動複製，已選取文字，請按 Ctrl+C。'})};
 $('clear').onclick=()=>{log=[];try{localStorage.removeItem('glycoLog')}catch(e){}showLog();$('copyMsg').textContent='已清除。'};
 $('back13').onclick=()=>{let inSlides=false;try{inSlides=window.parent!==window&&/\/vi-a2\/w13\.html$/.test(window.parent.location.pathname)}catch(e){}
- if(inSlides)window.parent.postMessage({type:'learning-lab-return',week:13},window.location.origin);else window.top.location.href=new URL('../../vi-a2/w13.html#/learning-return',window.location.href).href};
+ if(inSlides)window.parent.postMessage({type:'learning-lab-return',week:13},window.location.origin);else window.top.location.href=new URL('../../vi-a2/w13.html#/handwrite',window.location.href).href};
 window.addEventListener('message',e=>{if(e.origin!==window.location.origin||e.data?.type!=='learning-lab-pause'||!timer)return;
  clearInterval(timer);timer=null;$('fig').classList.remove('running');$('go').disabled=false;$('go').textContent='開始實驗（10 秒）';
  $('result').className='result';$('result').textContent='離開頁面時實驗已暫停，請重新按「開始實驗」。'});

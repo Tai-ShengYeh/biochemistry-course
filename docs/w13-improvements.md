@@ -16,7 +16,7 @@
 ## 重跑工具前要注意
 
 - `tools/build_learning_labs.cjs` 只會重寫 `w13/simulation.html`（舊版），不會動 `ledger-lab.html`。
-- `tools/embed_weekly_animations.py` 會把投影片 `#/animation` 的 iframe 改回 `simulation.html`，重跑後要再改回 `ledger-lab.html`。
+- `tools/embed_weekly_animations.py` 現在會跳過有 `ledger-lab.html` 的週次，第 13 週的實驗頁不會被改回 `simulation.html`。
 - `tools/integrate_handwrite.py` 會用原始素材包覆蓋 `site/handwrite/`，本週播放器的修改會被蓋掉；若要保留，請同步改原始素材或改工具。
 - `tools/build_redrawn_assets*.py` 的清單沒有 w13_glycolysis；請用 `python -X utf8 tools/draw_w13_glycolysis.py` 重畫。
 
@@ -29,3 +29,17 @@
 5. 中文用全形標點；越南語行保留半形。
 6. 頁碼、按鈕不互相遮住；手機寬度可操作；按鈕在按下後看得出狀態。
 7. 打開瀏覽器主控台，沒有錯誤訊息。
+
+## 手寫動畫的位置（2026-12-11）
+
+照「預測 → 操作 → 解釋」的順序，把手寫動畫從投影片最後一頁搬進課程中間：
+
+| 位置 | 內容 |
+|---|---|
+| 互動實驗（`#/animation`）之後的 `#/handwrite` | 第 1、2 章：位置與兩期、ATP 與 NADH 帳（解釋剛做的實驗） |
+| 「三個調控點」頁（`#/regulation`） | 第 3 章連結 |
+| 「發酵的目的」頁（`#/fermentation`） | 第 4 章連結 |
+
+- 實驗頁的「回本週課程」與實驗室內的返回按鈕都改到 `#/handwrite`（`learning-lab-route.js` 讀 `data-return-to`，其他週不受影響）。
+- 第 3、4 章播放器的「回本週投影片」回到對應的那一頁。
+- `tools/integrate_handwrite.py` 的 `PLACEMENT` 記下這個位置，重跑時會放回同樣的地方；其他週仍放在最後一頁。
