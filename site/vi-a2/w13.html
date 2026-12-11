@@ -10,10 +10,30 @@
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
 <style>
-.explainer-video-frame{position:relative;width:800px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
+.explainer-video-frame{position:relative;width:700px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
 .reveal .explainer-video-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;}
 .reveal .explainer-video-task{font-size:.74em;}
 .reveal .explainer-video-link{font-size:.65em;text-align:center;}
+/* 練習互動（W13） */
+.reveal .slide-number{right:auto;left:12px;bottom:10px}
+.reveal .w13-task{font-size:.62em;margin:.2em 0 .3em}
+.reveal .w13-order button,.reveal .w13-q button,.reveal .w13-btn{font:inherit;font-size:.62em;padding:.35em .8em;margin:.15em;border:2px solid #2e7d8a;border-radius:10px;background:#fff;color:#163C49;cursor:pointer;min-height:44px}
+.reveal .w13-order button span{display:block;font-size:.7em;color:#5a6b72}
+.reveal .w13-order button:disabled{opacity:.35;cursor:default}
+.reveal .w13-btn{background:#2e7d8a;color:#fff}.reveal .w13-btn.ghost{background:#fff;color:#2e7d8a}
+.reveal .w13-pool,.reveal .w13-seq{display:flex;flex-wrap:wrap;justify-content:center;gap:.2em;min-height:2.2em}
+.reveal .w13-seq{border:2px dashed #9AAEB5;border-radius:12px;padding:.2em;margin:.2em auto;max-width:900px;font-size:.7em;align-items:center}
+.reveal .w13-seq b{background:#e8f3f5;border-radius:8px;padding:.15em .6em}
+.reveal .w13-seq i{color:#9AAEB5;font-style:normal}
+.reveal .w13-fb{font-size:.6em;font-weight:700}
+.reveal .w13-fb.ok{color:#16865a}.reveal .w13-fb.no{color:#c8382f}
+.reveal .w13-qs{display:grid;gap:.1em;margin-top:.3em}.reveal .w13-qs .w13-q{font-size:.95em}
+.reveal .w13-q b{font-size:.68em}
+.reveal .w13-q button.right{background:#e3f4ec;border-color:#16865a}.reveal .w13-q button.wrong{background:#fbe5e3;border-color:#c8382f}
+.reveal .w13-ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reveal .w13-ox .card{margin:0;padding:.4em .7em}.reveal .w13-ox .card p{margin:.15em 0}
+.reveal .w13-vq{font-size:.62em;text-align:center;margin:.1em 0}
+.reveal .w13-vq input{width:3.2em;font:inherit;padding:.2em;border:2px solid #2e7d8a;border-radius:8px;text-align:center}
 </style>
 </head>
 <body>
@@ -31,22 +51,22 @@
 <p class="vi">Bắt đầu chương năng lượng</p>
 </div>
 <div class="banner">
-<b>第 12 週的工具,今天全用上。</b>
+<b>第 12 週的工具，今天全用上。</b>
 <span class="vi">Công cụ tuần 12, hôm nay dùng hết.</span>
 </div>
-<p>ATP、氧化還原、能量耦合。今天燒第一個燃料:葡萄糖。</p>
+<p>ATP、氧化還原、能量耦合。今天燒第一個燃料：葡萄糖。</p>
 <div class="cards">
 <div class="card a">
 <h4>🔗 今天會用到的舊知識</h4>
-<p>ΔG決定反應方向(第 12 週)。</p>
-<p>回饋抑制調控酵素(第 7 週)。</p>
+<p>ΔG決定反應方向（第 12 週）。</p>
+<p>回饋抑制調控酵素（第 7 週）。</p>
 <p class="vi">Kiến thức cũ dùng hôm nay</p>
 </div>
 </div>
 <aside class="notes">
-指令:請看關鍵句。
-白板:今天燒第一個燃料,葡萄糖。
-提問:今天要燒什麼燃料?
+指令：請看關鍵句。
+白板：今天燒第一個燃料，葡萄糖。
+提問：今天要燒什麼燃料？
 </aside>
 </section>
 <section>
@@ -105,45 +125,45 @@
 </tr>
 </table>
 <aside class="notes">
-指令:跟我唸。
-白板:先看詞,不用背。
-提問:丙酮酸怎麼說?
+指令：跟我唸。
+白板：先看詞，不用背。
+提問：丙酮酸怎麼說？
 </aside>
 </section>
 <section class="animation-slide learning-lab-slide" id="animation">
-<iframe class="learning-frame" data-week="13" src="../assets/animations/w13/simulation.html" title="W13 六幕互動實驗室"></iframe>
-<p class="learning-open"><a href="../assets/animations/w13/simulation.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="#/learning-return">回本週課程 →</a></p>
-<aside class="notes">每幕一個觀看任務。先預測，再觀察、解釋與應用；答錯可重試。模型範圍見實驗室說明。</aside></section>
+<iframe class="learning-frame" data-week="13" src="../assets/animations/w13/ledger-lab.html" title="W13 糖解帳本實驗室"></iframe>
+<p class="learning-open"><a href="../assets/animations/w13/ledger-lab.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="../assets/animations/w13/simulation.html" target="_blank" rel="noopener">舊版六幕動畫 ↗</a> · <a href="#/learning-return">回本週課程 →</a></p>
+<aside class="notes">三個情境（衝刺的肌肉、紅血球、酵母麵團）。學生先預測，才能開始實驗；自己調氧氣、丙酮酸去路、葡萄糖供應與 ATP 需求。看 NAD⁺ 庫存用完時糖解會停。回饋針對常見迷思；完成後有一題應用題。作答紀錄存在學生裝置，可複製貼到表單。</aside></section>
 
 <section id="learning-return">
 <div class="hd">
-<h2>糖解:十步驟,分兩期</h2>
+<h2>糖解：十步驟，分兩期</h2>
 <p class="vi">10 bước, 2 giai đoạn</p>
 </div>
 <img class="r-stretch" src="../assets/figures/w13_glycolysis.jpg" alt="糖解十步驟：投資期與收穫期 / 10 bước đường phân: giai đoạn đầu tư và giai đoạn thu hồi">
-<p>投資期(前5步):花掉 2 ATP。   |    收穫期(後5步):做 4 ATP + 2 NADH。</p>
+<p>投資期（前5步）：花掉 2 ATP。   |    收穫期（後5步）：做 4 ATP + 2 NADH。</p>
 <p class="vi">GĐ đầu tư (5 bước đầu): tốn 2 ATP. | GĐ thu hồi (5 bước sau): tạo 4 ATP + 2 NADH.</p>
 <aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:投資期花2ATP,收穫期做4ATP。
-提問:投資期花幾個ATP?
+指令：請看圖。問：這是什麼？
+白板：投資期花2ATP，收穫期做4ATP。
+提問：投資期花幾個ATP？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>淨產能:別忘記 ×2</h2>
+<h2>淨產能：別忘記 ×2</h2>
 <p class="vi">Đừng quên nhân đôi</p>
 </div>
 <div class="wrong"><b>六碳裂成兩個三碳 → 收穫期每步 ×2。</b></div>
 <div class="banner">
-<b>淨:產 4 − 花 2 = 2 ATP + 2 NADH。</b>
+<b>淨：產 4 − 花 2 = 2 ATP + 2 NADH。</b>
 <span class="vi">Ròng: 4 − 2 = 2 ATP + 2 NADH.</span>
 </div>
-<p>忘記 ×2 是最常見的錯。做出的是 4,不是 2。</p>
+<p>忘記 ×2 是最常見的錯。做出的是 4，不是 2。</p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:淨產2個ATP,2個NADH。
-提問:淨產幾個ATP?
+指令：請看關鍵句。
+白板：淨產2個ATP，2個NADH。
+提問：淨產幾個ATP？
 </aside>
 </section>
 <section>
@@ -173,12 +193,12 @@
 <td>最後一步</td>
 </tr>
 </table>
-<p style="color:var(--accent);font-weight:700">PFK-1:ATP 多就抑制它。能量夠了不用再燒糖。這是第 7 週的回饋抑制。</p>
+<p style="color:var(--accent);font-weight:700">PFK-1：ATP 多就抑制它。能量夠了不用再燒糖。這是第 7 週的回饋抑制。</p>
 <p class="vi">PFK-1: nhiều ATP thì bị ức chế. Đủ năng lượng thì không cần đốt đường nữa.</p>
 <aside class="notes">
-指令:跟我唸。
-白板:己糖激酶、PFK-1、丙酮酸激酶。
-提問:哪一步是最重要的閥門?
+指令：跟我唸。
+白板：己糖激酶、PFK-1、丙酮酸激酶。
+提問：哪一步是最重要的閥門？
 </aside>
 </section>
 <section>
@@ -193,26 +213,26 @@
 <p class="vi">Có O₂ → acetyl-CoA</p>
 </div>
 <div class="card a">
-<h4>缺氧(動物)</h4>
+<h4>缺氧（動物）</h4>
 <p>→ 乳酸。</p>
 <p class="vi">Thiếu O₂ → lactate</p>
 </div>
 <div class="card ">
-<h4>缺氧(酵母)</h4>
+<h4>缺氧（酵母）</h4>
 <p>→ 乙醇 + CO₂。</p>
 <p class="vi">→ ethanol + CO₂</p>
 </div>
 </div>
 <img class="r-stretch" src="../assets/figures/w13_fermentation.jpg" alt="丙酮酸的三條路：乳酸與乙醇發酵 / 3 con đường của pyruvate: lên men lactate và ethanol">
 <aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:有氧變乙醯CoA,缺氧變乳酸。
-提問:缺氧時丙酮酸變成什麼?
+指令：請看圖。問：這是什麼？
+白板：有氧變乙醯CoA，缺氧變乳酸。
+提問：缺氧時丙酮酸變成什麼？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>發酵的目的:再生 NAD⁺</h2>
+<h2>發酵的目的：再生 NAD⁺</h2>
 <p class="vi">Mục đích: tái tạo NAD⁺</p>
 </div>
 <div class="banner">
@@ -234,9 +254,9 @@
 </div>
 <p style="color:var(--accent);font-weight:700">乳酸發酵不產 CO₂。酒精發酵才產。所以麵包會膨脹。</p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:發酵是為了再生NAD⁺。
-提問:發酵是為了產能嗎?
+指令：請看關鍵句。
+白板：發酵是為了再生NAD⁺。
+提問：發酵是為了產能嗎？
 </aside>
 </section>
 <section>
@@ -246,25 +266,27 @@
 </div>
 <div class="cards c3">
 <div class="card s">
-<h4>運動後痠</h4>
-<p>乳酸堆積。缺氧靠發酵。</p>
-<p class="vi">Đau cơ: lactate</p>
+<h4>激烈運動</h4>
+<p>氧氣不夠，肌肉做乳酸。</p>
+<p>隔天痠痛不是乳酸。</p>
+<p class="vi">Thiếu O₂ → cơ tạo lactate. Đau cơ hôm sau không do lactate.</p>
 </div>
 <div class="card ">
 <h4>紅血球</h4>
-<p>沒有粒線體,只能糖解。</p>
+<p>沒有粒線體，只能糖解。</p>
 <p class="vi">Hồng cầu: chỉ đường phân</p>
 </div>
 <div class="card a">
 <h4>癌細胞</h4>
-<p>偏好糖解(Warburg)。</p>
+<p>偏好糖解（Warburg）。</p>
 <p class="vi">Ung thư: hiệu ứng Warburg</p>
 </div>
 </div>
 <aside class="notes">
-指令:請看關鍵句。
-白板:紅血球只能糖解。
-提問:紅血球為什麼只能糖解?
+指令：請看關鍵句。
+白板：紅血球只能糖解。
+提問：紅血球為什麼只能糖解？
+補充：乳酸在運動後一小時內大多被清掉；隔天的延遲性肌肉痠痛（DOMS）主要和肌肉微小損傷與發炎有關，不是乳酸堆積。手寫動畫第 4 章與解說影片也是這個說法。
 </aside>
 </section>
 <section class="explainer-video-slide" id="explainer-video">
@@ -273,6 +295,7 @@
 <p class="vi">Video ôn tập: Đường phân · 中文／Tiếng Việt</p>
 </div>
 <p class="explainer-video-task">觀看任務：糖解淨產幾個 ATP？為什麼要乘以二？</p>
+<div class="w13-vq" data-answer="2"><label>看完寫答案：淨得 <input type="number" min="0" max="10" inputmode="numeric" aria-label="淨得幾個 ATP"> 個 ATP <span class="vi">Ròng mấy ATP?</span></label> <button type="button" class="w13-btn" data-act="vcheck">核對</button> <span class="w13-fb" role="status"></span></div>
 <div class="explainer-video-frame">
 <video controls playsinline preload="none" poster="../assets/videos/w13-glycolysis-explainer-poster.jpg" data-src="../assets/videos/w13-glycolysis-explainer.mp4" title="糖解作用｜中越雙語解說動畫"></video>
 </div>
@@ -285,63 +308,42 @@
 </section>
 <section>
 <div class="hd">
-<h2>練習:流程排序</h2>
+<h2>練習：流程排序</h2>
 <p class="vi">Bài tập: Sắp xếp</p>
 </div>
-<div class="flow">
-<div class="step"><b>葡萄糖</b><span>→ · Glucose</span></div>
-<div class="arw">→</div>
-<div class="step"><b>投資期</b><span>→ · Đầu tư</span></div>
-<div class="arw">→</div>
-<div class="step"><b>收穫期</b><span>→ · Thu hồi</span></div>
-<div class="arw">→</div>
-<div class="step"><b>丙酮酸</b><span>Pyruvate</span></div>
+<div class="w13-order">
+<p class="w13-task">按順序點四張卡。<span class="vi">Bấm 4 thẻ theo đúng thứ tự.</span></p>
+<div class="w13-pool"><button type="button" data-v="收穫期">收穫期<span>Thu hồi</span></button><button type="button" data-v="丙酮酸">丙酮酸<span>Pyruvate</span></button><button type="button" data-v="葡萄糖">葡萄糖<span>Glucose</span></button><button type="button" data-v="投資期">投資期<span>Đầu tư</span></button></div>
+<div class="w13-seq" aria-live="polite"></div>
+<p><button type="button" class="w13-btn" data-act="ocheck">核對 Kiểm tra</button> <button type="button" class="w13-btn ghost" data-act="oreset">重來 Làm lại</button> <span class="w13-fb" role="status"></span></p>
 </div>
-<p style="color:var(--accent);font-weight:700">哪一期花 ATP?哪一期賺 ATP? Giai đoạn nào tốn / thu ATP?</p>
+<div class="w13-qs">
+<div class="w13-q" data-answer="投資期"><b>哪一期花 ATP？</b> <span class="vi">GĐ nào tốn ATP?</span> <button type="button" data-v="投資期">投資期</button><button type="button" data-v="收穫期">收穫期</button> <span class="w13-fb" role="status"></span></div>
+<div class="w13-q" data-answer="收穫期"><b>哪一期賺 ATP？</b> <span class="vi">GĐ nào thu ATP?</span> <button type="button" data-v="投資期">投資期</button><button type="button" data-v="收穫期">收穫期</button> <span class="w13-fb" role="status"></span></div>
+</div>
 <aside class="notes">
-指令:葡萄糖 變成 丙酮酸,請說一次。
-白板:投資期花ATP,收穫期賺ATP。
-提問:哪一期花ATP?
+指令：葡萄糖 變成 丙酮酸，請說一次。
+白板：投資期花ATP，收穫期賺ATP。
+提問：哪一期花ATP？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>練習:對或錯</h2>
+<h2>練習：對或錯</h2>
 <p class="vi">Bài tập: Đúng hay sai</p>
 </div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>糖解淨產 4 個 ATP。</p>
-<p class="vi">Đường phân tạo ròng 4 ATP.</p>
+<p class="w13-task">每題按 O 或 X，馬上看回饋。<span class="vi">Bấm O hoặc X.</span></p>
+<div class="w13-ox">
+<div class="card w13-q" data-answer="X" data-ok="對！生成 4 個，花掉 2 個，淨得 2 個 ATP。" data-no="小心：4 是生成的數。4 − 2 = 2，淨得 2 個。"><p>糖解淨產 4 個 ATP。</p><p class="vi">Đường phân tạo ròng 4 ATP.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w13-fb" role="status"></p></div>
+<div class="card w13-q" data-answer="O" data-ok="對！PFK-1 是最重要的閥門，ATP 多時被抑制。" data-no="PFK-1 是第 3 步，是最重要的調控點。"><p>PFK-1 是重要的調控點。</p><p class="vi">PFK-1 là điểm điều hòa quan trọng.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w13-fb" role="status"></p></div>
+<div class="card w13-q" data-answer="O" data-ok="對！發酵把 NADH 變回 NAD⁺，糖解才能繼續。" data-no="發酵不另外做 ATP。它的目的是把 NADH 變回 NAD⁺。"><p>發酵的目的是再生 NAD⁺。</p><p class="vi">Mục đích lên men là tái tạo NAD⁺.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w13-fb" role="status"></p></div>
+<div class="card w13-q" data-answer="X" data-ok="對！乳酸發酵沒有 CO₂，酒精發酵才有。" data-no="乳酸發酵沒有 CO₂。麵包膨脹靠酵母的酒精發酵。"><p>乳酸發酵會產生 CO₂。</p><p class="vi">Lên men lactate tạo ra CO₂.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w13-fb" role="status"></p></div>
 </div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>PFK-1 是重要的調控點。</p>
-<p class="vi">PFK-1 là điểm điều hòa quan trọng.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>發酵的目的是再生 NAD⁺。</p>
-<p class="vi">Mục đích lên men là tái tạo NAD⁺.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>乳酸發酵會產生 CO₂。</p>
-<p class="vi">Lên men lactate tạo ra CO₂.</p>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">想一想:激烈運動,為何產乳酸?</p>
+<p style="color:var(--accent);font-weight:700">想一想：激烈運動，為何產乳酸？</p>
 <aside class="notes">
-指令:請作答/兩人一組。
-白板:對或錯,請選一個。
-提問:糖解淨產幾個ATP?
+指令：請作答/兩人一組。
+白板：對或錯，請選一個。
+提問：糖解淨產幾個ATP？
 </aside>
 </section>
 <section data-background-color="#163C49">
@@ -350,11 +352,11 @@
     <h1 style="font-size:1.6em">檸檬酸循環</h1>
     <p class="vi" style="font-size:.75em">Chu trình acid citric</p>
     <div style="margin-top:.8em;font-size:.72em;line-height:1.55">
-      <p style="color:#fff;margin:0">▶ 課前:看詞彙表第 14 週(16 個詞)</p>
+      <p style="color:#fff;margin:0">▶ 課前：看詞彙表第 14 週（16 個詞）</p>
       <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Xem trước 16 từ của tuần 14</p>
-      <p style="color:#fff;margin:0">▶ 小測:下週前 10 分鐘,考今天的詞</p>
+      <p style="color:#fff;margin:0">▶ 小測：下週前 10 分鐘，考今天的詞</p>
       <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Kiểm tra 5 câu</p>
-      <p style="color:#fff;margin:0">▶ 提示:今天學丙酮酸。下週變成乙醯CoA 進循環</p>
+      <p style="color:#fff;margin:0">▶ 提示：今天學丙酮酸。下週變成乙醯CoA 進循環</p>
       <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Gợi ý: pyruvate → acetyl-CoA</p>
     </div>
   </div>
@@ -369,5 +371,41 @@ Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, he
 </script>
 <script src="../assets/animation-controls.js"></script>
 <script src="../assets/learning-lab-route.js"></script>
+<script>
+// W13 練習互動：排序、O/X、影片作答（只在這台裝置上，不送出資料）
+(() => {
+ const say=(el,ok,msg)=>{el.textContent=msg;el.className='w13-fb '+(ok?'ok':'no')};
+ document.querySelectorAll('.w13-order').forEach(box=>{
+  const seq=box.querySelector('.w13-seq'),fb=box.querySelector('.w13-fb'),order=[];
+  const show=()=>{seq.innerHTML=order.length?order.map(v=>'<b>'+v+'</b>').join('<i>→</i>'):'<i>點上面的卡 · Bấm thẻ</i>'};
+  box.querySelectorAll('.w13-pool button').forEach(b=>b.onclick=()=>{order.push(b.dataset.v);b.disabled=true;fb.textContent='';show()});
+  box.querySelector('[data-act=oreset]').onclick=()=>{order.length=0;box.querySelectorAll('.w13-pool button').forEach(b=>b.disabled=false);fb.textContent='';show()};
+  box.querySelector('[data-act=ocheck]').onclick=()=>{
+   if(order.length<4)return say(fb,false,'四張卡都要點。Chọn đủ 4 thẻ.');
+   const i=v=>order.indexOf(v);
+   if(order.join()==='葡萄糖,投資期,收穫期,丙酮酸')return say(fb,true,'對！先花 2 ATP 投資，再收穫 4 ATP，最後得到丙酮酸。');
+   if(i('葡萄糖')!==0)return say(fb,false,'從葡萄糖開始：它是起點。');
+   if(i('丙酮酸')!==3)return say(fb,false,'丙酮酸是最後的產物，要放最後。');
+   say(fb,false,'先要花 ATP 活化葡萄糖（投資期），才能收穫 ATP。');};
+  show();});
+ document.querySelectorAll('.w13-q').forEach(q=>{
+  const fb=q.querySelector('.w13-fb'),ans=q.dataset.answer;
+  q.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{
+   q.querySelectorAll('button[data-v]').forEach(x=>x.classList.remove('right','wrong'));
+   const ok=b.dataset.v===ans;b.classList.add(ok?'right':'wrong');
+   const msg=q.dataset.ok?(ok?q.dataset.ok:q.dataset.no):(ok?(ans==='投資期'?'對！投資期花 2 ATP（第 1、3 步）。':'對！收穫期做 4 ATP 和 2 NADH。'):(ans==='投資期'?'收穫期是做 ATP。花 ATP 的是投資期（第 1、3 步）。':'投資期是花 ATP。收穫期做 4 個 ATP。'));
+   say(fb,ok,msg);});});
+ document.querySelectorAll('.w13-vq').forEach(v=>{
+  const inp=v.querySelector('input'),fb=v.querySelector('.w13-fb');
+  const check=()=>{const n=inp.value.trim();
+   if(n==='')return say(fb,false,'先寫一個數字。');
+   if(n==='2')return say(fb,true,'對：生成 4（兩個三碳各 2），花掉 2，淨得 2 ATP＋2 NADH。');
+   if(n==='4')return say(fb,false,'4 是生成的數。還要減掉投資期花的 2。');
+   if(n==='1')return say(fb,false,'別忘了 ×2：葡萄糖裂成兩個三碳。');
+   say(fb,false,'再看一次影片裡的帳本：投入幾個？生成幾個？');};
+  v.querySelector('[data-act=vcheck]').onclick=check;
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')check()});});
+})();
+</script>
 </body>
 </html>
