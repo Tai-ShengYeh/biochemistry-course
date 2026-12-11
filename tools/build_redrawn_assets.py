@@ -10,6 +10,8 @@ SIZE = (1672, 941)
 BG = (253, 248, 232)
 
 # name, source file, clean required, marker centers in normalized coordinates, repeated-structure note
+# Redrawn by their own scripts; rerunning this tool must not overwrite them.
+DRAWN = {'w13_glycolysis': 'tools/draw_w13_glycolysis.py', 'w14_tca': 'tools/draw_w14_tca.py'}
 ITEMS = [
  # 2026-10-16 移除:原 AI 圖氫鍵畫成 H…H(化學錯誤)。此圖改由
  # tools/draw_w02_water_hbond.py 程式繪製,重跑本腳本不可再覆蓋它。
@@ -72,6 +74,7 @@ def add_markers(im: Image.Image, points):
 
 manifest = {"canvas":{"width":1672,"height":941,"background":"#FDF8E8"},"items":[]}
 for name, src_name, clean_required, points, note in ITEMS:
+    if name in DRAWN: continue  # program-drawn figure, see DRAWN
     base = normalize(GEN / src_name)
     if clean_required:
         clean_path = OUT / f"{name}_clean.png"

@@ -4,6 +4,7 @@ python tools/integrate_handwrite.py --source-root <folder containing all three l
 Rerun after embedding/exporting the weekly labs. Never copies synthesis cache or skill sources.
 """
 import argparse,hashlib,html,json,re,shutil
+from patch_handwrite_player import patch as patch_player
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/'site';OUT=SITE/'handwrite'
 TITLES={1:'細胞與生物分子',2:'水、pH 與緩衝溶液',3:'胺基酸與胜肽',4:'蛋白質三維結構',5:'肌紅蛋白與血紅蛋白',6:'酵素的催化作用',7:'酵素動力學與調節',8:'碳水化合物',10:'脂質與生物膜',11:'核苷酸與核酸',12:'生物能量學',13:'糖解作用',14:'檸檬酸循環',15:'氧化磷酸化',16:'脂肪酸與胺基酸代謝',17:'代謝整合與激素調節'}
@@ -12,7 +13,11 @@ STYLE='''*{box-sizing:border-box}body{margin:0;background:#f5f2e8;color:#213b49;
 # Weeks whose chapters sit inside the lesson flow instead of on one slide at the end.
 # 'main': chapter indexes shown on the #handwrite slide, which goes right after the lab slide (#animation);
 # 'later': chapter index -> id of the content slide that links to it (that link is host content in the deck).
-PLACEMENT={13:{'main':[0,1],'later':{2:'regulation',3:'fermentation'}}}
+PLACEMENT={13:{'main':[0,1],'later':{2:'regulation',3:'fermentation'}},
+           14:{'main':[0,1],'later':{2:'ledger',3:'cycle'}}}
+# Speaker notes for the #handwrite slide of each PLACEMENT week.
+NOTES={13:'流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 下一頁的糖解圖。\n課堂可只播第 2 章的帳本部分；第 1 章可當課前預習。\n提問：實驗裡糖解為什麼會停？看完第 2 章再回答。',
+       14:'流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 先看詞、循環圖。\n第 1 章講入口（丙酮酸 → 乙醯CoA），第 2 章講一圈怎麼轉；第 1 章可當課前預習。\n提問：實驗裡，一個葡萄糖的 6 個碳從哪裡離開？看完兩章再回答。'}
 
 def back_slide(w,index):
     """Reveal route a chapter's 回本週投影片 link returns to."""
@@ -36,7 +41,7 @@ def slide_html(w,title,rows):
             f'<p class="vi" style="font-size:.7em">Vừa thấy gì trong thí nghiệm? Hai chương này giải thích.</p>'
             f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+''.join(chapter_link(rows[i],i) for i in place['main'])+'</div>'
             f'<p style="font-size:.8em">{later}在後面講到時再看。 · <a href="../handwrite/w{w:02}.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">回互動實驗</a></p>'
-            f'<aside class="notes">流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 下一頁的糖解圖。\n課堂可只播第 2 章的帳本部分；第 1 章可當課前預習。\n提問：實驗裡糖解為什麼會停？看完第 2 章再回答。</aside></section>')
+            f'<aside class="notes">{NOTES[w]}</aside></section>')
 
 def place_slide(content,w,block):
     """Insert the marked handwrite slide: after the lab slide for PLACEMENT weeks, else at the end of the deck."""
@@ -87,6 +92,7 @@ def main():
         links.append(f'<a href="../../assets/animations/w{w:02}/{lab_page(w)}">動手驗證 ↗</a>')
         nav='<nav id="course-nav" style="display:flex;gap:18px;flex-wrap:wrap;font:16px system-ui">'+''.join(links)+'</nav>'
         content=re.sub(r'<nav id="course-nav".*?</nav>',nav,content,count=1,flags=re.S)
+        if w in PLACEMENT:content=patch_player(content)  # classroom fixes for polished weeks (see docs)
         content=content.replace('無法讀取動畫。若瀏覽器限制本機檔案，請在專案資料夾執行 python -m http.server 8000，再開啟 http://localhost:8000/player.html','動畫暫時無法載入，請重新整理，或回本週動畫目錄重試。')
         path.write_text(content,encoding='utf-8')
     week_links='<a href="index.html">動畫總覽</a>'+''.join(f'<a href="w{w:02}.html">第 {w} 週</a>' for w in TITLES)
