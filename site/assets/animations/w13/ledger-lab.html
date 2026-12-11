@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W13 · 糖解帳本實驗室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear, friendly lab bench for A2 learners; calm, one idea per screen.
+   IDEA: an accountant's ledger beside a pathway map: every ATP spent and earned is booked.
+   PICTURE: the live pathway, glucose to pyruvate to three exits, with the NAD+ return loop.
+   COLOUR and TYPE: white paper, ink, red = invest, green = earn, blue = net, amber = NAD+. Noto Sans TC.
+   LAYOUT: scenario cards, then steps; controls left, live pathway right, ledger under; stacks under 760px. */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#10141b);--panel:light-dark(#f4f6f9,#181e28);--ink:light-dark(#141a22,#e8edf4);--mute:light-dark(#5a6573,#9aa6b5);
+--line:light-dark(#d8dee6,#2c3542);--inv:light-dark(#c8382f,#ff7b70);--earn:light-dark(#16865a,#4fd39a);--net:light-dark(#2350c8,#7ea2ff);
+--nad:light-dark(#b07800,#f2bf3a);--bad:light-dark(#c8382f,#ff7b70);--chip:light-dark(#ffffff,#202836)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.vn{font-family:"Be Vietnam Pro","Noto Sans TC",sans-serif;color:var(--mute);font-size:13px}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px}
+p{margin:.3em 0}
+.lead{color:var(--mute);max-width:70ch}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.case{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--chip);display:block}
+.case b{display:block;font-size:17px}.case[aria-pressed=true]{border-color:var(--net);box-shadow:0 0 0 3px color-mix(in srgb,var(--net) 22%,transparent)}
+.case:focus-visible,button:focus-visible{outline:3px solid var(--net);outline-offset:2px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;padding:0;list-style:none}
+.steps li{padding:4px 12px;border-radius:99px;background:var(--panel);color:var(--mute);font-size:14px}
+.steps li.on{background:var(--net);color:#fff}.steps li.done{color:var(--earn)}
+.goal{background:var(--panel);border-radius:12px;padding:12px 16px;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+.q{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+button{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);padding:8px 12px;cursor:pointer;text-align:left}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pick{border-color:var(--net);background:color-mix(in srgb,var(--net) 14%,var(--chip))}
+button.right{border-color:var(--earn);background:color-mix(in srgb,var(--earn) 14%,var(--chip))}
+button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--chip))}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.seg button{flex:1 1 auto;text-align:center;padding:8px 10px}
+.seg button[aria-pressed=true]{border-color:var(--net);background:var(--net);color:#fff}
+label.ctl{display:block;font-weight:500;margin-top:4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--net)}
+.why{font-size:13px;color:var(--mute);margin:-6px 0 10px}
+.go{width:100%;text-align:center;background:var(--net);color:#fff;border-color:var(--net);font-weight:700;margin-top:4px}
+.fig{position:relative;min-height:360px;background:var(--panel);border-radius:14px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .clock{position:absolute;right:12px;top:10px;font-size:14px;color:var(--mute)}
+.ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.cell{background:var(--panel);border-radius:12px;padding:10px 12px}
+.cell .k{font-size:13px;color:var(--mute)}.cell .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.inv .v{color:var(--inv)}.earn .v{color:var(--earn)}.net .v{color:var(--net)}
+.pool{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--nad);transition:width .3s}
+.prod{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.prod span{background:var(--panel);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.result{margin-top:14px;border-left:5px solid var(--net);background:var(--panel);border-radius:0 12px 12px 0;padding:12px 16px}
+.result.ok{border-color:var(--earn)}.result.no{border-color:var(--bad)}
+.hidden{display:none!important}
+.log textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+.small{font-size:13px;color:var(--mute)}
+svg text{font-family:"Noto Sans TC","Be Vietnam Pro",sans-serif}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.running .flow{animation:flow .6s linear infinite}
+@media(prefers-reduced-motion:reduce){.running .flow{animation:none}}
+.topnav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}.topnav a{color:var(--net)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{order:-1}.ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cases{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}}
+</style>
+</head>
+<body>
+<main class="band">
+  <nav class="topnav"><span class="small">第 13 週 · 互動實驗 <span class="vn">Thí nghiệm tương tác</span></span><span><a href="simulation.html" target="_blank" rel="noopener">舊版六幕動畫 ↗</a> · <button id="back13" type="button">回本週課程 →</button></span></nav>
+  <h1>糖解帳本實驗室</h1>
+  <p class="vn">Phòng thí nghiệm sổ sách đường phân</p>
+  <p class="lead">選一個情境。先預測，再自己調氧氣、丙酮酸的去路、葡萄糖供應與 ATP 需求，看糖解會不會停下來。</p>
+
+  <div class="cases" id="cases" role="group" aria-label="情境"></div>
+  <ol class="steps" id="steps"><li>1 預測</li><li>2 操作</li><li>3 對照</li><li>4 應用</li></ol>
+  <div class="goal" id="goal"></div>
+
+  <div class="grid">
+    <div>
+      <section class="card" id="predCard">
+        <div class="q" id="predQ"></div>
+        <div class="opts" id="predOpts"></div>
+        <p class="small" id="predNote"></p>
+      </section>
+
+      <section class="card" id="ctlCard" style="margin-top:12px">
+        <h2>實驗條件 <span class="vn">Điều kiện</span></h2>
+        <label class="ctl">氧氣 <span class="vn">oxy</span></label>
+        <div class="seg" id="o2"></div>
+        <label class="ctl">丙酮酸的去路 <span class="vn">pyruvat đi đâu</span></label>
+        <div class="seg" id="path"></div>
+        <p class="why" id="pathWhy"></p>
+        <label class="ctl" for="rate">葡萄糖供應：每秒 <b id="rateV">2</b> 個</label>
+        <input type="range" id="rate" min="1" max="3" step="1" value="2">
+        <label class="ctl">細胞的 ATP 需求（PFK-1 閥門）</label>
+        <div class="seg" id="demand"></div>
+        <button class="go" id="go" disabled>先完成預測</button>
+      </section>
+    </div>
+
+    <div>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="糖解路徑圖"></svg><div class="clock" id="clock">0 / 10 秒</div></div>
+      <div class="ledger">
+        <div class="cell inv"><div class="k">投入 ATP</div><div class="v" id="lInv">0</div></div>
+        <div class="cell earn"><div class="k">生成 ATP</div><div class="v" id="lMake">0</div></div>
+        <div class="cell net"><div class="k">淨得 ATP</div><div class="v" id="lNet">0</div></div>
+        <div class="cell"><div class="k">處理的葡萄糖</div><div class="v" id="lGlc">0</div></div>
+        <div class="pool">
+          <div class="cell"><div class="k">NAD⁺ 庫存 <span id="nadV">8</span> / 8</div><div class="bar"><i id="nadBar" style="width:100%"></i></div></div>
+          <div class="cell"><div class="k">NADH 待處理 <span id="nadhV">0</span></div><div class="bar"><i id="nadhBar" style="width:0;background:var(--mute)"></i></div></div>
+        </div>
+        <div class="prod" id="prod"></div>
+      </div>
+      <div class="result hidden" id="result" aria-live="polite"></div>
+      <section class="card hidden" id="xferCard" style="margin-top:12px">
+        <div class="q" id="xQ"></div>
+        <div class="opts" id="xOpts"></div>
+        <p id="xFb"></p>
+      </section>
+    </div>
+  </div>
+
+  <details class="log card" style="margin-top:18px">
+    <summary><b>作答紀錄</b>（<span id="logN">0</span> 筆，存在這台裝置）</summary>
+    <p class="small">每次預測、實驗與應用題都會記下來。按「複製」貼到表單或試算表，就能比較課前與課後。</p>
+    <textarea id="logT" readonly aria-label="作答紀錄"></textarea>
+    <p><button id="copy">複製紀錄</button> <button id="clear">清除紀錄</button> <span class="small" id="copyMsg"></span></p>
+  </details>
+  <p class="small">概念模型：數字經過簡化，NAD⁺ 庫存故意設得很小，讓「用完就停」看得見。粒線體後續產生的 ATP 不算在糖解帳上（下週檸檬酸循環）。</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PATHS={mito:{t:'進粒線體',vn:'vào ti thể'},lac:{t:'乳酸發酵',vn:'lên men lactic'},eth:{t:'酒精發酵',vn:'lên men rượu'}};
+const S={
+ muscle:{name:'衝刺中的腿部肌肉',vn:'Cơ chân khi chạy nước rút',mito:true,lac:true,eth:false,
+  noWhy:{eth:'人體沒有丙酮酸脫羧酶，不走酒精發酵。'},
+  goal:'衝刺時氧氣供應跟不上。在氧氣「不足」下，讓肌肉 10 秒內淨得至少 20 個 ATP，糖解不能停。',
+  pred:{q:'衝刺時氧不夠。如果丙酮酸還是只能等粒線體處理，糖解會怎樣？',opts:[
+   {t:'照樣跑，只是慢一點',ok:0,fb:'糖解本身確實不用氧，但它每處理一個葡萄糖要用掉 2 個 NAD⁺。沒有氧，粒線體收不回 NADH，NAD⁺ 很快用完，糖解就停在第 6 步。'},
+   {t:'很快停下，因為 NAD⁺ 用完了',ok:1,fb:'對。關鍵不是缺氧本身，而是 NAD⁺ 回不來。'},
+   {t:'改成產更多 ATP 來補',ok:0,fb:'缺氧時細胞並不會「多產」ATP。發酵只是讓 NAD⁺ 回來，好讓糖解繼續。'}]},
+  check(r){
+   if(r.o2)return[0,'糖解沒有停，但這不是衝刺的情境。把氧氣調成「不足」再試一次。'];
+   if(r.stall&&r.path==='mito')return[0,`第 ${r.stall} 秒糖解停在第 6 步（GAPDH）：沒有氧，粒線體收不了 NADH 的電子，NAD⁺ 用完。試試別條去路。`];
+   if(r.demand==='low')return[0,`ATP 已經很多時，ATP 會抑制 PFK-1，閥門半關，糖解變慢，只淨得 ${r.net} 個 ATP。衝刺時肌肉的需求應該是「高」。`];
+   if(r.net<20)return[0,`糖解沒有停，但只淨得 ${r.net} 個 ATP。把葡萄糖供應調快一點。`];
+   return[1,`成功：乳酸發酵把 NADH 變回 NAD⁺，糖解一直跑，淨得 ${r.net} 個 ATP。注意，這些 ATP 全部來自糖解本身。`];},
+  x:{q:'乳酸發酵這一步本身，多產了幾個 ATP？',opts:[{t:'0 個',ok:1,fb:'對。發酵只負責把 NADH 變回 NAD⁺，ATP 全部來自糖解。'},{t:'2 個',ok:0,fb:'2 是糖解每個葡萄糖的淨值，不是發酵產的。看帳本：開發酵前後「生成 ATP」的算法一樣。'},{t:'4 個',ok:0,fb:'4 是糖解收穫期生成的數量，而且還要扣掉投入的 2 個。發酵本身是 0。'}]}},
+ rbc:{name:'紅血球',vn:'Hồng cầu',mito:false,lac:true,eth:false,
+  noWhy:{mito:'成熟紅血球沒有粒線體。',eth:'人體沒有丙酮酸脫羧酶。'},
+  goal:'紅血球每天載著大量的氧。讓它 10 秒內淨得至少 15 個 ATP，糖解不能停。',
+  pred:{q:'紅血球載滿了氧。它的 ATP 主要從哪裡來？',opts:[
+   {t:'粒線體的有氧呼吸',ok:0,fb:'有氧不代表能用氧產能。成熟紅血球沒有粒線體，載的氧是送給別的細胞用的。'},
+   {t:'糖解加乳酸發酵',ok:1,fb:'對。紅血球只能靠糖解產 ATP，再用乳酸發酵讓 NAD⁺ 回來。'},
+   {t:'紅血球不需要 ATP',ok:0,fb:'紅血球需要 ATP 維持離子幫浦與細胞形狀，只是來源只有糖解。'}]},
+  check(r){
+   if(r.stall&&r.path==='mito')return[0,`第 ${r.stall} 秒糖解停住了。就算氧氣充足，紅血球沒有粒線體，丙酮酸與 NADH 沒地方去，NAD⁺ 用完。`];
+   if(r.demand==='low')return[0,`PFK-1 被大量 ATP 抑制，糖解變慢，只淨得 ${r.net} 個 ATP。把需求調成「高」。`];
+   if(r.net<15)return[0,`只淨得 ${r.net} 個 ATP。把葡萄糖供應調快一點。`];
+   return[1,`成功：不管氧氣多少，紅血球都靠乳酸發酵讓 NAD⁺ 回來，淨得 ${r.net} 個 ATP。`];},
+  x:{q:'3 個葡萄糖在紅血球裡，淨得幾個 ATP？',opts:[{t:'6 個',ok:1,fb:'對：每個葡萄糖淨 2 個，3 × 2 = 6。'},{t:'12 個',ok:0,fb:'12 是生成的數量（3 × 4），還沒扣掉投入的 3 × 2 = 6。'},{t:'0 個',ok:0,fb:'發酵本身是 0，但糖解每個葡萄糖仍淨得 2 個。'}]}},
+ yeast:{name:'酵母麵團',vn:'Nấm men trong bột bánh mì',mito:true,lac:false,eth:true,
+  noWhy:{lac:'麵包酵母主要產乙醇，不走乳酸發酵。'},
+  goal:'麵團揉好蓋起來後，裡面的氧很快用完。在氧氣「不足」下，讓麵團產生至少 10 份 CO₂ 而膨脹。',
+  pred:{q:'麵團會膨脹，是因為哪個產物？',opts:[
+   {t:'乳酸',ok:0,fb:'乳酸發酵不產氣體，所以優格不會膨脹。'},
+   {t:'二氧化碳（酒精發酵）',ok:1,fb:'對。丙酮酸先脫掉一個 CO₂ 變成乙醛，乙醛再接 NADH 的電子變成乙醇。'},
+   {t:'氧氣',ok:0,fb:'酵母不產氧氣，麵團裡的氧反而會被用掉。'}]},
+  check(r){
+   if(r.o2)return[0,'麵團裡的氧很快就被用完。把氧氣調成「不足」再試，這才是發麵時的情況。'];
+   if(r.stall&&r.path==='mito')return[0,`第 ${r.stall} 秒糖解停住了：沒有氧，粒線體收不了 NADH，NAD⁺ 用完，也沒有 CO₂ 讓麵團膨脹。`];
+   if(r.co2<10)return[0,`CO₂ 只有 ${r.co2} 份，麵團還沒發起來。把葡萄糖供應或需求調高。`];
+   return[1,`成功：酒精發酵產生 ${r.co2} 份 CO₂ 讓麵團膨脹，乙醇在烘烤時揮發。NAD⁺ 也一直被補回來。`];},
+  x:{q:'改用乳酸菌做優格，會不會像麵團一樣冒泡膨脹？',opts:[{t:'不會',ok:1,fb:'對。乳酸發酵直接把丙酮酸還原成乳酸，沒有脫掉 CO₂。'},{t:'會',ok:0,fb:'乳酸發酵不產 CO₂；會膨脹是因為酒精發酵的脫羧那一步。'}]}}
+};
+let cur='muscle',st,pred=null,runs=0,timer=null,xDone=false;
+let cfg={o2:false,path:'mito',rate:2,demand:'high'};
+let log=[];try{log=JSON.parse(localStorage.getItem('glycoLog')||'[]')}catch(e){log=[]}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addLog(step,what,res){log.push({t:new Date().toLocaleString('zh-TW'),情境:S[cur].name,步驟:step,內容:what,結果:res});try{localStorage.setItem('glycoLog',JSON.stringify(log))}catch(e){}showLog()}
+function showLog(){$('logN').textContent=log.length;const h='時間,情境,步驟,內容,結果';$('logT').value=[h,...log.map(r=>[r.t,r.情境,r.步驟,r.內容,r.結果].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n')}
+function fresh(){st={t:0,inv:0,make:0,glc:0,nad:8,nadh:0,pyr:0,lac:0,eth:0,co2:0,mito:0,acc:0,stall:0}}
+function setStep(n){[...$('steps').children].forEach((li,i)=>{li.className=i+1===n?'on':i+1<n?'done':''})}
+function seg(id,items,key){$(id).innerHTML=items.map(([v,t,vn,dis])=>`<button data-v="${v}" aria-pressed="${String(cfg[key])===String(v)}" ${dis?'disabled':''}>${t}${vn?` <span class="vn">${vn}</span>`:''}</button>`).join('');
+ $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||timer)return;let v=b.dataset.v;cfg[key]=v==='true'?true:v==='false'?false:v;renderCtl();draw()}}
+function renderCtl(){const sc=S[cur];
+ seg('o2',[[true,'充足','đủ'],[false,'不足','thiếu']],'o2');
+ seg('path',Object.keys(PATHS).map(k=>[k,PATHS[k].t,'',!sc[k]]),'path');
+ $('pathWhy').textContent=Object.keys(sc.noWhy).map(k=>sc.noWhy[k]).join(' ');
+ seg('demand',[['high','高：正在大量用 ATP'],['low','低：ATP 已經很多']],'demand');
+ $('rateV').textContent=cfg.rate}
+function pick(){const sc=S[cur];
+ $('cases').innerHTML=Object.keys(S).map(k=>`<button class="case" data-k="${k}" aria-pressed="${k===cur}"><b>${S[k].name}</b><span class="vn">${S[k].vn}</span></button>`).join('');
+ $('goal').innerHTML=`<b>任務：</b>${sc.goal}`;
+ $('predQ').textContent='1 先預測：'+sc.pred.q;
+ $('predOpts').innerHTML=sc.pred.opts.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join('');
+ $('predNote').textContent='先選一個答案，實驗後再對照。';
+ pred=null;runs=0;xDone=false;$('go').disabled=true;$('go').textContent='先完成預測';
+ $('result').className='result hidden';$('xferCard').classList.add('hidden');
+ if(!sc[cfg.path])cfg.path='mito';
+ fresh();renderCtl();ledger();draw();setStep(1)}
+$('cases').onclick=e=>{const b=e.target.closest('.case');if(!b||timer)return;cur=b.dataset.k;pick()};
+$('predOpts').onclick=e=>{const b=e.target.closest('button');if(!b||pred!==null)return;pred=+b.dataset.i;
+ [...$('predOpts').children].forEach((x,i)=>x.classList.toggle('pick',i===pred));[...$('predOpts').children].forEach(x=>x.disabled=true);
+ $('predNote').textContent='已記下你的預測。現在設定條件，按「開始實驗」。';
+ $('go').disabled=false;$('go').textContent='開始實驗（10 秒）';setStep(2);addLog('預測',S[cur].pred.q,S[cur].pred.opts[pred].t)};
+$('rate').oninput=e=>{if(timer){e.target.value=cfg.rate;return}cfg.rate=+e.target.value;$('rateV').textContent=cfg.rate};
+function tick(){const sc=S[cur];st.t++;
+ st.acc+=cfg.rate*(cfg.demand==='low'?0.34:1);let n=Math.floor(st.acc+1e-9);st.acc-=n;
+ for(let i=0;i<n;i++){if(st.nad<2){if(!st.stall)st.stall=st.t;break}st.nad-=2;st.nadh+=2;st.inv+=2;st.make+=4;st.pyr+=2;st.glc++}
+ const p=cfg.path;
+ if(p==='mito'&&cfg.o2&&sc.mito){st.mito+=st.pyr;st.co2+=st.pyr*3;st.pyr=0;st.nad+=st.nadh;st.nadh=0}
+ else if(p==='lac'&&sc.lac){const k=Math.min(st.pyr,st.nadh);st.lac+=k;st.pyr-=k;st.nadh-=k;st.nad+=k}
+ else if(p==='eth'&&sc.eth){const k=Math.min(st.pyr,st.nadh);st.eth+=k;st.co2+=k;st.pyr-=k;st.nadh-=k;st.nad+=k}
+ if(st.nad<2&&n===0&&!st.stall&&st.acc>0)st.stall=st.t;
+ ledger();draw();
+ if(st.t>=10)finish()}
+$('go').onclick=()=>{if(timer||pred===null)return;fresh();ledger();timer=setInterval(tick,500);$('fig').classList.add('running');
+ $('go').disabled=true;$('go').textContent='實驗進行中…';$('result').className='result hidden';draw()};
+function finish(){clearInterval(timer);timer=null;$('fig').classList.remove('running');runs++;
+ const sc=S[cur],r={o2:cfg.o2,path:cfg.path,demand:cfg.demand,stall:st.stall,net:st.make-st.inv,co2:st.co2};
+ const [ok,msg]=sc.check(r);const po=sc.pred.opts[pred];
+ const cond=`氧氣${cfg.o2?'充足':'不足'}、${PATHS[cfg.path].t}、每秒 ${cfg.rate} 個葡萄糖、需求${cfg.demand==='high'?'高':'低'}`;
+ $('result').className='result '+(ok?'ok':'no');
+ $('result').innerHTML=`<p><b>${ok?'任務完成':'還沒完成'}</b>（${esc(cond)}）</p><p>${esc(msg)}</p>`+
+  (runs===1||ok?`<p><b>對照你的預測「${esc(po.t)}」：</b>${esc(po.fb)}</p>`:'');
+ addLog('實驗',cond,ok?msg:'未完成：'+msg);
+ $('go').disabled=false;$('go').textContent='換條件再跑一次';setStep(ok?4:3);
+ if((ok||runs>=3)&&!xDone)showX()}
+function showX(){const x=S[cur].x;$('xferCard').classList.remove('hidden');$('xQ').textContent='4 換個問法：'+x.q;$('xFb').textContent='';
+ $('xOpts').innerHTML=x.opts.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join('');
+ $('xOpts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=x.opts[+b.dataset.i];
+  b.classList.add(o.ok?'right':'wrong');$('xFb').textContent=o.fb;if(!xDone)addLog('應用',x.q,o.t+(o.ok?'（對）':'（錯）'));if(o.ok){xDone=true;[...$('xOpts').children].forEach(y=>y.disabled=true)}}}
+function ledger(){$('lInv').textContent=st.inv;$('lMake').textContent=st.make;$('lNet').textContent=st.make-st.inv;$('lGlc').textContent=st.glc;
+ $('nadV').textContent=st.nad;$('nadBar').style.width=Math.min(100,st.nad/8*100)+'%';$('nadhV').textContent=st.nadh;$('nadhBar').style.width=Math.min(100,st.nadh/8*100)+'%';
+ $('clock').textContent=`${st.t} / 10 秒`+(st.stall?'　糖解停住了':'');
+ const items=[['丙酮酸堆積',st.pyr],['乳酸',st.lac],['乙醇',st.eth],['CO₂',st.co2]];
+ if(cfg.path==='mito'&&S[cur].mito)items.push(['送進粒線體的丙酮酸',st.mito]);
+ $('prod').innerHTML=items.map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')+(cur==='yeast'?`<span>麵團高度 <b>${'▮'.repeat(Math.min(10,Math.floor(st.co2/2)))||'—'}</b></span>`:'')}
+const svg=$('svg');
+function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const sc=S[cur],narrow=W<560;
+ const nw=narrow?Math.min(110,W*.3):Math.min(150,W*.2),nh=52;
+ const P=narrow?{G:[.5,.08],F:[.5,.27],D:[.5,.46],Y:[.5,.64],eth:[.17,.88],lac:[.5,.88],mito:[.83,.88]}
+  :{G:[.11,.2],F:[.35,.2],D:[.61,.2],Y:[.86,.2],eth:[.42,.78],lac:[.64,.78],mito:[.86,.78]};
+ const xy=k=>[P[k][0]*W,P[k][1]*H];
+ const regen=(cfg.path==='mito'&&cfg.o2&&sc.mito)||(cfg.path==='lac'&&sc.lac)||(cfg.path==='eth'&&sc.eth);
+ const stalled=st.stall>0;const pfkLow=cfg.demand==='low';
+ const col={ink:'var(--ink)',mute:'var(--mute)',line:'var(--line)',net:'var(--net)',bad:'var(--bad)',nad:'var(--nad)',earn:'var(--earn)',inv:'var(--inv)'};
+ const node=(k,t,sub,stroke,dash)=>{const[x,y]=xy(k);return`<g><rect x="${x-nw/2}" y="${y-nh/2}" width="${nw}" height="${nh}" rx="12" fill="var(--chip)" stroke="${stroke}" stroke-width="2.5" ${dash?'stroke-dasharray="6 5"':''}/><text x="${x}" y="${y-3}" text-anchor="middle" font-size="15" font-weight="700" fill="${dash?col.mute:col.ink}">${t}</text><text x="${x}" y="${y+16}" text-anchor="middle" font-size="12" fill="${col.mute}">${sub}</text></g>`};
+ const edge=(a,b,c,w,cls)=>{const[x1,y1]=xy(a),[x2,y2]=xy(b);let sx=x1,sy=y1,ex=x2,ey=y2;
+  if(Math.abs(y2-y1)<1){sx+=nw/2;ex-=nw/2}else{sy+=nh/2;ey-=nh/2}
+  return`<path d="M${sx},${sy} L${ex},${ey}" stroke="${c}" stroke-width="${w}" fill="none" ${cls?'class="flow" stroke-dasharray="8 4"':''} marker-end="url(#ah)"/>`};
+ let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${col.mute}"/></marker></defs>`;
+ const live=!stalled;
+ s+=edge('G','F',col.net,3,live)+edge('F','D',col.net,3,live)+edge('D','Y',stalled?col.bad:col.net,3,live);
+ ['eth','lac','mito'].forEach(k=>{const on=cfg.path===k,ok=sc[k]&&(k!=='mito'||cfg.o2);s+=edge('Y',k,on?(ok?col.earn:col.bad):col.line,on?3:1.5,on&&ok&&live)});
+ // NAD+ return loop
+ {const[bx,by]=xy(cfg.path),[dx,dy]=xy('D');const sx=bx+(narrow?0:-nw/2+10),sy=by-nh/2,ex=dx+(narrow?-nw/2:0),ey=dy+(narrow?0:nh/2);
+  const cx=narrow?Math.min(sx,ex)-W*.12:(sx+ex)/2-W*.08,cy=narrow?(sy+ey)/2:(sy+ey)/2;
+  const c=regen?col.nad:col.bad;
+  s+=`<path d="M${sx},${sy} Q${cx},${cy} ${ex},${ey}" stroke="${c}" stroke-width="2.5" fill="none" stroke-dasharray="${regen?'8 4':'3 6'}" ${regen&&live?'class="flow"':''} marker-end="url(#ah)"/>`;
+  const lx=narrow?Math.max(60,cx+8):cx-4,ly=narrow?cy:cy+4;
+  s+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${regen?'NAD⁺ 回來了':'NAD⁺ 回不來'}</text>`}
+ s+=node('G','葡萄糖','6C · glucose',col.line);
+ s+=node('F','投資期 −2 ATP',pfkLow?'PFK-1 半關':'PFK-1 全開',pfkLow?col.nad:col.inv);
+ s+=node('D','收穫期 +4 ATP',stalled?'第 6 步停住：缺 NAD⁺':'用掉 NAD⁺ → NADH',stalled?col.bad:col.earn);
+ s+=node('Y','丙酮酸 ×2','pyruvat',col.line);
+ s+=node('eth','乙醇 + CO₂',sc.eth?'etanol':'這裡沒有',cfg.path==='eth'?col.earn:col.line,!sc.eth);
+ s+=node('lac','乳酸','axit lactic'+(sc.lac?'':' · 沒有'),cfg.path==='lac'?col.earn:col.line,!sc.lac);
+ s+=node('mito','粒線體',sc.mito?(cfg.o2?'有氧 · ti thể':'缺氧，停工'):'沒有粒線體',cfg.path==='mito'?(sc.mito&&cfg.o2?col.earn:col.bad):col.line,!sc.mito);
+ svg.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+$('copy').onclick=()=>{navigator.clipboard.writeText($('logT').value).then(()=>{$('copyMsg').textContent='已複製。'}).catch(()=>{$('logT').select();$('copyMsg').textContent='無法自動複製，已選取文字，請按 Ctrl+C。'})};
+$('clear').onclick=()=>{log=[];try{localStorage.removeItem('glycoLog')}catch(e){}showLog();$('copyMsg').textContent='已清除。'};
+$('back13').onclick=()=>{let inSlides=false;try{inSlides=window.parent!==window&&/\/vi-a2\/w13\.html$/.test(window.parent.location.pathname)}catch(e){}
+ if(inSlides)window.parent.postMessage({type:'learning-lab-return',week:13},window.location.origin);else window.top.location.href=new URL('../../vi-a2/w13.html#/learning-return',window.location.href).href};
+window.addEventListener('message',e=>{if(e.origin!==window.location.origin||e.data?.type!=='learning-lab-pause'||!timer)return;
+ clearInterval(timer);timer=null;$('fig').classList.remove('running');$('go').disabled=false;$('go').textContent='開始實驗（10 秒）';
+ $('result').className='result';$('result').textContent='離開頁面時實驗已暫停，請重新按「開始實驗」。'});
+showLog();pick();
+}
+</script>
+</body>
+</html>
