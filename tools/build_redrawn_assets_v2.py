@@ -32,6 +32,8 @@ SIZE = (1672, 941)
 BG = (253, 248, 232)
 
 # name, source file, (v2:clean 一律 True), 錨點(要指的構造)normalized 座標, note
+# Redrawn by their own scripts; rerunning this tool must not overwrite them.
+DRAWN = {'w13_glycolysis': 'tools/draw_w13_glycolysis.py', 'w14_tca': 'tools/draw_w14_tca.py'}
 ITEMS = [
  # 2026-10-16 移除:原 AI 圖氫鍵畫成 H…H(化學錯誤)。此圖改由
  # tools/draw_w02_water_hbond.py 程式繪製,重跑本腳本不可再覆蓋它。
@@ -146,9 +148,10 @@ def add_markers(im: Image.Image, points, name, warnings):
 manifest = {"canvas":{"width":1672,"height":941,"background":"#FDF8E8"},"items":[]}
 warnings = []
 for name, src_name, clean_required, points, note in ITEMS:
-    base = normalize(GEN / src_name)
-    base.save(OUT / f"{name}_clean.png", optimize=True)          # v2:一律輸出 clean
-    add_markers(base, points, name, warnings).save(OUT / f"{name}_labeled.png", optimize=True)
+    if name not in DRAWN:  # program-drawn figures keep their own files (see DRAWN)
+        base = normalize(GEN / src_name)
+        base.save(OUT / f"{name}_clean.png", optimize=True)          # v2:一律輸出 clean
+        add_markers(base, points, name, warnings).save(OUT / f"{name}_labeled.png", optimize=True)
     manifest["items"].append({
         "topic": name, "clean_required": True,
         "files": [f"{name}_clean.png", f"{name}_labeled.png"],

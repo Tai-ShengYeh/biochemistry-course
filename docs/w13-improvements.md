@@ -17,8 +17,8 @@
 
 - `tools/build_learning_labs.cjs` 只會重寫 `w13/simulation.html`（舊版），不會動 `ledger-lab.html`。
 - `tools/embed_weekly_animations.py` 現在會跳過有 `ledger-lab.html` 的週次，第 13 週的實驗頁不會被改回 `simulation.html`。
-- `tools/integrate_handwrite.py` 會用原始素材包覆蓋 `site/handwrite/`，本週播放器的修改會被蓋掉；若要保留，請同步改原始素材或改工具。
-- `tools/build_redrawn_assets*.py` 的清單沒有 w13_glycolysis；請用 `python -X utf8 tools/draw_w13_glycolysis.py` 重畫。
+- `tools/integrate_handwrite.py` 會用原始素材包覆蓋 `site/handwrite/`，但對 `PLACEMENT` 裡的週次（13、14）會再跑 `tools/patch_handwrite_player.py`，播放器的修改會保留（2026-12-11 起）。
+- `tools/build_redrawn_assets*.py` 會跳過 `DRAWN` 裡的 w13_glycolysis；請用 `python -X utf8 tools/draw_w13_glycolysis.py` 重畫。
 
 ## 每週教材檢查清單
 
@@ -43,3 +43,5 @@
 - 實驗頁的「回本週課程」與實驗室內的返回按鈕都改到 `#/handwrite`（`learning-lab-route.js` 讀 `data-return-to`，其他週不受影響）。
 - 第 3、4 章播放器的「回本週投影片」回到對應的那一頁。
 - `tools/integrate_handwrite.py` 的 `PLACEMENT` 記下這個位置，重跑時會放回同樣的地方；其他週仍放在最後一頁。
+
+第 14 週用同樣的做法，見 `docs/w14-improvements.md`。
