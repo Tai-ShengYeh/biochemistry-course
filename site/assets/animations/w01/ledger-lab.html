@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W01 · 生命的零件實驗室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Same bench as W02/W13/W14 ledger-lab: predict → manipulate → compare → apply.
+   Three small models for week 1: food → glucose → ATP; jobs inside a cell; small parts → big molecules.
+   COLOUR: blue = selected/net, green = works, red = problem, amber = ATP, purple = DNA. Stacks under 760px. */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#10141b);--panel:light-dark(#f4f6f9,#181e28);--ink:light-dark(#141a22,#e8edf4);--mute:light-dark(#5a6573,#9aa6b5);
+--line:light-dark(#d8dee6,#2c3542);--atp:light-dark(#b07800,#f2bf3a);--glc:light-dark(#2f7a3a,#5fcf72);--dna:light-dark(#7a4aa0,#c49bf0);
+--net:light-dark(#2350c8,#7ea2ff);--bad:light-dark(#c8382f,#ff7b70);--earn:light-dark(#16865a,#4fd39a);--chip:light-dark(#ffffff,#202836);--water:light-dark(#e6f1fb,#17283a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.vn{font-family:"Be Vietnam Pro","Noto Sans TC",sans-serif;color:var(--mute);font-size:13px}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px}
+p{margin:.3em 0}
+.lead{color:var(--mute);max-width:70ch}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.case{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--chip);display:block}
+.case b{display:block;font-size:17px}.case[aria-pressed=true]{border-color:var(--net);box-shadow:0 0 0 3px color-mix(in srgb,var(--net) 22%,transparent)}
+.case:focus-visible,button:focus-visible{outline:3px solid var(--net);outline-offset:2px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;padding:0;list-style:none}
+.steps li{padding:4px 12px;border-radius:99px;background:var(--panel);color:var(--mute);font-size:14px}
+.steps li.on{background:var(--net);color:#fff}.steps li.done{color:var(--earn)}
+.goal{background:var(--panel);border-radius:12px;padding:12px 16px;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+.q{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+button{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);padding:8px 12px;cursor:pointer;text-align:left}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pick{border-color:var(--net);background:color-mix(in srgb,var(--net) 14%,var(--chip))}
+button.right{border-color:var(--earn);background:color-mix(in srgb,var(--earn) 14%,var(--chip))}
+button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--chip))}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.seg button{flex:1 1 auto;text-align:center;padding:8px 10px}
+.seg button[aria-pressed=true]{border-color:var(--net);background:var(--net);color:#fff}
+label.ctl{display:block;font-weight:500;margin-top:4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--net)}
+select{font:inherit;color:inherit;min-height:44px;width:100%;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);padding:6px 10px;margin:4px 0 10px}
+.why{font-size:13px;color:var(--mute);margin:-6px 0 10px}
+.go{width:100%;text-align:center;background:var(--net);color:#fff;border-color:var(--net);font-weight:700;margin-top:4px}
+.fig{position:relative;background:var(--panel);border-radius:14px;padding:4px}.fig>svg{display:block;width:100%;height:auto}
+.fig .clock{position:absolute;right:12px;top:10px;font-size:14px;color:var(--mute)}
+table.book{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;background:var(--panel);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+.book th,.book td{padding:6px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.book th{font-size:13px;color:var(--mute);font-weight:500}.book td:first-child,.book th:first-child{text-align:left}
+.book td{font-size:19px;font-weight:700}.book td:first-child{font-size:14px;font-weight:500}
+.book tr:last-child td{border-bottom:0}.book .t{color:var(--atp)}.book .g{color:var(--glc)}.book .bad{color:var(--bad)}
+.result{margin-top:14px;border-left:5px solid var(--net);background:var(--panel);border-radius:0 12px 12px 0;padding:12px 16px}
+.result.ok{border-color:var(--earn)}.result.no{border-color:var(--bad)}
+.hidden{display:none!important}
+.log textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+.small{font-size:13px;color:var(--mute)}
+svg text{font-family:"Noto Sans TC","Be Vietnam Pro",sans-serif}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.running .flow{animation:flow .6s linear infinite}
+@media(prefers-reduced-motion:reduce){.running .flow{animation:none}}
+.topnav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}.topnav a{color:var(--net)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{order:-1}.book td{font-size:16px}.book th,.book td{padding:5px 6px}}
+@media(max-width:600px){.cases{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band">
+  <nav class="topnav"><span class="small">第 1 週 · 互動實驗 <span class="vn">Thí nghiệm tương tác</span></span><span><a href="simulation.html" target="_blank" rel="noopener">舊版六幕動畫 ↗</a> · <button id="back01" type="button">回本週課程 →</button></span></nav>
+  <h1>生命的零件實驗室</h1>
+  <p class="vn">Phòng thí nghiệm các bộ phận của sự sống</p>
+  <p class="lead">選一個情境。先預測，再自己動手：打開或關掉身體的步驟、替細胞分配工作、把小零件接成大分子，看結果和你想的一不一樣。</p>
+
+  <div class="cases" id="cases" role="group" aria-label="情境"></div>
+  <ol class="steps" id="steps"><li>1 預測</li><li>2 操作</li><li>3 對照</li><li>4 應用</li></ol>
+  <div class="goal" id="goal"></div>
+
+  <div class="grid">
+    <div>
+      <section class="card" id="predCard">
+        <div class="q" id="predQ"></div>
+        <div class="opts" id="predOpts"></div>
+        <p class="small" id="predNote"></p>
+      </section>
+
+      <section class="card" id="ctlCard" style="margin-top:12px">
+        <h2>實驗條件 <span class="vn">Điều kiện</span></h2>
+        <div id="ctlFood">
+          <label class="ctl">消化：澱粉 → 葡萄糖 <span class="vn">tiêu hóa</span></label>
+          <div class="seg" id="digest"></div>
+          <label class="ctl">吸收：葡萄糖進血液 <span class="vn">hấp thu</span></label>
+          <div class="seg" id="absorb"></div>
+          <label class="ctl">肌肉細胞的氧氣 <span class="vn">oxy</span></label>
+          <div class="seg" id="o2"></div>
+        </div>
+        <div id="ctlCell">
+          <p class="small">替每一個工作選一個負責的地方。</p>
+          <div id="jobs"></div>
+        </div>
+        <div id="ctlBuild">
+          <label class="ctl">小零件（單體） <span class="vn">đơn phân</span></label>
+          <div class="seg" id="mono"></div>
+          <label class="ctl" for="cnt">接幾個：<b id="cntV">6</b> 個</label>
+          <input type="range" id="cnt" min="2" max="12" step="1" value="6">
+        </div>
+        <p class="why" id="ctlWhy"></p>
+        <button class="go" id="go" disabled>先完成預測</button>
+      </section>
+    </div>
+
+    <div>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="實驗示意圖"></svg><div class="clock" id="clock"></div></div>
+      <table class="book" aria-label="帳本">
+        <thead id="bookH"></thead>
+        <tbody id="book"></tbody>
+      </table>
+      <div class="result hidden" id="result" aria-live="polite"></div>
+      <section class="card hidden" id="xferCard" style="margin-top:12px">
+        <div class="q" id="xQ"></div>
+        <div class="opts" id="xOpts"></div>
+        <p id="xFb"></p>
+      </section>
+    </div>
+  </div>
+
+  <details class="log card" style="margin-top:18px">
+    <summary><b>作答紀錄</b>（<span id="logN">0</span> 筆，存在這台裝置）</summary>
+    <p class="small">每次預測、實驗與應用題都會記下來。按「複製」貼到表單或試算表，就能比較課前與課後。</p>
+    <textarea id="logT" readonly aria-label="作答紀錄"></textarea>
+    <p><button id="copy">複製紀錄</button> <button id="clear">清除紀錄</button> <span class="small" id="copyMsg"></span></p>
+  </details>
+  <p class="small">概念模型：數字經過簡化。一個葡萄糖在有氧時大約可以做出 30 個 ATP，沒有氧時只做出 2 個（第 13–15 週會詳細學）。細胞裡的分工也只畫了最主要的部分。</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=8,STARCH=6;
+const PLACES=[['nucleus','細胞核'],['mito','粒線體'],['ribo','核糖體（很多在粗糙內質網上）'],['golgi','高基氏體'],['mem','細胞膜']];
+const PN=Object.fromEntries(PLACES);
+const JOBS=[
+ {k:'dna',s:'保管 DNA',t:'保管大部分的 DNA',ans:'nucleus',fb:{mito:'粒線體確實有一點點自己的 DNA，但大部分 DNA 在細胞核。',ribo:'核糖體讀的是 RNA 的訊息，DNA 不放在這裡。',golgi:'高基氏體包裝蛋白質，不放 DNA。',mem:'細胞膜是邊界，不放 DNA。'}},
+ {k:'atp',s:'做大部分 ATP',t:'用氧氣做出大部分的 ATP',ans:'mito',fb:{nucleus:'細胞核保管 DNA，不負責做 ATP。',ribo:'核糖體做蛋白質，要用 ATP，不做 ATP。',golgi:'高基氏體包裝蛋白質，不做 ATP。',mem:'細胞膜控制進出，不是做大部分 ATP 的地方。'}},
+ {k:'prot',s:'接成蛋白質',t:'把胺基酸接成蛋白質',ans:'ribo',fb:{nucleus:'細胞核裡有做蛋白質的「說明書」（DNA），但蛋白質是在核糖體上接起來的。',mito:'粒線體做 ATP。',golgi:'高基氏體是「包裝、分送」蛋白質，不是把胺基酸接起來的地方。',mem:'細胞膜不接胺基酸。'}},
+ {k:'pack',s:'包裝、分送',t:'包裝蛋白質，送到該去的地方',ans:'golgi',fb:{nucleus:'細胞核不包裝蛋白質。',mito:'粒線體做 ATP。',ribo:'核糖體負責「做」蛋白質；做好以後，交給高基氏體包裝、分送。',mem:'細胞膜是最後的出口，包裝在高基氏體。'}},
+ {k:'gate',s:'控制進出',t:'控制什麼東西進出細胞',ans:'mem',fb:{nucleus:'細胞核的膜只管核的進出，整個細胞的邊界是細胞膜。',mito:'粒線體做 ATP。',ribo:'核糖體做蛋白質。',golgi:'高基氏體包裝、分送蛋白質。'}}];
+const MONO={glc:{t:'葡萄糖',vn:'glucose',c:'var(--glc)',poly:'多醣（像澱粉、肝醣）',cls:'碳水化合物'},
+ aa:{t:'胺基酸',vn:'amino acid',c:'var(--net)',poly:'蛋白質（一條長鏈）',cls:'蛋白質'},
+ nt:{t:'核苷酸',vn:'nucleotide',c:'var(--dna)',poly:'核酸（DNA 或 RNA）',cls:'核酸'},
+ fa:{t:'脂肪酸',vn:'fatty acid',c:'var(--atp)',poly:null,cls:'脂質'}};
+const S={
+ food:{name:'飯怎麼變成力氣？',vn:'Cơm biến thành sức lực thế nào?',ctl:'ctlFood',
+  goal:'讓肌肉拿到 ATP。先讓三個步驟都打開、氧氣充足跑一次；再把氧氣調成「不足」跑一次，比較做出的 ATP。',
+  pred:{q:'吃下一碗飯，肌肉細胞真正拿來做事的「能量貨幣」是什麼？',opts:[
+   {t:'澱粉',ok:0,fb:'澱粉是很大的分子，要先消化成葡萄糖，才能被吸收。肌肉不能直接用澱粉。'},
+   {t:'葡萄糖',ok:0,fb:'葡萄糖是燃料。細胞要先把葡萄糖的能量轉存到 ATP，再用 ATP 做事。葡萄糖不等於 ATP。'},
+   {t:'ATP',ok:1,fb:'對。澱粉 → 葡萄糖 → 進細胞 → 能量轉存到 ATP → 肌肉用 ATP 收縮。'}]},
+  check(r,seen){
+   if(!r.digest)return[0,'澱粉沒有被拆開。澱粉太大，進不了血液，肌肉一個 ATP 都拿不到。把「消化」打開。'];
+   if(!r.absorb)return[0,`澱粉拆成了 ${r.gut} 份葡萄糖，可是都留在腸道，沒有進血液。把「吸收」打開。`];
+   if(seen.on==null||seen.off==null)return[-1,`氧氣${r.o2?'充足':'不足'}時，肌肉做出 ${r.atp} 個 ATP。現在換另一種氧氣條件，再跑一次比較。`];
+   return[1,`比較：氧氣充足時做出 ${seen.on} 個 ATP，不足時只有 ${seen.off} 個。同樣的葡萄糖，有氧時粒線體能做出多很多 ATP。`];},
+  x:{q:'跑步跑太快，肌肉的氧氣不夠。肌肉會怎樣？',opts:[
+   {t:'ATP 做得少，肌肉很快就累',ok:1,fb:'對。沒有足夠的氧，粒線體做不了大部分的 ATP。'},
+   {t:'ATP 做得更多，因為很努力',ok:0,fb:'氧氣不夠時，一個葡萄糖只能做出很少的 ATP，不會更多。'},
+   {t:'沒有影響，因為葡萄糖還在',ok:0,fb:'葡萄糖還在，可是要把它的能量轉成 ATP，大部分要靠粒線體用氧。'}]}},
+ cell:{name:'細胞裡的工作分配',vn:'Phân công trong tế bào',ctl:'ctlCell',
+  goal:'替五個工作選對負責的地方，讓細胞順利工作一天。',
+  pred:{q:'細菌（原核細胞）沒有細胞核。細菌有沒有 DNA？',opts:[
+   {t:'有，DNA 在細胞質裡的一個區域',ok:1,fb:'對。原核細胞沒有細胞核，但有 DNA，放在細胞質裡的一個區域（擬核）。'},
+   {t:'沒有，因為沒有細胞核',ok:0,fb:'沒有細胞核，不等於沒有 DNA。每一個細胞都有 DNA。細菌的 DNA 放在細胞質裡。'},
+   {t:'有，DNA 放在粒線體裡',ok:0,fb:'細菌沒有粒線體。細菌的 DNA 放在細胞質裡的一個區域。'}]},
+  check(r){
+   if(r.wrong.length)return[0,`${5-r.wrong.length} 個工作分對了。${r.wrong.map(w=>w.pick?`「${w.t}」不是${PN[w.pick].replace(/（.*）/,'')}：${w.fb}`:`「${w.t}」還沒選地方。`).join(' ')}`];
+   return[1,'成功：細胞核保管大部分 DNA；核糖體把胺基酸接成蛋白質，高基氏體包裝、分送；粒線體用氧做出大部分 ATP；細胞膜控制進出。'];},
+  x:{q:'肌肉細胞要用很多 ATP。肌肉細胞裡，哪一種胞器特別多？',opts:[
+   {t:'粒線體',ok:1,fb:'對。要很多 ATP 的細胞，粒線體特別多。'},
+   {t:'細胞核',ok:0,fb:'細胞核保管 DNA，和要用多少 ATP 沒有直接關係。'},
+   {t:'高基氏體',ok:0,fb:'高基氏體多的是要分送很多蛋白質的細胞，例如分泌消化酵素的細胞。'}]}},
+ build:{name:'小零件接成大分子',vn:'Nối đơn phân thành phân tử lớn',ctl:'ctlBuild',
+  goal:'用小零件接出三種大分子：多醣、蛋白質、核酸。也試試看脂肪酸。',
+  pred:{q:'下面哪一類生物分子，「不是」由同一種小零件一個接一個接成的長鏈？',opts:[
+   {t:'脂質',ok:1,fb:'對。脂肪是 1 個甘油接 3 個脂肪酸，不是一長串重複的單體。所以脂質不是典型的聚合物。'},
+   {t:'蛋白質',ok:0,fb:'蛋白質是胺基酸一個接一個接成的長鏈，是聚合物。'},
+   {t:'核酸',ok:0,fb:'核酸（DNA、RNA）是核苷酸一個接一個接成的長鏈，是聚合物。'},
+   {t:'多醣',ok:0,fb:'多醣（例如澱粉）是葡萄糖一個接一個接成的長鏈，是聚合物。'}]},
+  check(r,seen){
+   if(r.mono==='fa')return[-1,'脂肪酸不會一個接一個接成長鏈。3 個脂肪酸接在 1 個甘油上，就是脂肪（三酸甘油酯），只有 4 個零件。'+(seen.made.size<3?`還要做：${['glc','aa','nt'].filter(k=>!seen.made.has(k)).map(k=>MONO[k].poly.replace(/（.*）/,'')).join('、')}。`:'')];
+   const left=['glc','aa','nt'].filter(k=>!seen.made.has(k));
+   if(left.length)return[-1,`接好了：${r.n} 個${MONO[r.mono].t}接成${MONO[r.mono].poly}，放出 ${r.n-1} 個水。還要做：${left.map(k=>MONO[k].poly.replace(/（.*）/,'')).join('、')}。`];
+   return[1,`成功：三種大分子都做出來了。每接一次就放出 1 個水，所以 ${r.n} 個零件放出 ${r.n-1} 個水。`+(seen.fa?'脂肪酸接不成長鏈，脂質不是典型的聚合物。':'再選「脂肪酸」試試看，會不一樣。')];},
+  x:{q:'吃下澱粉以後，身體把它拆回葡萄糖（消化）。拆開的時候，水是用掉還是放出？',opts:[
+   {t:'用掉水',ok:1,fb:'對。接起來時放出水，拆開時要加回水，這叫水解。'},
+   {t:'放出水',ok:0,fb:'放出水的是「接起來」。拆開剛好相反，要用掉水。'},
+   {t:'跟水沒有關係',ok:0,fb:'接起來時每接一次放出 1 個水；拆開時每拆一次用掉 1 個水。'}]}}
+};
+let cur='food',st,pred=null,runs=0,timer=null,xDone=false,seen={};
+let cfg={digest:true,absorb:true,o2:true,mono:'glc',n:6,assign:{}};
+let log=[];try{log=JSON.parse(localStorage.getItem('w01Log')||'[]')}catch(e){log=[]}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addLog(step,what,res){log.push({t:new Date().toLocaleString('zh-TW'),情境:S[cur].name,步驟:step,內容:what,結果:res});try{localStorage.setItem('w01Log',JSON.stringify(log))}catch(e){}showLog()}
+function showLog(){$('logN').textContent=log.length;const h='時間,情境,步驟,內容,結果';$('logT').value=[h,...log.map(r=>[r.t,r.情境,r.步驟,r.內容,r.結果].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n')}
+function setStep(n){[...$('steps').children].forEach((li,i)=>{li.className=i+1===n?'on':i+1<n?'done':''})}
+function fresh(){st={t:0,starch:STARCH,gut:0,blood:0,used:0,atp:0,made:null,last:null}}
+function seg(id,items,key){
+ $(id).innerHTML=items.map(([v,t])=>`<button data-v="${v}" aria-pressed="${String(cfg[key])===String(v)}">${t}</button>`).join('');
+ $(id).onclick=e=>{const b=e.target.closest('button');if(!b||timer)return;const v=b.dataset.v;cfg[key]=v==='true'?true:v==='false'?false:v;renderCtl();draw()}}
+function renderCtl(){
+ for(const k of['ctlFood','ctlCell','ctlBuild'])$(k).classList.toggle('hidden',S[cur].ctl!==k);
+ seg('digest',[[true,'開'],[false,'關']],'digest');seg('absorb',[[true,'開'],[false,'關']],'absorb');
+ seg('o2',[[true,'充足'],[false,'不足']],'o2');
+ seg('mono',Object.entries(MONO).map(([k,m])=>[k,m.t]),'mono');
+ $('jobs').innerHTML=JOBS.map(j=>`<label class="ctl" for="job_${j.k}">${j.t}</label><select id="job_${j.k}" data-k="${j.k}"><option value="">— 選一個地方 —</option>${PLACES.map(([v,t])=>`<option value="${v}" ${cfg.assign[j.k]===v?'selected':''}>${t}</option>`).join('')}</select>`).join('');
+ $('ctlWhy').textContent=cur==='food'?'三個步驟要依順序：消化 → 吸收 → 細胞做 ATP。':cur==='cell'?'選完五個，再按下面的按鈕。':'每接一次，會放出 1 個水。'}
+$('jobs').onchange=e=>{const s=e.target.closest('select');if(!s)return;cfg.assign[s.dataset.k]=s.value;st.last=null;book();draw()};
+$('cnt').oninput=e=>{cfg.n=+e.target.value;$('cntV').textContent=cfg.n;draw()};
+function goLabel(){return cur==='food'?`開始實驗（${T} 秒）`:cur==='cell'?'讓細胞工作一天':'接起來'}
+function pick(){const sc=S[cur];
+ $('cases').innerHTML=Object.keys(S).map(k=>`<button class="case" data-k="${k}" aria-pressed="${k===cur}"><b>${S[k].name}</b><span class="vn">${S[k].vn}</span></button>`).join('');
+ $('goal').innerHTML=`<b>任務：</b>${sc.goal}`;
+ $('predQ').textContent='1 先預測：'+sc.pred.q;
+ $('predOpts').innerHTML=sc.pred.opts.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join('');
+ $('predNote').textContent='先選一個答案，實驗後再對照。';
+ pred=null;runs=0;xDone=false;seen={made:new Set()};$('go').disabled=true;$('go').textContent='先完成預測';
+ $('result').className='result hidden';$('xferCard').classList.add('hidden');
+ cfg={digest:true,absorb:true,o2:true,mono:'glc',n:6,assign:{}};$('cnt').value=6;$('cntV').textContent=6;
+ fresh();renderCtl();book();draw();setStep(1)}
+$('cases').onclick=e=>{const b=e.target.closest('.case');if(!b||timer)return;cur=b.dataset.k;pick()};
+$('predOpts').onclick=e=>{const b=e.target.closest('button');if(!b||pred!==null)return;pred=+b.dataset.i;
+ [...$('predOpts').children].forEach((x,i)=>{x.classList.toggle('pick',i===pred);x.disabled=true});
+ $('predNote').textContent='已記下你的預測。現在設定條件，按下面的按鈕。';
+ $('go').disabled=false;$('go').textContent=goLabel();setStep(2);addLog('預測',S[cur].pred.q,S[cur].pred.opts[pred].t)};
+function tick(){st.t++;
+ if(st.blood>0){st.blood--;st.used++;st.atp+=cfg.o2?30:2}          // 肌肉：用掉 1 份葡萄糖
+ if(cfg.absorb&&st.gut>0){st.gut--;st.blood++}                    // 吸收：腸道 → 血液
+ if(cfg.digest&&st.starch>0){st.starch--;st.gut++}                // 消化：澱粉 → 葡萄糖
+ book();draw();if(st.t>=T)finish()}
+$('go').onclick=()=>{if(timer||pred===null)return;$('result').className='result hidden';
+ if(cur==='food'){fresh();book();timer=setInterval(tick,450);$('fig').classList.add('running');$('go').disabled=true;$('go').textContent='實驗進行中…';draw();return}
+ if(cur==='cell'){const wrong=JOBS.filter(j=>cfg.assign[j.k]!==j.ans).map(j=>({t:j.t,pick:cfg.assign[j.k]||'',fb:cfg.assign[j.k]?j.fb[cfg.assign[j.k]]:''}));
+  st.last={wrong};book();draw();done({wrong},`分配：${JOBS.map(j=>j.t+'→'+(PN[cfg.assign[j.k]]||'未選')).join('；')}`);return}
+ st.made={mono:cfg.mono,n:cfg.n};if(cfg.mono==='fa')seen.fa=true;else seen.made.add(cfg.mono);
+ book();draw();done({mono:cfg.mono,n:cfg.n},`${cfg.n} 個${MONO[cfg.mono].t}`)};
+function finish(){clearInterval(timer);timer=null;$('fig').classList.remove('running');
+ const r={digest:cfg.digest,absorb:cfg.absorb,o2:cfg.o2,atp:st.atp,gut:st.gut};
+ if(cfg.digest&&cfg.absorb)seen[cfg.o2?'on':'off']=st.atp;
+ $('go').disabled=false;done(r,`消化${cfg.digest?'開':'關'}、吸收${cfg.absorb?'開':'關'}、氧氣${cfg.o2?'充足':'不足'}`)}
+function done(r,cond){const sc=S[cur];runs++;
+ const [state,msg]=sc.check(r,seen);
+ const po=sc.pred.opts[pred];
+ $('result').className='result '+(state===1?'ok':state===0?'no':'');
+ $('result').innerHTML=`<p><b>${state===1?'任務完成':state===0?'還沒完成':'繼續'}</b>（${esc(cond)}）</p><p>${esc(msg)}</p>`+
+  (state===1||runs===1?`<p><b>對照你的預測「${esc(po.t)}」：</b>${esc(po.fb)}</p>`:'');
+ addLog('實驗',cond,state===1?msg:(state===0?'未完成：':'')+msg);
+ $('go').textContent=cur==='food'?'換條件再跑一次':goLabel();setStep(state===1?4:3);
+ if((state===1||runs>=3)&&!xDone)showX()}
+function showX(){const x=S[cur].x;$('xferCard').classList.remove('hidden');$('xQ').textContent='4 換個問法：'+x.q;$('xFb').textContent='';
+ $('xOpts').innerHTML=x.opts.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join('');
+ $('xOpts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=x.opts[+b.dataset.i];
+  b.classList.add(o.ok?'right':'wrong');$('xFb').textContent=o.fb;if(!xDone)addLog('應用',x.q,o.t+(o.ok?'（對）':'（錯）'));if(o.ok){xDone=true;[...$('xOpts').children].forEach(y=>y.disabled=true)}}}
+function book(){
+ if(cur==='food'){$('bookH').innerHTML='<tr><th>帳本 <span class="vn">Sổ sách</span></th><th>澱粉</th><th>葡萄糖</th><th>ATP</th></tr>';
+  $('book').innerHTML=`<tr><td>腸道</td><td>${st.starch}</td><td class="g">${st.gut}</td><td>—</td></tr><tr><td>血液</td><td>—</td><td class="g">${st.blood}</td><td>—</td></tr><tr><td>肌肉細胞</td><td>—</td><td class="g">用掉 ${st.used}</td><td class="t">${st.atp}</td></tr>`;
+  $('clock').textContent=`${st.t} / ${T} 秒`;return}
+ $('clock').textContent='';
+ if(cur==='cell'){$('bookH').innerHTML='<tr><th>工作</th><th>你選的地方</th><th></th></tr>';
+  $('book').innerHTML=JOBS.map(j=>{const p=cfg.assign[j.k],res=st.last?(p===j.ans?'✓':'✗'):'';return`<tr><td>${j.t}</td><td style="font-size:15px">${p?PN[p].replace(/（.*）/,''):'—'}</td><td class="${res==='✗'?'bad':'g'}">${res}</td></tr>`}).join('');return}
+ $('bookH').innerHTML='<tr><th>帳本 <span class="vn">Sổ sách</span></th><th>零件</th><th>接了幾次</th><th>放出的水</th></tr>';
+ const m=st.made;$('book').innerHTML=m?(m.mono==='fa'?`<tr><td>脂肪（三酸甘油酯）</td><td>1 甘油＋3 脂肪酸</td><td>3</td><td>3</td></tr>`:`<tr><td>${MONO[m.mono].poly}</td><td>${m.n}</td><td>${m.n-1}</td><td>${m.n-1}</td></tr>`):'<tr><td colspan="4" class="small" style="font-size:14px;font-weight:400;text-align:center">還沒接</td></tr>'}
+const svg=$('svg');
+function draw(){const w=svg.getBoundingClientRect().width||800,narrow=w<560;
+ if(cur==='food')return drawFood(narrow);if(cur==='cell')return drawCell(narrow);return drawBuild(narrow)}
+function boxT(x,y,w,h,t,sub,stroke,dash){return`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="14" fill="var(--chip)" stroke="${stroke}" stroke-width="2.5" ${dash?'stroke-dasharray="6 5"':''}/><text x="${x}" y="${y-4}" text-anchor="middle" font-size="16" font-weight="700" fill="${dash?'var(--mute)':'var(--ink)'}">${t}</text><text x="${x}" y="${y+16}" text-anchor="middle" font-size="13" fill="var(--mute)">${sub}</text>`}
+const AH='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker></defs>';
+function drawFood(narrow){const VW=narrow?420:760,VH=narrow?520:300;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+ const P=narrow?{gut:[210,86],blood:[210,262],mus:[210,438]}:{gut:[120,150],blood:[380,150],mus:[640,150]},bw=narrow?250:200,bh=96,live=!!timer;
+ const arr=(a,b,on,lab)=>{const[x1,y1]=P[a],[x2,y2]=P[b];const sx=narrow?x1:x1+bw/2+6,sy=narrow?y1+bh/2+6:y1,ex=narrow?x2:x2-bw/2-8,ey=narrow?y2-bh/2-8:y2;
+  return`<path d="M${sx},${sy} L${ex},${ey}" stroke="${on?'var(--glc)':'var(--bad)'}" stroke-width="3" fill="none" ${on&&live?'class="flow" stroke-dasharray="8 4"':on?'':'stroke-dasharray="3 6"'} marker-end="url(#ah)"/><text x="${(sx+ex)/2+(narrow?12:0)}" y="${(sy+ey)/2-(narrow?0:12)}" ${narrow?'':'text-anchor="middle"'} font-size="13" font-weight="700" fill="${on?'var(--glc)':'var(--bad)'}">${lab}</text>`};
+ let s=AH;
+ s+=arr('gut','blood',cfg.absorb,cfg.absorb?'吸收':'吸收：關');s+=arr('blood','mus',true,'送到細胞');
+ s+=boxT(...P.gut,bw,bh,'腸道',`澱粉 ${st.starch} · 葡萄糖 ${st.gut}`,cfg.digest?'var(--glc)':'var(--bad)');
+ s+=`<text x="${P.gut[0]}" y="${narrow?P.gut[1]-bh/2-10:P.gut[1]+bh/2+20}" text-anchor="middle" font-size="12" font-weight="700" fill="${cfg.digest?'var(--glc)':'var(--bad)'}">${cfg.digest?'消化：澱粉 → 葡萄糖':'消化：關（澱粉太大）'}</text>`;
+ s+=boxT(...P.blood,bw,bh,'血液',`葡萄糖 ${st.blood}`,'var(--net)');
+ s+=boxT(...P.mus,bw,bh,'肌肉細胞',`ATP ${st.atp}`,'var(--atp)');
+ s+=`<text x="${P.mus[0]}" y="${P.mus[1]+bh/2+20}" text-anchor="middle" font-size="12" font-weight="700" fill="${cfg.o2?'var(--atp)':'var(--bad)'}">${cfg.o2?'有氧：粒線體，1 葡萄糖 ≈ 30 ATP':'缺氧：1 葡萄糖只有 2 ATP'}</text>`;
+ svg.innerHTML=s}
+function drawCell(narrow){const VW=narrow?420:760,VH=narrow?460:340;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+ const cx=VW/2,cy=VH/2,rx=narrow?190:340,ry=narrow?210:150;let s='';
+ s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--water)" stroke="var(--net)" stroke-width="5"/>`;
+ const O=narrow?{nucleus:[cx-40,cy-60],mito:[cx+110,cy+90],ribo:[cx-90,cy+110],golgi:[cx+90,cy-90],mem:[cx,cy-ry+2]}:{nucleus:[cx-120,cy-10],mito:[cx+200,cy+60],ribo:[cx+10,cy+90],golgi:[cx+130,cy-70],mem:[cx,cy-ry+2]};
+ s+=`<circle cx="${O.nucleus[0]}" cy="${O.nucleus[1]}" r="${narrow?58:68}" fill="color-mix(in srgb,var(--dna) 16%,var(--chip))" stroke="var(--dna)" stroke-width="3"/>`;
+ s+=`<ellipse cx="${O.mito[0]}" cy="${O.mito[1]}" rx="56" ry="26" fill="color-mix(in srgb,var(--atp) 18%,var(--chip))" stroke="var(--atp)" stroke-width="3"/>`;
+ s+=`<path d="M${O.ribo[0]-70},${O.ribo[1]-14} q35,-18 70,0 t70,0 M${O.ribo[0]-70},${O.ribo[1]+10} q35,-18 70,0 t70,0" stroke="var(--net)" stroke-width="4" fill="none"/>`;
+ for(let i=0;i<7;i++)s+=`<circle cx="${O.ribo[0]-66+i*22}" cy="${O.ribo[1]-20+(i%2)*4}" r="4" fill="var(--ink)"/>`;
+ for(let i=0;i<3;i++)s+=`<path d="M${O.golgi[0]-50},${O.golgi[1]-14+i*14} q50,-16 100,0" stroke="var(--glc)" stroke-width="5" fill="none"/>`;
+ const owner={};JOBS.forEach(j=>{const p=cfg.assign[j.k];if(p)(owner[p]=owner[p]||[]).push(j)});
+ for(const [p,name] of PLACES){const[x,y]=O[p];const jobs=owner[p]||[];const short=name.replace(/（.*）/,'');
+  s+=`<text x="${x}" y="${p==='mem'?y+24:y+(p==='nucleus'?-4:p==='ribo'?34:-30)}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${short}</text>`;
+  jobs.forEach((j,i)=>{const ok=st.last?j.ans===p:null,c=ok===null?'var(--net)':ok?'var(--earn)':'var(--bad)';
+   const ty=(p==='mem'?y+44:p==='nucleus'?y+16:p==='ribo'?y+52:p==='mito'?y+46:y+30)+i*20;
+   s+=`<text x="${x}" y="${ty}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${ok===null?'':ok?'✓ ':'✗ '}${j.s}</text>`})}
+ svg.innerHTML=s}
+function drawBuild(narrow){const VW=narrow?420:760,VH=narrow?360:300;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+ const m=MONO[cfg.mono],made=st.made;let s='';
+ s+=`<text x="${VW/2}" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${made?(made.mono==='fa'?'脂肪：1 個甘油＋3 個脂肪酸':`${MONO[made.mono].poly}`):`準備：${cfg.n} 個${m.t}`}</text>`;
+ if(made&&made.mono==='fa'){const gx=VW/2-120,gy=150;
+  s+=`<rect x="${gx-30}" y="${gy-70}" width="60" height="140" rx="10" fill="var(--chip)" stroke="var(--ink)" stroke-width="2.5"/><text x="${gx}" y="${gy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">甘油</text>`;
+  for(let i=0;i<3;i++){const y=gy-46+i*46;s+=`<path d="M${gx+30},${y} ${Array.from({length:8},(_,k)=>`L${gx+60+k*26},${y+(k%2?-10:10)}`).join(' ')}" stroke="var(--atp)" stroke-width="5" fill="none"/>`}
+  s+=`<text x="${VW/2}" y="${VH-24}" text-anchor="middle" font-size="13" fill="var(--mute)">不是一長串重複的零件 → 脂質不是典型的聚合物</text>`;
+ }else{const n=made?made.n:cfg.n,cols=narrow?6:12,r=narrow?20:22,gap=narrow?64:58,x0=VW/2-(Math.min(n,cols)-1)*gap/2;
+  for(let i=0;i<n;i++){const row=Math.floor(i/cols),x=x0+(i%cols)*gap,y=110+row*90;
+   if(made&&i%cols)s+=`<line x1="${x-gap+r}" y1="${y}" x2="${x-r}" y2="${y}" stroke="${m.c}" stroke-width="5"/>`;
+   if(made&&i%cols===0&&i)s+=`<path d="M${x0+(cols-1)*gap},${y-90+r} C${x0+(cols-1)*gap},${y-40} ${x},${y-50} ${x},${y-r}" stroke="${MONO[made.mono].c}" stroke-width="5" fill="none"/>`;
+   s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="color-mix(in srgb,${(made?MONO[made.mono]:m).c} 20%,var(--chip))" stroke="${(made?MONO[made.mono]:m).c}" stroke-width="3"/>`;
+   if(made&&i)s+=`<text x="${x-gap/2}" y="${y+(made?44:0)}" text-anchor="middle" font-size="16" fill="var(--net)">💧</text>`}
+  s+=`<text x="${VW/2}" y="${VH-24}" text-anchor="middle" font-size="13" fill="var(--mute)">${made?`接了 ${n-1} 次，放出 ${n-1} 個水（H₂O）`:'按「接起來」'}</text>`}
+ if(made&&made.mono!==cfg.mono)s+=`<text x="${VW/2}" y="58" text-anchor="middle" font-size="12" fill="var(--mute)">（換了零件，再按「接起來」）</text>`;
+ svg.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+$('copy').onclick=()=>{navigator.clipboard.writeText($('logT').value).then(()=>{$('copyMsg').textContent='已複製。'}).catch(()=>{$('logT').select();$('copyMsg').textContent='無法自動複製，已選取文字，請按 Ctrl+C。'})};
+$('clear').onclick=()=>{log=[];try{localStorage.removeItem('w01Log')}catch(e){}showLog();$('copyMsg').textContent='已清除。'};
+$('back01').onclick=()=>{let inSlides=false;try{inSlides=window.parent!==window&&/\/vi-a2\/w01\.html$/.test(window.parent.location.pathname)}catch(e){}
+ if(inSlides)window.parent.postMessage({type:'learning-lab-return',week:1},window.location.origin);else window.top.location.href=new URL('../../vi-a2/w01.html#/handwrite',window.location.href).href};
+window.addEventListener('message',e=>{if(e.origin!==window.location.origin||e.data?.type!=='learning-lab-pause'||!timer)return;
+ clearInterval(timer);timer=null;$('fig').classList.remove('running');$('go').disabled=false;$('go').textContent=goLabel();
+ $('result').className='result';$('result').textContent='離開頁面時實驗已暫停，請重新按「開始實驗」。'});
+showLog();pick();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W02 · 緩衝液實驗室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Same bench as W13/W14 ledger-lab: predict → mix and add → compare → apply.
+   PICTURE: a beaker of HA (red) and A⁻ (blue) particles, a pH meter and a pH trace.
+   Model: pH = pKa + log(A⁻/HA) while both are present; 1 份 = 0.001 mol in 1 L. Stacks under 760px. */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#10141b);--panel:light-dark(#f4f6f9,#181e28);--ink:light-dark(#141a22,#e8edf4);--mute:light-dark(#5a6573,#9aa6b5);
+--line:light-dark(#d8dee6,#2c3542);--ha:light-dark(#c8382f,#ff7b70);--a:light-dark(#2350c8,#7ea2ff);--oh:light-dark(#7a4aa0,#c49bf0);
+--net:light-dark(#2350c8,#7ea2ff);--bad:light-dark(#c8382f,#ff7b70);--earn:light-dark(#16865a,#4fd39a);--chip:light-dark(#ffffff,#202836);--water:light-dark(#e6f1fb,#17283a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.vn{font-family:"Be Vietnam Pro","Noto Sans TC",sans-serif;color:var(--mute);font-size:13px}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px}
+p{margin:.3em 0}
+.lead{color:var(--mute);max-width:70ch}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.case{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--chip);display:block}
+.case b{display:block;font-size:17px}.case[aria-pressed=true]{border-color:var(--net);box-shadow:0 0 0 3px color-mix(in srgb,var(--net) 22%,transparent)}
+.case:focus-visible,button:focus-visible{outline:3px solid var(--net);outline-offset:2px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;padding:0;list-style:none}
+.steps li{padding:4px 12px;border-radius:99px;background:var(--panel);color:var(--mute);font-size:14px}
+.steps li.on{background:var(--net);color:#fff}.steps li.done{color:var(--earn)}
+.goal{background:var(--panel);border-radius:12px;padding:12px 16px;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+.q{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+button{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);padding:8px 12px;cursor:pointer;text-align:left}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pick{border-color:var(--net);background:color-mix(in srgb,var(--net) 14%,var(--chip))}
+button.right{border-color:var(--earn);background:color-mix(in srgb,var(--earn) 14%,var(--chip))}
+button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--chip))}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.seg button{flex:1 1 auto;text-align:center;padding:8px 10px}
+.seg button[aria-pressed=true]{border-color:var(--net);background:var(--net);color:#fff}
+label.ctl{display:block;font-weight:500;margin-top:4px}
+.why{font-size:13px;color:var(--mute);margin:-6px 0 10px}
+.go{width:100%;text-align:center;background:var(--net);color:#fff;border-color:var(--net);font-weight:700;margin-top:4px}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.adds button{text-align:center;font-weight:700}
+#addAcid:not(:disabled){border-color:var(--ha);color:var(--ha)}#addBase:not(:disabled){border-color:var(--oh);color:var(--oh)}
+.fig{position:relative;background:var(--panel);border-radius:14px;padding:4px}.fig>svg{display:block;width:100%;height:auto}
+table.book{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;background:var(--panel);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+.book th,.book td{padding:6px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.book th{font-size:13px;color:var(--mute);font-weight:500}.book td:first-child,.book th:first-child{text-align:left}
+.book td{font-size:19px;font-weight:700}.book td:first-child{font-size:14px;font-weight:500}
+.book tr:last-child td{border-bottom:0}.book .h{color:var(--ha)}.book .a{color:var(--a)}
+.result{margin-top:14px;border-left:5px solid var(--net);background:var(--panel);border-radius:0 12px 12px 0;padding:12px 16px}
+.result.ok{border-color:var(--earn)}.result.no{border-color:var(--bad)}
+.hidden{display:none!important}
+.log textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+.small{font-size:13px;color:var(--mute)}
+svg text{font-family:"Noto Sans TC","Be Vietnam Pro",sans-serif}
+.topnav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}.topnav a{color:var(--net)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{order:-1}.book td{font-size:16px}.book th,.book td{padding:5px 6px}}
+@media(max-width:600px){.cases{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band">
+  <nav class="topnav"><span class="small">第 2 週 · 互動實驗 <span class="vn">Thí nghiệm tương tác</span></span><span><a href="simulation.html" target="_blank" rel="noopener">舊版六幕動畫 ↗</a> · <button id="back02" type="button">回本週課程 →</button></span></nav>
+  <h1>緩衝液實驗室</h1>
+  <p class="vn">Phòng thí nghiệm dung dịch đệm</p>
+  <p class="lead">選一個情境。先預測，再自己配緩衝液：選緩衝對、A⁻ 和 HA 的比例、份量。然後一份一份加酸或加鹼，看 pH 怎麼變。</p>
+
+  <div class="cases" id="cases" role="group" aria-label="情境"></div>
+  <ol class="steps" id="steps"><li>1 預測</li><li>2 操作</li><li>3 對照</li><li>4 應用</li></ol>
+  <div class="goal" id="goal"></div>
+
+  <div class="grid">
+    <div>
+      <section class="card" id="predCard">
+        <div class="q" id="predQ"></div>
+        <div class="opts" id="predOpts"></div>
+        <p class="small" id="predNote"></p>
+      </section>
+
+      <section class="card" id="ctlCard" style="margin-top:12px">
+        <h2>配溶液 <span class="vn">Pha dung dịch</span></h2>
+        <label class="ctl">緩衝對（弱酸 HA ／ 共軛鹼 A⁻） <span class="vn">cặp đệm</span></label>
+        <div class="seg" id="pair"></div>
+        <label class="ctl">比例　A⁻ : HA <span class="vn">tỉ lệ</span></label>
+        <div class="seg" id="ratio"></div>
+        <label class="ctl">份量 <span class="vn">lượng</span></label>
+        <div class="seg" id="size"></div>
+        <button class="go" id="go" disabled>先完成預測</button>
+        <div class="adds">
+          <button id="addAcid" disabled>＋1 份酸 H⁺</button>
+          <button id="addBase" disabled>＋1 份鹼 OH⁻</button>
+        </div>
+        <p class="why" id="ctlWhy" style="margin-top:8px"></p>
+      </section>
+    </div>
+
+    <div>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="燒杯、pH 計與 pH 變化圖"></svg></div>
+      <table class="book" aria-label="帳本">
+        <thead><tr><th>帳本 <span class="vn">Sổ sách</span></th><th>HA</th><th>A⁻</th><th>多出的 H⁺／OH⁻</th><th>pH</th></tr></thead>
+        <tbody id="book"></tbody>
+      </table>
+      <div class="result hidden" id="result" aria-live="polite"></div>
+      <section class="card hidden" id="xferCard" style="margin-top:12px">
+        <div class="q" id="xQ"></div>
+        <div class="opts" id="xOpts"></div>
+        <p id="xFb"></p>
+      </section>
+    </div>
+  </div>
+
+  <details class="log card" style="margin-top:18px">
+    <summary><b>作答紀錄</b>（<span id="logN">0</span> 筆，存在這台裝置）</summary>
+    <p class="small">每次預測、實驗與應用題都會記下來。按「複製」貼到表單或試算表，就能比較課前與課後。</p>
+    <textarea id="logT" readonly aria-label="作答紀錄"></textarea>
+    <p><button id="copy">複製紀錄</button> <button id="clear">清除紀錄</button> <span class="small" id="copyMsg"></span></p>
+  </details>
+  <p class="small">概念模型：1 份＝每公升 0.001 莫耳。HA 和 A⁻ 都有時，用 pH = pKa + log（A⁻／HA）計算；只剩一種時，用弱酸或弱鹼的近似公式；酸或鹼多出來時，用多出的量計算。真實溶液還有活性、溫度等影響。</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PAIRS={water:{t:'純水',pKa:null},a:{t:'甲 pKa 4.8',pKa:4.8},b:{t:'乙 pKa 6.4',pKa:6.4},c:{t:'丙 pKa 9.2',pKa:9.2}};
+const RATIOS=[['1:4',1,4],['1:2',1,2],['1:1',1,1],['2:1',2,1],['4:1',4,1]];
+const SIZES={small:{t:'小杯（共 10 份）',n:10},big:{t:'大杯（共 30 份）',n:30}};
+const f1=v=>String(Math.round(v*10)/10),f2=v=>(Math.round(v*100)/100).toFixed(2);
+const S={
+ ph7:{name:'配一杯 pH 7 的緩衝液',vn:'Pha dung dịch đệm pH 7',only:'acid',
+  onlyWhy:'這個情境只加酸。',
+  goal:'配一杯起始 pH 7.0（6.9–7.1）的緩衝液。再加 2 份酸，pH 要留在 6.5 以上。',
+  pred:{q:'要配 pH 7 的緩衝液，選哪一個緩衝對最好？',opts:[
+   {t:'甲（pKa 4.8）',ok:0,fb:'緩衝對在 pH = pKa ± 1 附近最有用。甲的 pKa 是 4.8，離 7 太遠：比例調到 4:1，pH 也只有 5.4。'},
+   {t:'乙（pKa 6.4）',ok:1,fb:'對。pKa 6.4 最接近 7。讓 A⁻ 比 HA 多一點（4:1），pH 就是 6.4 + 0.6 = 7.0。'},
+   {t:'丙（pKa 9.2）',ok:0,fb:'丙的 pKa 是 9.2，離 7 太遠：比例調到 1:4，pH 也還有 8.6。'},
+   {t:'純水（pH 7）',ok:0,fb:'純水的 pH 是 7，可是它沒有 A⁻ 可以接住 H⁺：加 1 份酸，pH 就掉到 3。'}]},
+  check(r){
+   if(r.pair==='water'){if(!r.acid)return[-1,'純水的起始 pH 是 7.0。加 2 份酸試試看。'];
+    return[0,`純水加了 ${r.acid} 份酸，pH 掉到 ${f2(r.ph)}。水裡沒有 A⁻ 可以接住 H⁺。換一個緩衝對。`];}
+   if(Math.abs(r.start-7)>0.1){const far=Math.abs(r.pKa-7)>1;
+    return[0,`起始 pH 是 ${f2(r.start)}，不是 7.0。pH = pKa + log（A⁻／HA）。`+(far?`這個緩衝對的 pKa 是 ${r.pKa}，離 7 太遠，比例怎麼調都到不了 7。`:r.start<7?'要讓 pH 比 pKa 高，A⁻ 要比 HA 多。':'A⁻ 太多了，比例調小一點。')];}
+   if(r.acid<2)return[-1,`起始 pH ${f2(r.start)}，配對了。現在加 2 份酸。`];
+   if(r.ph<6.5)return[0,`加了 ${r.acid} 份酸，pH 掉到 ${f2(r.ph)}。A⁻ 只剩 ${f1(r.a)} 份，不夠接住 H⁺。試試大杯。`];
+   return[1,`成功：起始 pH ${f2(r.start)}，加了 ${r.acid} 份酸，pH 是 ${f2(r.ph)}，只掉了 ${f2(r.start-r.ph)}。A⁻ 接住 H⁺ 變成 HA：A⁻ 從 ${f1(r.a0)} 份變成 ${f1(r.a)} 份。`];},
+  x:{q:'血液的 pH 約 7.4，主要的緩衝對是 H₂CO₃（HA）／ HCO₃⁻（A⁻），pKa 約 6.1。血液裡哪一個比較多？',opts:[
+   {t:'HCO₃⁻（A⁻）比較多',ok:1,fb:'對。pH 7.4 比 pKa 6.1 高，所以 A⁻ 比 HA 多（大約 20 倍）。'},
+   {t:'兩個一樣多',ok:0,fb:'一樣多時，pH = pKa = 6.1。血液是 7.4，比 pKa 高，所以 A⁻ 比較多。'},
+   {t:'H₂CO₃（HA）比較多',ok:0,fb:'HA 比較多時，pH 會比 pKa 低。血液 7.4 比 6.1 高，所以是 A⁻ 比較多。'}]}},
+ cap:{name:'一直加酸：緩衝容量',vn:'Thêm acid liên tục: dung lượng đệm',only:'acid',
+  onlyWhy:'這個情境只加酸。',
+  goal:'讓溶液吃下 8 份酸，pH 下降不超過 1。也要用純水加 1 份酸，做比較。',
+  pred:{q:'同一種緩衝液（乙，1:1），大杯和小杯的起始 pH 一樣。加一樣多的酸，哪一杯的 pH 變化比較小？',opts:[
+   {t:'大杯',ok:1,fb:'對。起始 pH 只看比例，可是能接住多少 H⁺ 要看 A⁻ 有幾份。大杯的 A⁻ 多，緩衝容量大。'},
+   {t:'一樣',ok:0,fb:'起始 pH 一樣，是因為比例一樣。可是小杯的 A⁻ 少，很快就用完；用完以後 pH 會大跳。'},
+   {t:'小杯',ok:0,fb:'小杯的 A⁻ 比較少，接住幾份 H⁺ 就用完了，pH 反而變化比較大。'}]},
+  check(r,seen){
+   if(r.pair==='water'){if(!r.acid)return[-1,'純水的起始 pH 是 7.0。加 1 份酸看看。'];
+    seen.water={acid:r.acid,ph:r.ph};
+    if(seen.buf)return[1,`比較：緩衝液吃下 ${seen.buf.acid} 份酸，pH 只掉了 ${f2(seen.buf.drop)}；純水只加 ${r.acid} 份酸，pH 就掉了 ${f2(7-r.ph)}。緩衝液的 A⁻ 接住 H⁺，純水沒有。A⁻ 越多，能接住的 H⁺ 越多，這叫緩衝容量。`];
+    return[-1,`純水只加 ${r.acid} 份酸，pH 就從 7.0 掉到 ${f2(r.ph)}。現在換甲、乙或丙，讓它吃下 8 份酸。`];}
+   const drop=r.start-r.ph;
+   if(drop>1)return[0,`加到第 ${r.acid} 份酸，pH 已經掉了 ${f2(drop)}（${f2(r.start)} → ${f2(r.ph)}）。A⁻ 剩 ${f1(r.a)} 份；A⁻ 用完，就接不住 H⁺。試試大杯，或讓 A⁻ 多一點。`];
+   if(r.acid<8)return[-1,`已加 ${r.acid} 份酸，pH 掉了 ${f2(drop)}。A⁻ 還有 ${f1(r.a)} 份。繼續加到 8 份。`];
+   seen.buf={acid:r.acid,drop};
+   if(seen.water)return[1,`比較：緩衝液吃下 ${r.acid} 份酸，pH 只掉了 ${f2(drop)}；純水只加 ${seen.water.acid} 份酸，pH 就掉了 ${f2(7-seen.water.ph)}。A⁻ 越多，能接住的 H⁺ 越多，這叫緩衝容量。`];
+   return[-1,`做到了：8 份酸只讓 pH 掉 ${f2(drop)}。最後一步：把緩衝對換成「純水」，配好後加 1 份酸，比較一下。`];},
+  x:{q:'糖尿病酮酸中毒時，酮酸一直進入血液。為什麼血液的 pH 最後還是會往下掉？',opts:[
+   {t:'HCO₃⁻（A⁻）一直被用掉，越來越少',ok:1,fb:'對。每接住一個 H⁺，就少一個 A⁻。緩衝容量有限，A⁻ 用完 pH 就掉。'},
+   {t:'緩衝液把 H⁺ 變不見了，所以不會掉',ok:0,fb:'H⁺ 沒有消失，是被 A⁻ 接住，變成 HA。A⁻ 會越來越少，最後接不住。'},
+   {t:'酮酸改變了緩衝對的 pKa',ok:0,fb:'pKa 是這個緩衝對自己的性質，不會因為加酸改變。改變的是 A⁻ 和 HA 的份數。'}]}},
+ base:{name:'加鹼：誰提供 H⁺？',vn:'Thêm base: ai cho H⁺?',only:'base',
+  onlyWhy:'這個情境只加鹼。',
+  goal:'這次加的是鹼（OH⁻）。配一杯緩衝液，加 3 份鹼，pH 上升不超過 0.5。',
+  pred:{q:'加鹼時，緩衝液裡是誰把 OH⁻ 中和掉？',opts:[
+   {t:'HA 放出 H⁺，和 OH⁻ 變成水',ok:1,fb:'對：HA + OH⁻ → A⁻ + H₂O。加鹼時用掉的是 HA。'},
+   {t:'A⁻ 把 OH⁻ 接住',ok:0,fb:'A⁻ 自己就是鹼，不會再接 OH⁻。加鹼時，是 HA 放出 H⁺ 和 OH⁻ 結合成水。'},
+   {t:'水把 OH⁻ 吸走',ok:0,fb:'純水沒有緩衝能力：加 1 份鹼，pH 就從 7 跳到 11。'}]},
+  check(r){
+   if(r.pair==='water'){if(!r.base)return[-1,'純水的起始 pH 是 7.0。加 1 份鹼看看。'];
+    return[0,`純水加了 ${r.base} 份鹼，pH 跳到 ${f2(r.ph)}。水裡沒有 HA 可以放出 H⁺。換一個緩衝對。`];}
+   const rise=r.ph-r.start;
+   if(rise>0.5)return[0,`加到第 ${r.base} 份鹼，pH 已經升了 ${f2(rise)}。HA 剩 ${f1(r.ha)} 份。HA 少，就撐不住。試試大杯，或讓 HA 多一點。`];
+   if(r.base<3)return[-1,`已加 ${r.base} 份鹼，pH 升了 ${f2(rise)}。HA 剩 ${f1(r.ha)} 份。繼續加到 3 份。`];
+   return[1,`成功：加了 ${r.base} 份鹼，pH 只升了 ${f2(rise)}。每一份 OH⁻ 都和 HA 放出的 H⁺ 變成水：HA 從 ${f1(r.ha0)} 份變成 ${f1(r.ha)} 份，A⁻ 從 ${f1(r.a0)} 份變成 ${f1(r.a)} 份。`];},
+  x:{q:'胃的內容物（很酸）進到小腸。胰液裡的 HCO₃⁻ 會怎麼做？',opts:[
+   {t:'接住 H⁺，變成 H₂CO₃',ok:1,fb:'對。HCO₃⁻ 是共軛鹼（A⁻），接住 H⁺ 變成 H₂CO₃（HA）。'},
+   {t:'放出 H⁺',ok:0,fb:'放出 H⁺ 的是 HA。HCO₃⁻ 是 A⁻，它接住 H⁺。'},
+   {t:'接住 OH⁻',ok:0,fb:'胃的內容物多的是 H⁺，不是 OH⁻。HCO₃⁻ 接住的是 H⁺。'}]}}
+};
+let cur='ph7',sol=null,pred=null,runs=0,xDone=false,seen={},hist=[],lastMsg='',ended=false;
+let cfg={pair:'b',ratio:2,size:'small'};
+let log=[];try{log=JSON.parse(localStorage.getItem('bufLog')||'[]')}catch(e){log=[]}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addLog(step,what,res){log.push({t:new Date().toLocaleString('zh-TW'),情境:S[cur].name,步驟:step,內容:what,結果:res});try{localStorage.setItem('bufLog',JSON.stringify(log))}catch(e){}showLog()}
+function showLog(){$('logN').textContent=log.length;const h='時間,情境,步驟,內容,結果';$('logT').value=[h,...log.map(r=>[r.t,r.情境,r.步驟,r.內容,r.結果].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n')}
+function setStep(n){[...$('steps').children].forEach((li,i)=>{li.className=i+1===n?'on':i+1<n?'done':''})}
+// ---- 化學模型 ----
+function pHof(s){
+ const L=v=>Math.log10(v*0.001);
+ if(s.exH>1e-9)return Math.max(0,-L(s.exH));
+ if(s.exOH>1e-9)return Math.min(14,14+L(s.exOH));
+ if(s.pKa==null)return 7;
+ if(s.ha>1e-9&&s.a>1e-9)return s.pKa+Math.log10(s.a/s.ha);
+ if(s.ha>1e-9)return Math.max(0,0.5*(s.pKa-L(s.ha)));          // 只剩弱酸
+ if(s.a>1e-9)return Math.min(14,14-0.5*((14-s.pKa)-L(s.a)));   // 只剩弱鹼
+ return 7}
+function mix(){const p=PAIRS[cfg.pair],[,ra,rh]=RATIOS[cfg.ratio],n=SIZES[cfg.size].n;
+ const a=p.pKa==null?0:n*ra/(ra+rh),ha=p.pKa==null?0:n*rh/(ra+rh);
+ sol={pair:cfg.pair,pKa:p.pKa,ha,a,ha0:ha,a0:a,exH:0,exOH:0,acid:0,base:0,last:null,ratio:RATIOS[cfg.ratio][0],size:cfg.size};
+ sol.start=pHof(sol);hist=[{k:'配好',ph:sol.start,ha,a,ex:''}]}
+function add(kind){const s=sol;let left=1;
+ if(kind==='acid'){s.acid++;
+  if(s.exOH>0){const u=Math.min(left,s.exOH);s.exOH-=u;left-=u}
+  if(left>0&&s.a>0){const u=Math.min(left,s.a);s.a-=u;s.ha+=u;left-=u}
+  if(left>0)s.exH+=left;s.last='acid'}
+ else{s.base++;
+  if(s.exH>0){const u=Math.min(left,s.exH);s.exH-=u;left-=u}
+  if(left>0&&s.ha>0){const u=Math.min(left,s.ha);s.ha-=u;s.a+=u;left-=u}
+  if(left>0)s.exOH+=left;s.last='base'}
+ for(const k of['ha','a','exH','exOH'])if(Math.abs(s[k])<1e-9)s[k]=0;
+ hist.push({k:kind==='acid'?`＋酸（第 ${s.acid} 份）`:`＋鹼（第 ${s.base} 份）`,ph:pHof(s),ha:s.ha,a:s.a,ex:s.exH?`H⁺ ${f1(s.exH)}`:s.exOH?`OH⁻ ${f1(s.exOH)}`:''})}
+// ---- 介面 ----
+function seg(id,items,key,dis){
+ $(id).innerHTML=items.map(([v,t])=>`<button data-v="${v}" aria-pressed="${String(cfg[key])===String(v)}" ${dis?'disabled':''}>${t}</button>`).join('');
+ $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  cfg[key]=key==='ratio'?+b.dataset.v:b.dataset.v;sol=null;hist=[];renderCtl();book();draw();
+  if(pred!==null){$('go').disabled=false;$('go').textContent='配好了，量 pH'}}}
+function renderCtl(){const w=cfg.pair==='water';
+ seg('pair',Object.entries(PAIRS).map(([k,p])=>[k,p.t]),'pair');
+ seg('ratio',RATIOS.map((r,i)=>[i,r[0]]),'ratio',w);
+ seg('size',Object.entries(SIZES).map(([k,z])=>[k,z.t]),'size',w);
+ const only=S[cur].only,ready=!!sol&&!ended;
+ $('addAcid').disabled=!ready||only==='base';$('addBase').disabled=!ready||only==='acid';
+ $('ctlWhy').textContent=(w?'純水沒有 HA 和 A⁻，所以不用選比例和份量。':'')+S[cur].onlyWhy+(sol?'':'改了條件，要重新按「配好了，量 pH」。')}
+function pick(){const sc=S[cur];
+ $('cases').innerHTML=Object.keys(S).map(k=>`<button class="case" data-k="${k}" aria-pressed="${k===cur}"><b>${S[k].name}</b><span class="vn">${S[k].vn}</span></button>`).join('');
+ $('goal').innerHTML=`<b>任務：</b>${sc.goal}`;
+ $('predQ').textContent='1 先預測：'+sc.pred.q;
+ $('predOpts').innerHTML=sc.pred.opts.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join('');
+ $('predNote').textContent='先選一個答案，實驗後再對照。';
+ pred=null;runs=0;xDone=false;seen={};sol=null;hist=[];ended=false;$('go').disabled=true;$('go').textContent='先完成預測';
+ $('result').className='result hidden';$('xferCard').classList.add('hidden');
+ cfg={pair:'b',ratio:2,size:'small'};
+ renderCtl();book();draw();setStep(1)}
+$('cases').onclick=e=>{const b=e.target.closest('.case');if(!b)return;cur=b.dataset.k;pick()};
+$('predOpts').onclick=e=>{const b=e.target.closest('button');if(!b||pred!==null)return;pred=+b.dataset.i;
+ [...$('predOpts').children].forEach((x,i)=>{x.classList.toggle('pick',i===pred);x.disabled=true});
+ $('predNote').textContent='已記下你的預測。現在配溶液，按「配好了，量 pH」。';
+ $('go').disabled=false;$('go').textContent='配好了，量 pH';setStep(2);addLog('預測',S[cur].pred.q,S[cur].pred.opts[pred].t)};
+function cond(){return sol.pair==='water'?'純水':`${PAIRS[sol.pair].t}、A⁻:HA ${sol.ratio}、${SIZES[sol.size].t}`}
+$('go').onclick=()=>{if(pred===null)return;mix();runs++;ended=false;
+ $('go').textContent='重新配一杯';evaluate();renderCtl();book();draw()};
+$('addAcid').onclick=()=>{if(!sol||ended)return;add('acid');evaluate();renderCtl();book();draw()};
+$('addBase').onclick=()=>{if(!sol||ended)return;add('base');evaluate();renderCtl();book();draw()};
+function evaluate(){const sc=S[cur],s=sol;
+ const r={pair:s.pair,pKa:s.pKa,start:s.start,ph:pHof(s),acid:s.acid,base:s.base,ha:s.ha,a:s.a,ha0:s.ha0,a0:s.a0};
+ const [state,msg]=sc.check(r,seen);const po=sc.pred.opts[pred];
+ $('result').className='result '+(state===1?'ok':state===0?'no':'');
+ let h=`<p><b>${state===1?'任務完成':state===0?'還沒完成':'進行中'}</b>（${esc(cond())}）</p><p>${esc(msg)}</p>`;
+ if(state!==-1){ended=state===0;
+  if(state===1||!seen.fbShown)h+=`<p><b>對照你的預測「${esc(po.t)}」：</b>${esc(po.fb)}</p>`;seen.fbShown=true;
+  addLog('實驗',cond()+`，加酸 ${s.acid}、加鹼 ${s.base}`,state===1?msg:'未完成：'+msg);
+  if(state===0)h+='<p class="small">按「重新配一杯」，換條件再試一次。</p>';
+  setStep(state===1?4:3);if((state===1||runs>=3)&&!xDone)showX();if(state===1)ended=true}
+ $('result').innerHTML=h}
+function showX(){const x=S[cur].x;$('xferCard').classList.remove('hidden');$('xQ').textContent='4 換個問法：'+x.q;$('xFb').textContent='';
+ $('xOpts').innerHTML=x.opts.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join('');
+ $('xOpts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=x.opts[+b.dataset.i];
+  b.classList.add(o.ok?'right':'wrong');$('xFb').textContent=o.fb;if(!xDone)addLog('應用',x.q,o.t+(o.ok?'（對）':'（錯）'));if(o.ok){xDone=true;[...$('xOpts').children].forEach(y=>y.disabled=true)}}}
+function book(){
+ if(!hist.length){$('book').innerHTML='<tr><td colspan="5" class="small" style="font-size:14px;font-weight:400;text-align:center">還沒配溶液</td></tr>';return}
+ const rows=hist.slice(-6);
+ $('book').innerHTML=rows.map(r=>`<tr><td>${r.k}</td><td class="h">${f1(r.ha)}</td><td class="a">${f1(r.a)}</td><td>${r.ex||'—'}</td><td>${f2(r.ph)}</td></tr>`).join('')}
+// ---- 圖：燒杯＋pH 計＋pH 變化 ----
+const svg=$('svg');
+function phColor(p){return p<6?'var(--ha)':p>8?'var(--oh)':'var(--earn)'}
+function draw(){const w=svg.getBoundingClientRect().width||800,narrow=w<560;
+ const VW=narrow?420:760,VH=narrow?600:380;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+ const B=narrow?{x:40,y:46,w:340,h:250}:{x:24,y:46,w:350,h:300};
+ const M=narrow?{x:24,y:330,w:372}:{x:404,y:30,w:332};
+ let s='';
+ // 燒杯
+ s+=`<text x="${B.x+B.w/2}" y="${B.y-16}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">燒杯裡的粒子 <tspan font-size="12" font-weight="400" fill="var(--mute)">1 顆＝1 份</tspan></text>`;
+ s+=`<path d="M${B.x},${B.y} L${B.x},${B.y+B.h} Q${B.x},${B.y+B.h+14} ${B.x+14},${B.y+B.h+14} L${B.x+B.w-14},${B.y+B.h+14} Q${B.x+B.w},${B.y+B.h+14} ${B.x+B.w},${B.y+B.h} L${B.x+B.w},${B.y}" fill="var(--water)" stroke="var(--mute)" stroke-width="3"/>`;
+ if(sol){
+  const toks=[];const push=(n,t)=>{for(let i=0;i<Math.round(n);i++)toks.push(t)};
+  push(sol.ha,'HA');push(sol.a,'A⁻');push(sol.exH,'H⁺');push(sol.exOH,'OH⁻');
+  const cols=6,cw=B.w/cols,rh=Math.min(36,(B.h-24)/Math.max(1,Math.ceil(toks.length/cols))),r=Math.min(16,rh/2-1);
+  toks.forEach((t,i)=>{const cx=B.x+cw*(i%cols)+cw/2,cy=B.y+B.h-rh*Math.floor(i/cols)-rh/2;
+   const c=t==='HA'?'var(--ha)':t==='A⁻'?'var(--a)':t==='H⁺'?'var(--ha)':'var(--oh)';
+   s+=t==='H⁺'||t==='OH⁻'?`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="4" fill="var(--chip)" stroke="${c}" stroke-width="2.5"/>`:`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t==='HA'?'var(--chip)':c}" stroke="${c}" stroke-width="2.5"/>`;
+   s+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${r>12?12:10}" font-weight="700" fill="${t==='A⁻'?'#fff':c}">${t}</text>`});
+  const cap=sol.pair==='water'?(sol.last==='acid'?'沒有 A⁻：H⁺ 留在水裡':sol.last==='base'?'沒有 HA：OH⁻ 留在水裡':'純水：沒有 HA、沒有 A⁻')
+   :sol.last==='acid'?(sol.exH?'A⁻ 用完了：H⁺ 留在水裡':'A⁻ ＋ H⁺ → HA（接住）'):sol.last==='base'?(sol.exOH?'HA 用完了：OH⁻ 留在水裡':'HA ＋ OH⁻ → A⁻ ＋ H₂O'):'配好了';
+  s+=`<text x="${B.x+B.w/2}" y="${B.y+20}" text-anchor="middle" font-size="14" font-weight="700" fill="${sol.exH||sol.exOH?'var(--bad)':'var(--ink)'}">${cap}</text>`;
+ }else s+=`<text x="${B.x+B.w/2}" y="${B.y+B.h/2}" text-anchor="middle" font-size="15" fill="var(--mute)">選好條件，按「配好了，量 pH」</text>`;
+ // pH 計
+ const p=sol?pHof(sol):null;
+ s+=`<rect x="${M.x}" y="${M.y}" width="${M.w}" height="86" rx="14" fill="var(--chip)" stroke="var(--line)" stroke-width="2"/>`;
+ s+=`<text x="${M.x+18}" y="${M.y+30}" font-size="14" fill="var(--mute)">pH 計</text>`;
+ s+=`<text x="${M.x+M.w-18}" y="${M.y+66}" text-anchor="end" font-size="44" font-weight="700" fill="${p==null?'var(--mute)':phColor(p)}">${p==null?'—':f2(p)}</text>`;
+ if(sol)s+=`<text x="${M.x+18}" y="${M.y+66}" font-size="13" fill="var(--mute)">起始 ${f2(sol.start)}</text>`;
+ // pH 變化圖
+ const G={x:M.x+34,y:M.y+120,w:M.w-46,h:narrow?140:180};
+ s+=`<text x="${M.x}" y="${G.y-14}" font-size="14" font-weight="700" fill="var(--ink)">pH 的變化 <tspan font-size="12" font-weight="400" fill="var(--mute)">每加一份記一點</tspan></text>`;
+ const y=v=>G.y+G.h-G.h*v/14,n=Math.max(8,hist.length-1),x=i=>G.x+G.w*i/n;
+ for(const v of[0,7,14]){s+=`<line x1="${G.x}" x2="${G.x+G.w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v===7?'stroke-dasharray="4 4"':''}/><text x="${G.x-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`}
+ if(sol&&sol.pKa!=null)s+=`<rect x="${G.x}" y="${y(Math.min(14,sol.pKa+1))}" width="${G.w}" height="${y(Math.max(0,sol.pKa-1))-y(Math.min(14,sol.pKa+1))}" fill="var(--earn)" opacity=".12"/><text x="${G.x+G.w-4}" y="${y(sol.pKa+1)+14}" text-anchor="end" font-size="11" fill="var(--earn)">pKa ± 1</text>`;
+ if(hist.length){s+=`<polyline points="${hist.map((h,i)=>x(i)+','+y(h.ph)).join(' ')}" fill="none" stroke="var(--net)" stroke-width="3"/>`;
+  hist.forEach((h,i)=>{s+=`<circle cx="${x(i)}" cy="${y(h.ph)}" r="4" fill="${phColor(h.ph)}"/>`})}
+ s+=`<text x="${G.x+G.w/2}" y="${G.y+G.h+20}" text-anchor="middle" font-size="12" fill="var(--mute)">加入的份數 →</text>`;
+ svg.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+$('copy').onclick=()=>{navigator.clipboard.writeText($('logT').value).then(()=>{$('copyMsg').textContent='已複製。'}).catch(()=>{$('logT').select();$('copyMsg').textContent='無法自動複製，已選取文字，請按 Ctrl+C。'})};
+$('clear').onclick=()=>{log=[];try{localStorage.removeItem('bufLog')}catch(e){}showLog();$('copyMsg').textContent='已清除。'};
+$('back02').onclick=()=>{let inSlides=false;try{inSlides=window.parent!==window&&/\/vi-a2\/w02\.html$/.test(window.parent.location.pathname)}catch(e){}
+ if(inSlides)window.parent.postMessage({type:'learning-lab-return',week:2},window.location.origin);else window.top.location.href=new URL('../../vi-a2/w02.html#/handwrite',window.location.href).href};
+window.addEventListener('message',e=>{if(e.origin!==window.location.origin||e.data?.type!=='learning-lab-pause')return;/* 沒有計時器，不用暫停 */});
+showLog();pick();
+}
+</script>
+</body>
+</html>

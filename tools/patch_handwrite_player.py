@@ -35,8 +35,13 @@ SWAPS=[
 ]
 DECO=[r'&lt;div class=&quot;deco-tape&quot;.*?&lt;/div&gt;',r'&lt;svg class=&quot;deco&quot;.*?&lt;/svg&gt;']
 
+HINT=re.compile(r'<small id="hint">題目停下來時，先想答案，再按「繼續」。[^<]*</small>')
+
 def patch(text):
     for pat in DECO:text=re.sub(pat,'',text,flags=re.S)
+    # older players (W01/W02) carry extra words after the hint; normalise them first
+    if GATEBOX not in text and len(HINT.findall(text))==1:
+        text=HINT.sub(lambda m:GATEBOX,text)
     for old,new in SWAPS:
         if new in text:continue
         assert text.count(old)==1,f'player layout changed, cannot find: {old[:60]}'
