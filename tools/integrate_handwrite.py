@@ -13,10 +13,16 @@ STYLE='''*{box-sizing:border-box}body{margin:0;background:#f5f2e8;color:#213b49;
 # Weeks whose chapters sit inside the lesson flow instead of on one slide at the end.
 # 'main': chapter indexes shown on the #handwrite slide, which goes right after the lab slide (#animation);
 # 'later': chapter index -> id of the content slide that links to it (that link is host content in the deck).
-PLACEMENT={13:{'main':[0,1],'later':{2:'regulation',3:'fermentation'}},
+# 'note' (optional): sentence on the #handwrite slide about the 'later' chapters, for weeks where they sit
+# on slides BEFORE the lab (W02); without it the slide says they come later in the deck.
+PLACEMENT={1:{'main':[0,1],'later':{2:'molecules',3:'groups'}},
+           2:{'main':[2,3],'later':{0:'water',1:'ph'},'note':'第 1、2 章在前面的「水」和「pH」頁，複習時再看。'},
+           13:{'main':[0,1],'later':{2:'regulation',3:'fermentation'}},
            14:{'main':[0,1],'later':{2:'ledger',3:'cycle'}}}
 # Speaker notes for the #handwrite slide of each PLACEMENT week.
-NOTES={13:'流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 下一頁的糖解圖。\n課堂可只播第 2 章的帳本部分；第 1 章可當課前預習。\n提問：實驗裡糖解為什麼會停？看完第 2 章再回答。',
+NOTES={1:'流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 後面的細胞、分子投影片。\n第 1 章講飯怎麼變成 ATP，第 2 章講五個細胞構造；第 3、4 章在「四大類生物分子」和「官能基」頁。\n提問：實驗裡，沒有氧氣時 ATP 為什麼少很多？看完第 1 章再回答。',
+       2:'流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 後面的緩衝溶液、血液投影片。\n第 3 章講緩衝怎麼接住酸、鹼，第 4 章把緩衝帶回血液；第 1、2 章在前面的「水」和「pH」頁。\n提問：實驗裡，為什麼 1:1 的大杯最穩？看完第 3 章再回答。',
+       13:'流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 下一頁的糖解圖。\n課堂可只播第 2 章的帳本部分；第 1 章可當課前預習。\n提問：實驗裡糖解為什麼會停？看完第 2 章再回答。',
        14:'流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 先看詞、循環圖。\n第 1 章講入口（丙酮酸 → 乙醯CoA），第 2 章講一圈怎麼轉；第 1 章可當課前預習。\n提問：實驗裡，一個葡萄糖的 6 個碳從哪裡離開？看完兩章再回答。'}
 
 def back_slide(w,index):
@@ -35,12 +41,12 @@ def slide_html(w,title,rows):
     place=PLACEMENT.get(w)
     if not place:
         return f'<section id="handwrite"><div class="hd"><h2>手寫動畫：{title}</h2><p class="vi">Bài giảng viết tay</p></div><p style="font-size:.85em">先選一章；遇到題目想好後，再按「繼續」。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+''.join(chapter_link(r,i) for i,r in enumerate(rows))+f'</div><p style="font-size:1em"><a href="../handwrite/w{w:02}.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">互動實驗</a></p></section>'
-    later='、'.join(f'第 {i+1} 章' for i in place['later'])
+    later=place.get('note') or '、'.join(f'第 {i+1} 章' for i in place['later'])+'在後面講到時再看。'
     return (f'<section id="handwrite"><div class="hd"><h2>解釋：手寫動畫</h2><p class="vi">Giải thích bằng bài giảng viết tay</p></div>'
             f'<p style="font-size:.85em">剛才的實驗看到了什麼？用這兩章說清楚。遇到題目先寫答案，再按「繼續」。</p>'
             f'<p class="vi" style="font-size:.7em">Vừa thấy gì trong thí nghiệm? Hai chương này giải thích.</p>'
             f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+''.join(chapter_link(rows[i],i) for i in place['main'])+'</div>'
-            f'<p style="font-size:.8em">{later}在後面講到時再看。 · <a href="../handwrite/w{w:02}.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">回互動實驗</a></p>'
+            f'<p style="font-size:.8em">{later} · <a href="../handwrite/w{w:02}.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">回互動實驗</a></p>'
             f'<aside class="notes">{NOTES[w]}</aside></section>')
 
 def place_slide(content,w,block):

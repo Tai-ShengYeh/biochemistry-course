@@ -5,8 +5,20 @@ import json,re
 ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/'site'
 LABS=json.loads((SITE/'assets/animations/learning-labs/manifest.json').read_text(encoding='utf-8'))
 WEEKS=sorted(map(int,LABS))
+# Weeks with a redesigned scenario lab (ledger-lab.html): gallery and lesson pages show it first,
+# with the old six-scene animation one click away. Title and one-line task per week.
+LEDGER={1:('生命的零件實驗室','選情境，先預測，再自己調條件：飯怎麼變成 ATP、細胞怎麼分工、零件怎麼接成大分子。'),
+        2:('緩衝液實驗室','選情境，先預測，再自己配緩衝液，加酸、加鹼，看 pH 什麼時候守得住。'),
+        13:('糖解帳本實驗室','選情境，先預測，再自己調條件，看 NAD⁺ 用完時糖解會不會停。'),
+        14:('循環帳本實驗室','選情境，先預測，再自己調條件，看 NAD⁺ 或草醯乙酸用完時循環會不會停。')}
 def media(w,base):
     info=LABS[str(w)];path=f'{base}assets/animations/{info["simulation"]}'
+    if w in LEDGER and (SITE/f'assets/animations/w{w:02}/ledger-lab.html').exists():
+        title,task=LEDGER[w];lab=f'{base}assets/animations/w{w:02}/ledger-lab.html'
+        return f'''<div class="teaching-animation" data-week="w{w:02}">
+<h3>W{w:02} 互動實驗：{title}</h3><p>{task}</p>
+<iframe src="{lab}" title="W{w:02} {title}" style="width:100%;height:780px;border:1px solid #c5dce3;border-radius:12px"></iframe>
+<p><a href="{lab}" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="{path}" target="_blank" rel="noopener">舊版六幕動畫 ↗</a></p></div>'''
     return f'''<div class="teaching-animation" data-week="w{w:02}">
 <h3>W{w:02} 互動實驗：{info['title']}</h3><p>先預測，再觀察、解釋與應用。</p>
 <iframe src="{path}" title="W{w:02} 六幕互動實驗室" style="width:100%;height:780px;border:1px solid #c5dce3;border-radius:12px"></iframe>

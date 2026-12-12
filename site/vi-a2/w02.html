@@ -8,7 +8,24 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
 <link rel="stylesheet" href="../assets/css/course.css?v=4">
 <link rel="stylesheet" href="../assets/css/animations.css">
-<link rel="stylesheet" href="../assets/w02-buffer-route.css">
+<link rel="stylesheet" href="../assets/learning-lab-route.css">
+<style>
+/* 練習互動（W02） */
+.reveal .slide-number{right:auto;left:12px;bottom:10px}
+.reveal .w02-hw{font-size:.62em;margin:.4em 0 0}.reveal .w02-hw a{color:#2e7d8a;border-bottom:2px solid #2e7d8a;text-decoration:none}
+.reveal .w02-q button{font:inherit;font-size:.62em;padding:.3em .8em;margin:.12em;border:2px solid #2e7d8a;border-radius:10px;background:#fff;color:#163C49;cursor:pointer;min-height:44px}
+.reveal .w02-fb{font-size:.6em;font-weight:700}
+.reveal .w02-fb.ok{color:#16865a}.reveal .w02-fb.no{color:#c8382f}
+.reveal .w02-q button.right{background:#e3f4ec;border-color:#16865a}.reveal .w02-q button.wrong{background:#fbe5e3;border-color:#c8382f}
+.reveal .w02-q b{font-size:.68em}
+.reveal .w02-ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reveal .w02-ox .card{margin:0;padding:.35em .7em}.reveal .w02-ox .card p{margin:.12em 0}
+.reveal .w02-scale{position:relative;height:40px;margin:2.6em 50px 2.6em;border-radius:10px;background:linear-gradient(90deg,#d9473b,#f0a43a 30%,#e9e27a 45%,#6fbf73 50%,#4a9bd1 70%,#5b4fb5)}
+.reveal .w02-scale span{position:absolute;transform:translateX(-50%);font-size:.48em;font-weight:700;line-height:1.15;text-align:center;white-space:nowrap}
+.reveal .w02-scale span.up{bottom:calc(100% + 8px)}.reveal .w02-scale span.dn{top:calc(100% + 8px)}
+.reveal .w02-scale b{position:absolute;top:-6px;bottom:-6px;width:3px;background:#163C49;transform:translateX(-50%)}
+.reveal .w02-scale i{position:absolute;top:50%;transform:translateY(-50%);font-size:.42em;font-style:normal;color:#fff;font-weight:700}
+</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -21,28 +38,29 @@
 </section>
 <section>
 <div class="hd">
-<h2>上週複習:細胞構造</h2>
-<p class="vi">Ôn tuần trước: cấu trúc tế bào · 先指,再看答案 · Chỉ trước, xem đáp án sau</p>
+<h2>上週複習：細胞構造</h2>
+<p class="vi">Ôn tuần trước: cấu trúc tế bào · 先指，再看答案 · Chỉ trước, xem đáp án sau</p>
 </div>
 <div class="figrow">
 <img src="../assets/figures/animal_cell.jpg" alt="動物細胞,標號 1-5 ／ Tế bào động vật, số 1-5">
 <ol class="legend">
-<li class="fragment"><span class="n">2</span><div><b>粒線體</b><span class="fn">橘色,像豆子</span><span class="vi">Ty thể · màu cam, giống hạt đậu · tạo ATP</span></div></li>
-<li class="fragment"><span class="n">3</span><div><b>內質網</b><span class="fn">藍色,包著細胞核</span><span class="vi">Lưới nội chất · màu xanh, bao quanh nhân</span></div></li>
-<li class="fragment"><span class="n">4</span><div><b>高基氏體</b><span class="fn">橘紅,一疊,不碰核</span><span class="vi">Bộ máy Golgi · đỏ cam, xếp chồng, không chạm nhân</span></div></li>
+<li class="fragment"><span class="n">1</span><div><b>細胞核</b><span class="fn">紫色，大部分 DNA 在這裡</span><span class="vi">Nhân · màu tím · chứa phần lớn DNA</span></div></li>
+<li class="fragment"><span class="n">2</span><div><b>粒線體</b><span class="fn">橘色，像豆子，做大部分 ATP</span><span class="vi">Ty thể · màu cam, giống hạt đậu · tạo phần lớn ATP</span></div></li>
+<li class="fragment"><span class="n">3</span><div><b>內質網</b><span class="fn">藍色，包著細胞核</span><span class="vi">Lưới nội chất · màu xanh, bao quanh nhân</span></div></li>
+<li class="fragment"><span class="n">4</span><div><b>高基氏體</b><span class="fn">橘紅，一疊，不碰核</span><span class="vi">Bộ máy Golgi · đỏ cam, xếp chồng, không chạm nhân</span></div></li>
 <li class="fragment"><span class="n">5</span><div><b>細胞膜</b><span class="fn">最外面一圈</span><span class="vi">Màng tế bào · vòng ngoài cùng của tế bào</span></div></li>
 </ol>
 </div>
 <aside class="notes">
-指令:請指出粒線體。(按一下出現答案)
-白板:內質網包著核,高基氏體不碰核。
-提問:高基氏體和內質網,哪裡不一樣?
+指令：請指出粒線體。（按一下出現答案）
+白板：內質網包著核，高基氏體不碰核。
+提問：高基氏體和內質網，哪裡不一樣？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>好消息</h2>
-<p class="vi">Tin tốt</p>
+<h2>今天做兩件事</h2>
+<p class="vi">Hai việc hôm nay</p>
 </div>
 <div class="banner">
 <b>你高中化學學過 pH。</b>
@@ -61,28 +79,23 @@
 </div>
 <div class="card a">
 <h4>🔗 今天會用到的舊知識</h4>
-<p>羧基是酸性官能基(第 1 週)。</p>
-<p>胺基是鹼性官能基(第 1 週)。</p>
+<p>羧基是酸性官能基（第 1 週）。</p>
+<p>胺基是鹼性官能基（第 1 週）。</p>
 <p class="vi">Kiến thức cũ dùng hôm nay</p>
 </div>
 </div>
-<p>今天不學新概念。今天做兩件事:</p>
+<p style="font-size:.7em">pH 你學過；pKa 和緩衝可能是新的，我們慢慢來。 <span class="vi">pKa và dung dịch đệm có thể là mới.</span></p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:你高中化學學過 pH。
-提問:今天要做哪兩件事?
+指令：請看關鍵句。
+白板：你高中化學學過 pH。
+提問：今天要做哪兩件事？
+提醒：先學中文說法，再看生化怎麼用；pKa、緩衝容量是新內容。
 </aside>
 </section>
-<section class="animation-slide buffer-slide" id="animation">
-<iframe class="buffer-frame" src="../assets/animations/w02/simulation.html" title="緩衝液實驗室：六幕互動模擬"></iframe>
-<p class="buffer-open"><a href="../assets/animations/w02/simulation.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="#/blood">回課程：血液 →</a></p>
-<aside class="notes">先預測，再觀察、解釋與應用。六幕使用同步字幕。pH 數字是示意，容量以八份 A⁻ 表示。加酸看 A⁻；加鹼看 HA。血液還受肺與腎調節。</aside>
-</section>
-
 <section>
 <div class="hd">
 <h2>先看詞</h2>
-<p class="vi">Từ vựng · 不用背,看過就好</p>
+<p class="vi">Từ vựng · 不用背，看過就好</p>
 </div>
 <table>
 <tr>
@@ -144,9 +157,9 @@
 </table>
 <p style="color:var(--accent);font-weight:700">舊書寫 axit、bazơ。那是 2018 以前的寫法。意思一樣。</p>
 <aside class="notes">
-指令:跟我唸。
-白板:舊書寫 axit、bazơ,那是 2018 以前的寫法。
-提問:酸、鹼、緩衝溶液怎麼說?
+指令：跟我唸。
+白板：舊書寫 axit、bazơ,那是 2018 以前的寫法。
+提問：酸、鹼、緩衝溶液怎麼說？
 </aside>
 </section>
 <section>
@@ -156,13 +169,13 @@
 </div>
 <div class="cards c2">
 <div class="card s">
-<h4>這週:鹼</h4>
+<h4>這週：鹼</h4>
 <p>base 酸鹼的鹼</p>
 <p>接受 H⁺</p>
 <p class="vi">Tuần này = base (acid-base)</p>
 </div>
 <div class="card a">
-<h4>第 11 週:鹼基</h4>
+<h4>第 11 週：鹼基</h4>
 <p>base nitrogen 含氮鹼基</p>
 <p>A、T、G、C</p>
 <p class="vi">Tuần 11 = base nitrogen</p>
@@ -172,9 +185,9 @@
 <p class="vi">Base trong tiếng Việt có 2 nghĩa.</p>
 <p>中文用兩個不同的詞。這次中文比較好用。</p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:越南語的 base 有兩個意思,中文用兩個不同的詞。
-提問:這週的鹼跟第 11 週的鹼基一樣嗎?
+指令：請看關鍵句。
+白板：越南語的 base 有兩個意思，中文用兩個不同的詞。
+提問：這週的鹼跟第 11 週的鹼基一樣嗎？
 </aside>
 </section>
 <section>
@@ -183,21 +196,22 @@
 <p class="vi">Nước phân cực</p>
 </div>
 <img class="r-stretch" src="../assets/figures/w02_water_hbond.jpg?v=2" alt="水分子的氫鍵 ／ Liên kết hydrogen của nước">
+<p style="font-size:.55em;color:#5a6b72">左：一個水分子可以和 4 個水分子形成氫鍵（虛線）。右：水在非極性分子（甲烷）旁邊排成籠子。</p>
 <p>氧那邊帶負電。氫那邊帶正電。</p>
 <p class="vi">Phía oxygen âm. Phía hydrogen dương.</p>
 <aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:氧那邊帶負電,氫那邊帶正電。
-提問:哪一邊帶負電?
+指令：請看圖。問：這是什麼？
+白板：氧那邊帶負電，氫那邊帶正電。
+提問：哪一邊帶負電？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>氫鍵:弱,但很多</h2>
+<h2>氫鍵：弱，但很多</h2>
 <p class="vi">Liên kết hydrogen: yếu nhưng nhiều</p>
 </div>
 <div class="banner">
-<b>一個很弱,很多個就決定一切。</b>
+<b>一個很弱，很多個就決定一切。</b>
 <span class="vi">這句話整學期會一直出現。 Câu này sẽ lặp lại cả học kỳ.</span>
 </div>
 <div class="cards c3">
@@ -209,8 +223,8 @@
 </div>
 <div class="card s">
 <h4>一杯水裡</h4>
-<p>有幾兆個。</p>
-<p class="vi">Có hàng nghìn tỷ.</p>
+<p>多到數不清（約 10²⁵ 個）。</p>
+<p class="vi">Rất rất nhiều (khoảng 10²⁵).</p>
 </div>
 <div class="card a">
 <h4>加起來</h4>
@@ -219,14 +233,14 @@
 </div>
 </div>
 <aside class="notes">
-指令:請看關鍵句。
-白板:一個很弱,很多個就決定一切。
-提問:一杯水裡有幾個氫鍵?
+指令：請看關鍵句。
+白板：一個很弱，很多個就決定一切。
+提問：一個氫鍵很弱，為什麼水還這麼「黏」？（因為數量非常多）
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>水能溶解什麼?</h2>
+<h2>水能溶解什麼？</h2>
 <p class="vi">Nước hòa tan được gì?</p>
 </div>
 <table>
@@ -249,34 +263,35 @@
 <td>水抓不住 → 分開</td>
 </tr>
 </table>
-<p>下週的蛋白質摺疊靠這個。第 10 週的細胞膜也靠這個。</p>
+<p>第 4 週的蛋白質摺疊靠這個。第 10 週的細胞膜也靠這個。</p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:水抓得住 → 溶解;水抓不住 → 分開。
-提問:油是親水性還是疏水性?
+指令：請看關鍵句。
+白板：水抓得住 → 溶解；水抓不住 → 分開。
+提問：油是親水性還是疏水性？
 </aside>
 </section>
-<section>
+<section id="water">
 <div class="hd">
-<h2>油為什麼不溶於水?</h2>
+<h2>油為什麼不溶於水？</h2>
 <p class="vi">Vì sao dầu không tan trong nước?</p>
 </div>
-<div class="wrong"><b>錯:因為油「討厭」水。</b></div>
+<div class="wrong"><b>錯：因為油「討厭」水。</b></div>
 <div class="banner">
-<b>對:因為水分子彼此抓得太緊。所以把油擠出去。</b>
+<b>對：因為水分子彼此抓得太緊。所以把油擠出去。</b>
 <span class="vi">Nước bám nhau quá chặt → đẩy dầu ra ngoài.</span>
 <span class="vi">這叫疏水效應 Hiệu ứng kỵ nước</span>
 </div>
+<p class="w02-hw"><a href="../handwrite/w02-01-water/player.html" target="_blank" rel="noopener">✍ 手寫動畫第 1 章：水：極性、氫鍵與疏水效應 ↗</a></p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:水分子彼此抓得太緊,把油擠出去。
-提問:油討厭水,對不對?
+指令：請看關鍵句。
+白板：水分子彼此抓得太緊，把油擠出去。
+提問：油討厭水，對不對？
 </aside>
 </section>
 <section>
 <div class="hd">
 <h2>pH</h2>
-<p class="vi">水會解離</p>
+<p class="vi">Nước phân li một chút · 水會解離一點點</p>
 </div>
 <div class="banner">
 <b>pH = −log [H⁺]</b>
@@ -290,37 +305,33 @@
 <tr>
 <td>pH &lt; 7<br>[H⁺] 多<br>胃酸 ≈ 1.5</td>
 <td>pH = 7<br>[H⁺] = [OH⁻]<br>純水</td>
-<td>pH &gt; 7<br>[OH⁻] 多<br>小腸 ≈ 8</td>
+<td>pH &gt; 7<br>[OH⁻] 多<br>胰液 ≈ 8</td>
 </tr>
 </table>
 <p>H₂O  ⇌  H⁺  +  OH⁻</p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:pH = −log [H⁺]。
-提問:pH 7 是酸性還是中性?
+指令：請看關鍵句。
+白板：pH = −log [H⁺]。
+提問：pH 7 是酸性還是中性？
 </aside>
 </section>
-<section>
+<section id="ph">
 <div class="hd">
 <h2>pH 差 1 = 10 倍</h2>
 <p class="vi">Lệch 1 → 10 lần</p>
 </div>
-<div class="flow">
-<div class="step"><b>pH 1</b><span>胃酸 · Dịch vị</span></div>
-<div class="arw">→</div>
-<div class="step"><b>pH 4</b><span>番茄 · Cà chua</span></div>
-<div class="arw">→</div>
-<div class="step"><b>pH 7</b><span>純水 · Nước tinh khiết</span></div>
-<div class="arw">→</div>
-<div class="step"><b>pH 7.4</b><span>血液 · Máu</span></div>
-<div class="arw">→</div>
-<div class="step"><b>pH 8</b><span>小腸 · Ruột non</span></div>
+<div class="w02-scale" aria-label="pH 尺：胃酸 1.5、番茄 4、純水 7、血液 7.4、胰液 8">
+<b style="left:10.7%"></b><b style="left:28.6%"></b><b style="left:50%"></b><b style="left:52.9%"></b><b style="left:57.1%"></b>
+<span class="up" style="left:10.7%">胃酸 1.5</span><span class="dn" style="left:28.6%">番茄 4</span><span class="up" style="left:46%">純水 7</span><span class="dn" style="left:52.9%">血液 7.4</span><span class="up" style="left:59%">胰液 8</span>
+<i style="left:8px">pH 0　酸</i><i style="right:8px">鹼　14</i>
 </div>
-<p style="color:var(--accent);font-weight:700">pH 5 的 [H⁺] 是 pH 6 的 10 倍。 pH 5 的 [H⁺] 是 pH 7 的 100 倍。</p>
+<p style="color:var(--accent);font-weight:700;font-size:.72em;margin-top:.4em">pH 5 的 [H⁺] 是 pH 6 的 10 倍，是 pH 7 的 100 倍。</p>
+<div class="w02-q" data-answer="1000" data-ok="對！差 3，就是 10 × 10 × 10 = 1000 倍。" data-no="差 1 是 10 倍。差 3 是 10 × 10 × 10。"><b>番茄（pH 4）的 [H⁺] 是純水（pH 7）的幾倍？</b> <button type="button" data-v="3">3 倍</button><button type="button" data-v="30">30 倍</button><button type="button" data-v="1000">1000 倍</button> <span class="w02-fb" role="status"></span></div>
+<p class="w02-hw"><a href="../handwrite/w02-02-ph/player.html" target="_blank" rel="noopener">✍ 手寫動畫第 2 章：pH：十倍、弱酸與 pKa ↗</a>（下一頁的弱酸、pKa 也在這章）</p>
 <aside class="notes">
-指令:胃酸變成小腸,請說一次。
-白板:pH 5 的 [H⁺] 是 pH 6 的 10 倍。
-提問:pH 5 比 pH 7 大多少倍?
+指令：先看尺上的位置，再按答案。
+白板：pH 差 1 = [H⁺] 差 10 倍。
+提問：血液 7.4 和純水 7，差很多嗎？（差 0.4，[H⁺] 約差 2.5 倍）
 </aside>
 </section>
 <section>
@@ -342,12 +353,12 @@
 </div>
 <p>HA  ⇌  H⁺  +  A⁻</p>
 <p>生化裡幾乎都是弱酸。 Trong Hóa sinh hầu hết là acid yếu.</p>
-<p class="vi">pKa 越小 = 酸越強。 pKa càng nhỏ = acid càng mạnh.</p>
+<p>pKa 越小 = 酸越強。 <span class="vi">pKa càng nhỏ = acid càng mạnh.</span></p>
 <img class="r-stretch" src="../assets/figures/w02_weak_acid.jpg" alt="弱酸的解離:醋酸 ⇌ 醋酸根 + H⁺ / Sự phân ly của acid yếu">
 <aside class="notes">
-指令:請看關鍵句。
-白板:pKa 越小 = 酸越強。
-提問:強酸跟弱酸有什麼不同?
+指令：請看關鍵句。
+白板：pKa 越小 = 酸越強。
+提問：強酸跟弱酸有什麼不同？
 </aside>
 </section>
 <section>
@@ -356,16 +367,27 @@
 <p class="vi">Đường cong chuẩn độ</p>
 </div>
 <div class="banner">
-<b>[HA] = [A⁻] 時, pH = pKa</b>
+<b>[HA] = [A⁻] 時，pH = pKa</b>
 <span class="vi">在圖上就是曲線最平的那一點。 Trên hình = điểm phẳng nhất.</span>
 </div>
-<img class="r-stretch" src="../assets/figures/w02_titration.jpg" alt="滴定曲線 ／ Đường cong chuẩn độ">
+<img class="r-stretch" src="../assets/figures/w02_titration.jpg?v=2" alt="醋酸的滴定曲線：橘點是半中和點（pH = pKa = 4.76），綠色帶是緩衝範圍 ／ Đường cong chuẩn độ">
+<p style="font-size:.55em;color:#5a6b72">醋酸加 NaOH。橘點：一半變成 A⁻（半中和點）。綠色帶：pKa ± 1，緩衝範圍。</p>
 <aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:[HA] = [A⁻] 時,pH = pKa。
-提問:曲線最平的地方代表什麼?
+指令：請看圖。問：這是什麼？
+白板：[HA] = [A⁻] 時，pH = pKa。
+提問：曲線最平的地方代表什麼？
+接著做實驗：自己配一杯緩衝液，加酸、加鹼看看。
 </aside>
 </section>
+<section class="animation-slide learning-lab-slide" id="animation" data-return-to="handwrite">
+<iframe class="learning-frame" data-week="2" src="../assets/animations/w02/ledger-lab.html" title="W02 緩衝液實驗室"></iframe>
+<p class="learning-open"><a href="../assets/animations/w02/ledger-lab.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="../assets/animations/w02/simulation.html" target="_blank" rel="noopener">舊版六幕動畫 ↗</a> · <a href="#/handwrite">回本週課程 →</a></p>
+<aside class="notes">三個情境：配一杯 pH 7 的緩衝液、比一比容量（大杯／小杯、純水）、加鹼。每個情境先預測，再配、加酸或鹼、對照，最後回答一個應用題。
+pH 是用簡化模型算的（1 份 = 0.001 M），數字是示意。血液還有肺和腎幫忙。
+做完按「回本週課程」，接著看手寫動畫第 3、4 章。</aside></section>
+<!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>解釋：手寫動畫</h2><p class="vi">Giải thích bằng bài giảng viết tay</p></div><p style="font-size:.85em">剛才的實驗看到了什麼？用這兩章說清楚。遇到題目先寫答案，再按「繼續」。</p><p class="vi" style="font-size:.7em">Vừa thấy gì trong thí nghiệm? Hai chương này giải thích.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w02-03-buffer/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">3．緩衝：反應、容量與半中和</a><a class="handwrite-chapter" href="../handwrite/w02-04-apply/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">4．把緩衝概念帶回血液</a></div><p style="font-size:.8em">第 1、2 章在前面的「水」和「pH」頁，複習時再看。 · <a href="../handwrite/w02.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">回互動實驗</a></p><aside class="notes">流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 後面的緩衝溶液、血液投影片。
+第 3 章講緩衝怎麼接住酸、鹼，第 4 章把緩衝帶回血液；第 1、2 章在前面的「水」和「pH」頁。
+提問：實驗裡，為什麼 1:1 的大杯最穩？看完第 3 章再回答。</aside></section><!-- handwrite:slide:end -->
 <section>
 <div class="hd">
 <h2>緩衝溶液</h2>
@@ -374,23 +396,24 @@
 <div class="cards c2">
 <div class="card a">
 <h4>加酸進去</h4>
-<p>A⁻ 把 H⁺ 吃掉。</p>
-<p class="vi">Thêm acid → A⁻ hấp thụ H⁺.</p>
+<p>A⁻ 接住 H⁺，變成 HA。</p>
+<p class="vi">Thêm acid → A⁻ nhận H⁺ → HA.</p>
 </div>
 <div class="card s">
 <h4>加鹼進去</h4>
-<p>HA 放出 H⁺ 補上。</p>
-<p class="vi">Thêm base → HA nhả H⁺.</p>
+<p>HA 放出 H⁺，和 OH⁻ 變成水。</p>
+<p class="vi">Thêm base → HA nhả H⁺ (+ OH⁻ → nước).</p>
 </div>
 </div>
 <p>緩衝溶液 = 弱酸 + 它的共軛鹼</p>
 <p class="vi">Dung dịch đệm = acid yếu + base liên hợp</p>
-<p>兩邊都有人擋 → pH 幾乎不動。</p>
+<p>兩邊都有人擋 → pH 只動一點點。可是 A⁻ 或 HA 用完，就擋不住了（容量）。</p>
 <p style="color:var(--accent);font-weight:700">緩衝範圍 = pKa ± 1。最強在 pH = pKa。</p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:緩衝範圍 = pKa ± 1,最強在 pH = pKa。
-提問:緩衝溶液是由什麼組成?
+指令：請看關鍵句。
+白板：緩衝範圍 = pKa ± 1,最強在 pH = pKa。
+提問：緩衝溶液是由什麼組成？
+連結實驗：小杯加 8 份酸，A⁻ 用完，pH 就掉下去。
 </aside>
 </section>
 <section id="blood">
@@ -419,69 +442,53 @@
 <p>Nhiễm kiềm</p>
 </div>
 </div>
-<p style="color:var(--accent);font-weight:700">差 0.4 就可能致命。 Lệch 0.4 có thể tử vong.</p>
+<p style="color:var(--accent);font-weight:700;font-size:.8em">差一點點就會生病；差太多（例如低於 7.0）會有生命危險。</p>
+<p class="vi">Lệch một chút đã gây bệnh; lệch nhiều (dưới 7,0) nguy hiểm tính mạng.</p>
+<p style="font-size:.66em">血液主要靠碳酸氫鹽（HCO₃⁻／H₂CO₃）緩衝；肺和腎也會幫忙。</p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:你的血液 pH 必須是 7.35–7.45。
-提問:pH 差 0.4 會怎樣?
+指令：請看關鍵句。
+白板：你的血液 pH 必須是 7.35–7.45。
+提問：血液靠什麼緩衝？還有哪兩個器官幫忙？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>臨床例子:糖尿病</h2>
+<h2>臨床例子：糖尿病</h2>
 <p class="vi">Ví dụ lâm sàng: đái tháo đường</p>
 </div>
 <div class="flow">
-<div class="step"><b>不能用葡萄糖</b><span>→ · Không dùng được glucose</span></div>
+<div class="step"><b>胰島素嚴重不足</b><span>細胞用不了葡萄糖 · Thiếu insulin nặng</span></div>
 <div class="arw">→</div>
-<div class="step"><b>燒脂肪</b><span>→ · Đốt mỡ</span></div>
+<div class="step"><b>大量分解脂肪</b><span>Phân giải mỡ</span></div>
 <div class="arw">→</div>
-<div class="step"><b>產生酮體(酸)</b><span>→ · Tạo thể ceton</span></div>
+<div class="step"><b>產生很多酮酸</b><span>Tạo nhiều thể ceton (acid)</span></div>
 <div class="arw">→</div>
 <div class="step"><b>血液 pH ↓</b><span>pH máu giảm</span></div>
 </div>
-<p style="color:var(--accent);font-weight:700">酮酸中毒 Nhiễm toan ceton —— 會致命。</p>
-<p>身體靠碳酸氫鹽緩衝系統。(HCO₃⁻ / H₂CO₃)撐住。第 16 週會講酮體怎麼來的。</p>
+<p style="color:var(--accent);font-weight:700">糖尿病酮酸中毒：不治療，會有生命危險。 <span class="vi">Nhiễm toan ceton.</span></p>
+<p style="font-size:.7em">HCO₃⁻ 先接住 H⁺。酮酸太多，HCO₃⁻ 用完，血液 pH 就往下掉。第 16 週會講酮體怎麼來的。</p>
 <aside class="notes">
-指令:燒脂肪變成酮體,請說一次。
-白板:酮酸中毒 Nhiễm toan ceton —— 會致命。
-提問:身體靠什麼撐住血液 pH?
+指令：分解脂肪變成酮酸，請說一次。
+白板：酮酸太多 → HCO₃⁻ 用完 → pH 下降。
+提問：這和實驗裡「小杯加 8 份酸」哪裡一樣？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>練習:對或錯</h2>
-<p class="vi">Bài tập: Đúng hay sai</p>
+<h2>練習：對或錯</h2>
+<p class="vi">Bài tập: Đúng hay sai · 按 O 或 X</p>
 </div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>pH 5 的 [H⁺] 是 pH 6 的 10 倍。</p>
+<div class="w02-ox">
+<div class="card w02-q" data-answer="O" data-ok="對！pH 小 1，[H⁺] 多 10 倍。" data-no="pH 差 1 就是 10 倍。pH 5 比較酸，H⁺ 比較多。"><p>pH 5 的 [H⁺] 是 pH 6 的 10 倍。</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w02-fb" role="status"></p></div>
+<div class="card w02-q" data-answer="X" data-ok="對！一個氫鍵只有共價鍵的約 1/20。" data-no="氫鍵很弱，約是共價鍵的 1/20。它強在「數量多」。"><p>氫鍵比共價鍵強。</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w02-fb" role="status"></p></div>
+<div class="card w02-q" data-answer="O" data-ok="對！這叫疏水效應，不是油「討厭」水。" data-no="是水分子彼此抓得很緊，把油擠出去（疏水效應）。"><p>油不溶於水，是因為水分子彼此抓得太緊。</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w02-fb" role="status"></p></div>
+<div class="card w02-q" data-answer="O" data-ok="對！這時 HA = A⁻，兩邊一樣多。" data-no="pH = pKa 時，HA 和 A⁻ 一樣多，加酸加鹼都擋得住。"><p>緩衝液在 pH = pKa 時效果最好。</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w02-fb" role="status"></p></div>
 </div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>氫鍵比共價鍵強。</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>油不溶於水。因為水分子彼此抓得太緊。</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>緩衝液在 pH = pKa 時效果最好。</p>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">想一想:pKa 4.8 / 6.4 / 9.2,要做 pH 7 的緩衝液選哪個?</p>
+<div class="w02-q" data-answer="6.4" data-ok="對！6.4 離 7 不到 1（在 pKa ± 1 裡面）。" data-no="看 pKa ± 1：哪一個的範圍包含 7？"><b>要做 pH 7 的緩衝液，選哪一個 pKa？</b> <button type="button" data-v="4.8">4.8</button><button type="button" data-v="6.4">6.4</button><button type="button" data-v="9.2">9.2</button> <span class="w02-fb" role="status"></span></div>
 <aside class="notes">
-指令:請作答/兩人一組。
-白板:想一想:pKa 4.8 / 6.4 / 9.2,要做 pH 7 的緩衝液選哪個?
-提問:哪一題你覺得最難?
+指令：兩人一組，先說 O 或 X，再按。
+白板：緩衝範圍 = pKa ± 1。
+提問：哪一題你覺得最難？為什麼 9.2 不行？
 </aside>
 </section>
 <section data-background-color="#163C49">
@@ -490,17 +497,16 @@
     <h1 style="font-size:1.6em">胺基酸與胜肽</h1>
     <p class="sub" style="font-size:.75em">Amino acid và peptide</p>
     <div style="margin-top:.8em;font-size:.72em;line-height:1.55">
-      <p style="color:#fff;margin:0">▶ 課前:看詞彙表第 3 週(17 個詞)</p>
+      <p style="color:#fff;margin:0">▶ 課前：看詞彙表第 3 週（17 個詞）</p>
       <p style="color:#fff;margin:0;padding-left:1.2em;opacity:.8">Xem trước 17 từ của tuần 3</p>
-      <p style="color:#fff;margin:0">▶ 小測:下週前 10 分鐘,考今天的詞</p>
+      <p style="color:#fff;margin:0">▶ 小測：下週上課前 10 分鐘，考今天的詞</p>
       <p style="color:#fff;margin:0;padding-left:1.2em;opacity:.8">Kiểm tra 5 câu, 10 phút đầu giờ</p>
-      <p style="color:#fff;margin:0">▶ 提示:胺基酸有兩處可解離</p>
+      <p style="color:#fff;margin:0">▶ 提示：胺基酸有兩處可解離</p>
       <p style="color:#fff;margin:0;padding-left:1.2em;opacity:.8">Gợi ý: amino acid có 2 chỗ phân li</p>
     </div>
   </div>
 </section>
 
-<!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>手寫動畫：水、pH 與緩衝溶液</h2><p class="vi">Bài giảng viết tay</p></div><p style="font-size:.85em">先選一章；遇到題目想好後，再按「繼續」。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w02-01-water/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">1．水：極性、氫鍵與疏水效應</a><a class="handwrite-chapter" href="../handwrite/w02-02-ph/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">2．pH：十倍、弱酸與 pKa</a><a class="handwrite-chapter" href="../handwrite/w02-03-buffer/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">3．緩衝：反應、容量與半中和</a><a class="handwrite-chapter" href="../handwrite/w02-04-apply/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">4．把緩衝概念帶回血液</a></div><p style="font-size:1em"><a href="../handwrite/w02.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">互動實驗</a></p></section><!-- handwrite:slide:end -->
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
@@ -509,6 +515,17 @@ Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, he
   transition:'slide', plugins:[RevealNotes] });
 </script>
 <script src="../assets/animation-controls.js"></script>
-<script src="../assets/w02-buffer-route.js"></script>
+<script src="../assets/learning-lab-route.js"></script>
+<script>
+// W02 練習互動：選擇、O/X（只在這台裝置上，不送出資料）
+(() => {
+ const say=(el,ok,msg)=>{el.textContent=msg;el.className='w02-fb '+(ok?'ok':'no')};
+ document.querySelectorAll('.w02-q').forEach(q=>{
+  const fb=q.querySelector('.w02-fb'),ans=q.dataset.answer;
+  q.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{
+   q.querySelectorAll('button[data-v]').forEach(x=>x.classList.remove('right','wrong'));
+   const ok=b.dataset.v===ans;b.classList.add(ok?'right':'wrong');say(fb,ok,ok?q.dataset.ok:q.dataset.no);});});
+})();
+</script>
 </body>
 </html>
