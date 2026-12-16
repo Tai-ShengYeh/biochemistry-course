@@ -3,12 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第 1 週 · 生物化學是什麼? | 越南學生 A2 中文</title>
+<title>第 1 週 · 生物化學是什麼？ | 越南學生 A2 中文</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
 <link rel="stylesheet" href="../assets/css/course.css?v=4">
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
+<style>
+/* 練習互動（W01） */
+.reveal .slide-number{right:auto;left:12px;bottom:10px}
+.reveal .w01-hw{font-size:.62em;margin:.4em 0 0}.reveal .w01-hw a{color:#2e7d8a;border-bottom:2px solid #2e7d8a;text-decoration:none}
+.reveal .w01-q button,.reveal .w01-btn{font:inherit;font-size:.62em;padding:.3em .8em;margin:.12em;border:2px solid #2e7d8a;border-radius:10px;background:#fff;color:#163C49;cursor:pointer;min-height:44px}
+.reveal .w01-btn{background:#2e7d8a;color:#fff}
+.reveal .w01-fb{font-size:.6em;font-weight:700}
+.reveal .w01-fb.ok{color:#16865a}.reveal .w01-fb.no{color:#c8382f}
+.reveal .w01-q button.right{background:#e3f4ec;border-color:#16865a}.reveal .w01-q button.wrong{background:#fbe5e3;border-color:#c8382f}
+.reveal .w01-qs{display:grid;gap:.15em;margin-top:.2em}.reveal .w01-qs .w01-q{font-size:.95em;text-align:left}
+.reveal .w01-q b{font-size:.68em}
+.reveal .w01-ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reveal .w01-ox .card{margin:0;padding:.4em .7em}.reveal .w01-ox .card p{margin:.15em 0}
+.reveal .w01-q input{width:3.2em;font:inherit;font-size:.68em;padding:.15em;border:2px solid #2e7d8a;border-radius:8px;text-align:center}
+</style>
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -16,7 +31,7 @@
 <section data-background-color="#163C49">
   <div class="title-slide">
     <p style="color:#9AAEB5;font-size:.72em;margin:0">第 1 週</p>
-    <h1>生物化學是什麼?</h1>
+    <h1>生物化學是什麼？</h1>
     <p class="sub">細胞與生物分子</p>
     <p class="vi">Nhập môn Hóa sinh: tế bào và phân tử sinh học</p>
   <!-- handwrite:shortcut:start --><p style="font-size:1em;margin-top:1em"><a href="#/handwrite" style="color:#9fd3de">✍ 手寫動畫／Bài giảng viết tay →</a></p><!-- handwrite:shortcut:end --></div>
@@ -30,14 +45,14 @@
     <div class="card a"><h4>3. 認得六個官能基</h4><p class="vi">Nhận biết 6 nhóm chức</p></div>
   </div>
   <aside class="notes">
-指令:請看關鍵句。
-白板:今天做三件事。
-提問:今天要學什麼?
+指令：請看關鍵句。
+白板：今天做三件事。
+提問：今天要學什麼？
   </aside>
 </section>
 
 <section>
-  <div class="hd"><h2>先看詞</h2><p class="vi">Từ vựng trước · 不用背,看過就好</p></div>
+  <div class="hd"><h2>先看詞</h2><p class="vi">Từ vựng trước · 不用背，看過就好</p></div>
   <table>
     <tr><th>中文</th><th>Tiếng Việt</th><th>English</th><th>中文</th><th>Tiếng Việt</th><th>English</th></tr>
     <tr><td>細胞</td><td>Tế bào</td><td>Cell</td><td>核酸</td><td>Nucleic acid</td><td>Nucleic acid</td></tr>
@@ -49,19 +64,24 @@
   </table>
   <p style="color:var(--accent);font-weight:700;font-size:.72em">越南語的生化詞 ≈ 英文。你已經懂概念了。只要學中文的說法。</p>
   <aside class="notes">
-指令:跟我唸。
-白板:先看詞,不用背。
-提問:官能基怎麼說?
+指令：跟我唸。
+白板：先看詞，不用背。
+提問：官能基怎麼說？
   </aside>
 </section>
-<section class="animation-slide learning-lab-slide" id="animation">
-<iframe class="learning-frame" data-week="1" src="../assets/animations/w01/simulation.html" title="W01 六幕互動實驗室"></iframe>
-<p class="learning-open"><a href="../assets/animations/w01/simulation.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="#/learning-return">回本週課程 →</a></p>
-<aside class="notes">每幕一個觀看任務。先預測，再觀察、解釋與應用；答錯可重試。模型範圍見實驗室說明。</aside></section>
+<section class="animation-slide learning-lab-slide" id="animation" data-return-to="handwrite">
+<iframe class="learning-frame" data-week="1" src="../assets/animations/w01/ledger-lab.html" title="W01 生命的零件實驗室"></iframe>
+<p class="learning-open"><a href="../assets/animations/w01/ledger-lab.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="../assets/animations/w01/simulation.html" target="_blank" rel="noopener">舊版六幕動畫 ↗</a> · <a href="#/handwrite">回本週課程 →</a></p>
+<aside class="notes">三個情境：飯變力氣、細胞分工、零件接起來。每個情境先預測，再操作、對照，最後回答一個應用題。
+課堂建議：全班先做「飯變力氣」（有氧／沒氧比一比），再分組做另外兩個。
+做完按「回本週課程」，接著看手寫動畫第 1、2 章。</aside></section>
+<!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>解釋：手寫動畫</h2><p class="vi">Giải thích bằng bài giảng viết tay</p></div><p style="font-size:.85em">剛才的實驗看到了什麼？用這兩章說清楚。遇到題目先寫答案，再按「繼續」。</p><p class="vi" style="font-size:.7em">Vừa thấy gì trong thí nghiệm? Hai chương này giải thích.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w01-01-life/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">1．生命的化學：飯與 ATP</a><a class="handwrite-chapter" href="../handwrite/w01-02-cells/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">2．細胞：五個構造與功能</a></div><p style="font-size:.8em">第 3 章、第 4 章在後面講到時再看。 · <a href="../handwrite/w01.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">回互動實驗</a></p><aside class="notes">流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 後面的細胞、分子投影片。
+第 1 章講飯怎麼變成 ATP，第 2 章講五個細胞構造；第 3、4 章在「四大類生物分子」和「官能基」頁。
+提問：實驗裡，沒有氧氣時 ATP 為什麼少很多？看完第 1 章再回答。</aside></section><!-- handwrite:slide:end -->
 
 
 <section id="learning-return">
-  <div class="hd"><h2>生物化學是什麼?</h2><p class="vi">Hóa sinh là gì?</p></div>
+  <div class="hd"><h2>生物化學是什麼？</h2><p class="vi">Hóa sinh là gì?</p></div>
   <div class="banner"><b>生物化學研究「生命的化學」。</b><span class="vi">Hóa sinh nghiên cứu hóa học của sự sống.</span></div>
   <div class="cards c3">
     <div class="card"><h4>身體是分子做的</h4><p>你 = 很多分子。</p><p class="vi">Cơ thể được tạo từ phân tử.</p></div>
@@ -69,15 +89,15 @@
     <div class="card a"><h4>生化研究這些</h4><p>分子 + 反應。</p><p class="vi">Hóa sinh nghiên cứu chúng.</p></div>
   </div>
   <aside class="notes">
-指令:請看關鍵句。
-白板:生物化學研究生命的化學。
-提問:身體是什麼做的?
+指令：請看關鍵句。
+白板：生物化學研究生命的化學。
+提問：身體是什麼做的？
   </aside>
 </section>
 
 <section>
   <div class="hd"><h2>一個問題</h2><p class="vi">Một câu hỏi</p></div>
-  <h3 style="font-size:1.3em;margin:.3em 0">你吃了飯。飯怎麼變成力氣?</h3>
+  <h3 style="font-size:1.3em;margin:.3em 0">你吃了飯。飯怎麼變成力氣？</h3>
   <p class="vi">Bạn ăn cơm. Cơm biến thành sức lực như thế nào?</p>
   <div class="flow">
     <div class="step"><b>飯</b><span>Cơm</span></div><div class="arw">→</div>
@@ -87,9 +107,9 @@
   </div>
   <p style="color:var(--primary);font-weight:700">答案就是生物化學。 <span class="vi">Đó chính là Hóa sinh.</span></p>
   <aside class="notes">
-指令:飯 變成 力氣,請說一次。
-白板:答案就是生物化學。
-提問:飯怎麼變成力氣?
+指令：飯 變成 力氣，請說一次。
+白板：答案就是生物化學。
+提問：飯怎麼變成力氣？
   </aside>
 </section>
 
@@ -101,80 +121,84 @@
     <div class="card"><h4>真核細胞</h4><p>有細胞核。人、植物是真核細胞。</p><p class="vi">Tế bào nhân thực — có nhân.</p></div>
   </div>
   <aside class="notes">
-指令:請看關鍵句。
-白板:細胞是生命的最小單位。
-提問:什麼是原核細胞?
+指令：請看關鍵句。
+白板：細胞是生命的最小單位。
+提問：什麼是原核細胞？
   </aside>
 </section>
 
 <section>
-  <div class="hd"><h2>細胞裡面有什麼?</h2><p class="vi">Bên trong tế bào có gì? · 找出 1 到 5 · Tìm số 1 đến 5</p></div>
+  <div class="hd"><h2>細胞裡面有什麼？</h2><p class="vi">Bên trong tế bào có gì? · 找出 1 到 5 · Tìm số 1 đến 5</p></div>
   <div class="figrow">
     <img src="../assets/figures/animal_cell.jpg" alt="動物細胞,標號 1-5 ／ Tế bào động vật, số 1-5">
     <ol class="legend">
-      <li class="fragment"><span class="n">1</span><div><b>細胞核</b><span class="fn">DNA 在這裡</span><span class="vi">Nhân tế bào · Nucleus</span></div></li>
-      <li class="fragment"><span class="n">2</span><div><b>粒線體</b><span class="fn">做 ATP</span><span class="vi">Ty thể · Mitochondrion</span></div></li>
-      <li class="fragment"><span class="n">3</span><div><b>內質網</b><span class="fn">做蛋白質</span><span class="vi">Lưới nội chất · Endoplasmic reticulum</span></div></li>
-      <li class="fragment"><span class="n">4</span><div><b>高基氏體</b><span class="fn">包裝蛋白質</span><span class="vi">Bộ máy Golgi · Golgi apparatus</span></div></li>
-      <li class="fragment"><span class="n">5</span><div><b>細胞膜</b><span class="fn">細胞的邊界</span><span class="vi">Màng tế bào · Cell membrane</span></div></li>
+      <li class="fragment"><span class="n">1</span><div><b>細胞核</b><span class="fn">大部分 DNA 在這裡</span><span class="vi">Nhân tế bào · Nucleus</span></div></li>
+      <li class="fragment"><span class="n">2</span><div><b>粒線體</b><span class="fn">做大部分 ATP</span><span class="vi">Ty thể · Mitochondrion</span></div></li>
+      <li class="fragment"><span class="n">3</span><div><b>內質網</b><span class="fn">上面的核糖體做蛋白質</span><span class="vi">Lưới nội chất · Endoplasmic reticulum</span></div></li>
+      <li class="fragment"><span class="n">4</span><div><b>高基氏體</b><span class="fn">包裝、送出蛋白質</span><span class="vi">Bộ máy Golgi · Golgi apparatus</span></div></li>
+      <li class="fragment"><span class="n">5</span><div><b>細胞膜</b><span class="fn">細胞的邊界，管進出</span><span class="vi">Màng tế bào · Cell membrane</span></div></li>
     </ol>
   </div>
   <aside class="notes">
-指令:請看圖。1號是什麼?(按一下出現答案)
-白板:細胞核、粒線體、內質網。
-提問:粒線體做什麼?
+指令：請看圖。1號是什麼？（按一下出現答案）
+白板：細胞核、粒線體、內質網。
+提問：粒線體做什麼？
+提醒：內質網表面的小點是核糖體；真正做蛋白質的是核糖體。
   </aside>
 </section>
 
 <section>
-  <div class="hd"><h2>細胞裡有哪些分子?</h2><p class="vi">Trong tế bào có phân tử gì?</p></div>
-  <p style="color:var(--accent);font-weight:700;font-size:.7em">大腸桿菌的成分。數字比中文好懂 —— 先看數字。</p>
-  <table>
-    <tr><th>成分</th><th>佔細胞總重量 (%)</th><th>種類數量(約)</th></tr>
+  <div class="hd"><h2>細胞裡有哪些分子？</h2><p class="vi">Trong tế bào có phân tử gì?</p></div>
+  <p style="color:var(--accent);font-weight:700;font-size:.7em">大腸桿菌的成分。先看數字，再看中文。</p>
+  <table style="font-size:.62em">
+    <tr><th>成分</th><th>佔細胞總重量（%）</th><th>種類（約）</th></tr>
     <tr><td style="color:var(--accent);font-weight:700">水</td><td style="color:var(--accent);font-weight:700">70</td><td>1</td></tr>
     <tr><td>蛋白質</td><td>15</td><td>3,000</td></tr>
     <tr><td>DNA</td><td>1</td><td>1–4</td></tr>
     <tr><td>RNA</td><td>6</td><td>&gt;3,000</td></tr>
     <tr><td>多醣</td><td>3</td><td>20</td></tr>
     <tr><td>脂質</td><td>2</td><td>50</td></tr>
+    <tr><td>小分子（胺基酸、單醣等）</td><td>2</td><td>數百</td></tr>
     <tr><td>無機離子</td><td>1</td><td>20</td></tr>
+    <tr><th>合計</th><th>100</th><th></th></tr>
   </table>
-  <p style="font-size:.72em;color:#888">原創重製。數值依課程資料整理。</p>
+  <p style="font-size:.6em;color:#888">原創重製。數值是約數，依課程資料與常用教科書整理。</p>
   <aside class="notes">
-指令:請看關鍵句。
-白板:水佔細胞總重量70%。
-提問:什麼佔的百分比最高?
+指令：請看關鍵句。
+白板：水佔細胞總重量70%。
+提問：什麼佔的百分比最高？
   </aside>
 </section>
 
 <section>
-  <div class="hd"><h2>看表回答</h2><p class="vi">Nhìn bảng và trả lời</p></div>
-  <div class="cards">
-    <div class="card s"><h4>1. 什麼最多?</h4><p class="vi">Cái gì nhiều nhất?</p></div>
-    <div class="card s"><h4>2. 蛋白質佔百分之幾?</h4><p class="vi">Protein chiếm bao nhiêu %?</p></div>
-    <div class="card s"><h4>3. 蛋白質有幾種?</h4><p class="vi">Có bao nhiêu loại protein?</p></div>
-    <div class="card a"><h4>4. 為什麼只有 15%,卻有 3,000 種?</h4><p class="vi">Tại sao chỉ 15% nhưng có 3.000 loại?</p></div>
+  <div class="hd"><h2>看表回答</h2><p class="vi">Nhìn bảng và trả lời · 按答案 · Bấm đáp án</p></div>
+  <div class="w01-qs">
+    <div class="w01-q" data-answer="水" data-ok="對！水佔 70%，最多。" data-no="再看表：最大的數字是 70。"><b>1．什麼最多？</b> <span class="vi">Cái gì nhiều nhất?</span> <button type="button" data-v="水">水</button><button type="button" data-v="蛋白質">蛋白質</button><button type="button" data-v="RNA">RNA</button> <span class="w01-fb" role="status"></span></div>
+    <div class="w01-q w01-num" data-answer="15" data-ok="對！蛋白質佔 15%。" data-no="看「蛋白質」那一行的第二格。"><b>2．蛋白質佔百分之幾？</b> <span class="vi">Protein chiếm bao nhiêu %?</span> <input inputmode="numeric" aria-label="蛋白質的百分比"> % <button type="button" data-act="check">對答案</button> <span class="w01-fb" role="status"></span></div>
+    <div class="w01-q" data-answer="3000" data-ok="對！約 3,000 種。" data-no="看「蛋白質」那一行的第三格。"><b>3．蛋白質有幾種？</b> <span class="vi">Có bao nhiêu loại protein?</span> <button type="button" data-v="15">約 15 種</button><button type="button" data-v="3000">約 3,000 種</button><button type="button" data-v="1">1 種</button> <span class="w01-fb" role="status"></span></div>
+    <div class="w01-q" data-answer="順序" data-ok="對！20 種胺基酸可以排成很多種順序，所以種類多，每一種只有一點點。" data-no="不是重量的問題。想一想：胺基酸可以怎麼接？"><b>4．為什麼只有 15%，卻有 3,000 種？</b> <span class="vi">Tại sao chỉ 15% nhưng có 3.000 loại?</span><br><button type="button" data-v="順序">胺基酸可以排成很多種順序</button><button type="button" data-v="重">蛋白質很重</button><button type="button" data-v="水">水會變成蛋白質</button> <span class="w01-fb" role="status"></span></div>
   </div>
   <aside class="notes">
-指令:請作答/兩人一組。
-白板:看表回答問題。
-提問:蛋白質佔百分之幾?
+指令：兩人一組，先說答案，再按。
+白板：看表回答問題。
+提問：第 4 題為什麼？（種類多 ≠ 重量多）
   </aside>
 </section>
 
-<section>
+<section id="molecules">
   <div class="hd"><h2>四大類生物分子</h2><p class="vi">4 nhóm phân tử sinh học</p></div>
   <table>
     <tr><th>中文</th><th>Tiếng Việt / English</th><th>做什麼</th><th>單體</th></tr>
-    <tr><td>蛋白質</td><td>Protein</td><td>做事情:酵素、運送</td><td>胺基酸 Amino acid</td></tr>
+    <tr><td>蛋白質</td><td>Protein</td><td>做事情：酵素、運送</td><td>胺基酸 Amino acid</td></tr>
     <tr><td>碳水化合物</td><td>Carbohydrate</td><td>能量、儲存</td><td>單醣 Monosaccharide</td></tr>
-    <tr><td>脂質</td><td>Lipid</td><td>做膜、儲存能量</td><td>不是聚合物</td></tr>
-    <tr><td>核酸</td><td>Nucleic acid</td><td>放資訊:DNA、RNA</td><td>核苷酸 Nucleotide</td></tr>
+    <tr><td>脂質</td><td>Lipid</td><td>做膜、儲存能量</td><td>不是聚合物（例：甘油＋脂肪酸）</td></tr>
+    <tr><td>核酸</td><td>Nucleic acid</td><td>放資訊：DNA、RNA</td><td>核苷酸 Nucleotide</td></tr>
   </table>
+  <p class="w01-hw"><a href="../handwrite/w01-03-molecules/player.html" target="_blank" rel="noopener">✍ 手寫動畫第 3 章：四大類生物分子 ↗</a></p>
   <aside class="notes">
-指令:跟我唸。
-白板:蛋白質、醣類、脂質、核酸。
-提問:核酸的單體是什麼?
+指令：跟我唸。
+白板：蛋白質、醣類、脂質、核酸。
+提問：核酸的單體是什麼？
   </aside>
 </section>
 
@@ -185,55 +209,56 @@
     <div class="step"><b>接起來</b><span>Nối lại · Polymerize</span></div><div class="arw">→</div>
     <div class="step"><b>大分子</b><span>Đại phân tử · Macromolecule</span></div>
   </div>
-  <p style="color:var(--accent);font-weight:700;font-size:.9em">例:胺基酸 → 接起來 → 蛋白質</p>
+  <p style="color:var(--accent);font-weight:700;font-size:.9em">例：胺基酸 → 接起來 → 蛋白質</p>
   <p class="vi">Ví dụ: amino acid → nối lại → protein</p>
   <aside class="notes">
-指令:單體 變成 大分子,請說一次。
-白板:單體接起來變大分子。
-提問:胺基酸接起來變成什麼?
+指令：單體 變成 大分子，請說一次。
+白板：單體接起來變大分子。
+提問：胺基酸接起來變成什麼？
   </aside>
 </section>
 
-<section>
+<section id="groups">
   <div class="hd"><h2>官能基</h2><p class="vi">Nhóm chức</p></div>
   <p style="font-size:.75em;font-weight:700">分子很大。只有一小部分會反應。那部分叫官能基。</p>
-  <img class="r-stretch" src="../assets/figures/functional_groups.jpg" alt="常見官能基">
+  <img class="r-stretch" src="../assets/figures/functional_groups.jpg" alt="常見官能基：醛基、酮基、羧基、酸酐、胺基、醯胺基">
+  <p class="w01-hw"><a href="../handwrite/w01-04-groups/player.html" target="_blank" rel="noopener">✍ 手寫動畫第 4 章：官能基：看連接，不只看顏色 ↗</a></p>
   <aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:官能基是分子會反應的部分。
-提問:官能基是什麼?
+指令：請看圖。問：這是什麼？
+白板：官能基是分子會反應的部分。
+提問：官能基是什麼？
   </aside>
 </section>
 
 <section>
-  <div class="hd"><h2>記這個就好</h2><p class="vi">Chỉ cần nhớ cái này</p></div>
+  <div class="hd"><h2>記這個就好：看連接</h2><p class="vi">Chỉ cần nhớ: nhìn cách nối</p></div>
   <div class="cards c2">
-    <div class="card a"><h4>紅色 = O(氧)</h4><p class="vi">Màu đỏ = O</p></div>
-    <div class="card s"><h4>藍色 = N(氮)</h4><p class="vi">Màu xanh = N</p></div>
-    <div class="card"><h4>羧基 —COOH</h4><p>是酸。 <span class="vi">Là acid.</span></p></div>
-    <div class="card"><h4>胺基 —NH₂</h4><p>是鹼。 <span class="vi">Là base.</span></p></div>
+    <div class="card"><h4>羧基 —COOH</h4><p>C 上有 =O 和 —OH。會放出 H⁺，是酸。</p><p class="vi">Cho ra H⁺ → acid.</p></div>
+    <div class="card"><h4>胺基 —NH₂</h4><p>會接住 H⁺，變成 —NH₃⁺，是鹼。</p><p class="vi">Nhận H⁺ → base.</p></div>
   </div>
-  <p style="color:var(--accent);font-weight:700;font-size:.7em">胺基酸 = 胺基 + 羧基。 Amino acid = amino + carboxyl. (下週上這個)</p>
+  <div class="banner"><b>圖上的顏色只幫你找到 O 和 N。</b><span class="vi">Màu chỉ giúp tìm O và N. Cách nối mới quyết định tính chất.</span></div>
+  <p style="font-size:.66em">醛基、酮基、羧基都有 C=O，接的東西不一樣，性質就不一樣。</p>
+  <p style="color:var(--accent);font-weight:700;font-size:.7em">胺基酸 = 胺基 + 羧基。第 3 週會學。 <span class="vi">Amino acid = amino + carboxyl (tuần 3).</span></p>
   <aside class="notes">
-指令:請看關鍵句。
-白板:紅色是氧,藍色是氮。
-提問:羧基是酸還是鹼?
+指令：請看關鍵句。
+白板：看連接，不只看顏色。羧基是酸，胺基是鹼。
+提問：醛基和羧基都有 C=O，哪一個是酸？為什麼？
   </aside>
 </section>
 
 <section>
-  <div class="hd"><h2>練習:對或錯</h2><p class="vi">Bài tập: Đúng hay sai</p></div>
-  <div class="cards">
-    <div class="card s"><h4>O / X &nbsp;&nbsp; 細胞裡水最多。</h4></div>
-    <div class="card s"><h4>O / X &nbsp;&nbsp; 粒線體放 DNA。</h4></div>
-    <div class="card s"><h4>O / X &nbsp;&nbsp; 脂質是聚合物。</h4></div>
-    <div class="card s"><h4>O / X &nbsp;&nbsp; 官能基是分子會反應的部分。</h4></div>
+  <div class="hd"><h2>練習：對或錯</h2><p class="vi">Bài tập: Đúng hay sai · 按 O 或 X</p></div>
+  <div class="w01-ox">
+    <div class="card w01-q" data-answer="O" data-ok="對！水約佔 70%。" data-no="再看表：水佔 70%，最多。"><p>細胞裡水最多。</p><p class="vi">Trong tế bào, nước nhiều nhất.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w01-fb" role="status"></p></div>
+    <div class="card w01-q" data-answer="X" data-ok="對！大部分 DNA 在細胞核。粒線體主要做 ATP。" data-no="大部分 DNA 在細胞核。粒線體主要做 ATP（它只有一點點自己的 DNA）。"><p>大部分的 DNA 放在粒線體。</p><p class="vi">Phần lớn DNA nằm trong ty thể.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w01-fb" role="status"></p></div>
+    <div class="card w01-q" data-answer="X" data-ok="對！脂質不是單體接成的長鏈。" data-no="脂質不是聚合物。油脂是 1 個甘油接 3 個脂肪酸，不是長鏈。"><p>脂質是聚合物。</p><p class="vi">Lipid là polymer.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w01-fb" role="status"></p></div>
+    <div class="card w01-q" data-answer="O" data-ok="對！分子很大，會反應的常常是官能基。" data-no="官能基就是分子會反應的那一小部分。"><p>官能基是分子會反應的部分。</p><p class="vi">Nhóm chức là phần phản ứng của phân tử.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w01-fb" role="status"></p></div>
   </div>
-  <p style="color:var(--accent);font-weight:700;font-size:.72em">說說看:「這是______。它做______。」 Nói thử với bạn.</p>
+  <p style="color:var(--accent);font-weight:700;font-size:.66em">說說看：「這是＿＿。它做＿＿。」 Nói thử với bạn.</p>
   <aside class="notes">
-指令:請作答/兩人一組。
-白板:對或錯,請選一個。
-提問:粒線體放DNA,對還是錯?
+指令：兩人一組，先說 O 或 X，再按。
+白板：對或錯，請選一個。
+提問：DNA 大部分在哪裡？粒線體做什麼？
   </aside>
 </section>
 
@@ -243,15 +268,14 @@
     <h1 style="font-size:1.6em">水、pH 與緩衝溶液</h1>
     <p class="sub" style="font-size:.75em">Nước, pH và dung dịch đệm</p>
     <div style="margin-top:.8em;font-size:.72em;line-height:1.55">
-      <p style="color:#fff;margin:0">▶ 課前:看詞彙表第 2 週(20 個詞)</p>
-      <p style="color:#fff;margin:0">▶ 課前:看 Manga Guide 第 1 章,只看圖</p>
-      <p style="color:#fff;margin:0">▶ 小測:下週前 10 分鐘,考今天 12 個詞</p>
+      <p style="color:#fff;margin:0">▶ 課前：看詞彙表第 2 週（20 個詞）</p>
+      <p style="color:#fff;margin:0">▶ 課前：看 Manga Guide 第 1 章，只看圖</p>
+      <p style="color:#fff;margin:0">▶ 小測：下週上課前 10 分鐘，考今天的 12 個詞</p>
     </div>
   </div>
 </section>
 
 
-<!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>手寫動畫：細胞與生物分子</h2><p class="vi">Bài giảng viết tay</p></div><p style="font-size:.85em">先選一章；遇到題目想好後，再按「繼續」。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w01-01-life/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">1．生命的化學：飯與 ATP</a><a class="handwrite-chapter" href="../handwrite/w01-02-cells/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">2．細胞：五個構造與功能</a><a class="handwrite-chapter" href="../handwrite/w01-03-molecules/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">3．四大類生物分子</a><a class="handwrite-chapter" href="../handwrite/w01-04-groups/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">4．官能基：看連接，不只看顏色</a></div><p style="font-size:1em"><a href="../handwrite/w01.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">互動實驗</a></p></section><!-- handwrite:slide:end -->
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
@@ -261,5 +285,22 @@ Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, he
 </script>
 <script src="../assets/animation-controls.js"></script>
 <script src="../assets/learning-lab-route.js"></script>
+<script>
+// W01 練習互動：選擇、填數字、O/X（只在這台裝置上，不送出資料）
+(() => {
+ const say=(el,ok,msg)=>{el.textContent=msg;el.className='w01-fb '+(ok?'ok':'no')};
+ document.querySelectorAll('.w01-q').forEach(q=>{
+  const fb=q.querySelector('.w01-fb'),ans=q.dataset.answer;
+  q.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{
+   q.querySelectorAll('button[data-v]').forEach(x=>x.classList.remove('right','wrong'));
+   const ok=b.dataset.v===ans;b.classList.add(ok?'right':'wrong');say(fb,ok,ok?q.dataset.ok:q.dataset.no);});
+  const inp=q.querySelector('input');if(!inp)return;
+  const check=()=>{const n=inp.value.trim().replace(/[%％\s]/g,'');
+   if(n==='')return say(fb,false,'先寫一個數字。');
+   say(fb,n===ans,n===ans?q.dataset.ok:q.dataset.no);};
+  q.querySelector('[data-act=check]').onclick=check;
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')check()});});
+})();
+</script>
 </body>
 </html>

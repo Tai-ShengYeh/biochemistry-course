@@ -10,10 +10,27 @@
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
 <style>
-.explainer-video-frame{position:relative;width:800px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
+.explainer-video-frame{position:relative;width:700px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
 .reveal .explainer-video-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;}
 .reveal .explainer-video-task{font-size:.74em;}
 .reveal .explainer-video-link{font-size:.65em;text-align:center;}
+/* 練習互動（W14，和 W13 同一套樣式） */
+.reveal .w14-hw{font-size:.62em;margin:.4em 0 0}.reveal .w14-hw a{color:#2e7d8a;border-bottom:2px solid #2e7d8a;text-decoration:none}.reveal .slide-number{right:auto;left:12px;bottom:10px}
+.reveal .w14-task{font-size:.62em;margin:.2em 0 .3em}
+.reveal .w14-q button,.reveal .w14-btn{font:inherit;font-size:.62em;padding:.35em .8em;margin:.15em;border:2px solid #2e7d8a;border-radius:10px;background:#fff;color:#163C49;cursor:pointer;min-height:44px}
+.reveal .w14-btn{background:#2e7d8a;color:#fff}
+.reveal .w14-fb{font-size:.6em;font-weight:700}
+.reveal .w14-fb.ok{color:#16865a}.reveal .w14-fb.no{color:#c8382f}
+.reveal .w14-qs{display:grid;gap:.3em;margin-top:.3em}.reveal .w14-qs .w14-q{font-size:.95em}
+.reveal .w14-q b{font-size:.68em}
+.reveal .w14-q button.right{background:#e3f4ec;border-color:#16865a}.reveal .w14-q button.wrong{background:#fbe5e3;border-color:#c8382f}
+.reveal .w14-ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reveal .w14-ox .card{margin:0;padding:.4em .7em}.reveal .w14-ox .card p{margin:.15em 0}
+.reveal .w14-vq{font-size:.62em;text-align:center;margin:.1em 0}
+.reveal .w14-vq input,.reveal .w14-count input{width:3.2em;font:inherit;padding:.2em;border:2px solid #2e7d8a;border-radius:8px;text-align:center}
+.reveal .w14-count .card p{font-size:.9em}.reveal .w14-count input.wrong{border-color:#c8382f;background:#fbe5e3}.reveal .w14-count input.right{border-color:#16865a;background:#e3f4ec}
+.reveal table.w14-book{font-size:.62em}.reveal table.w14-book td:not(:first-child),.reveal table.w14-book th:not(:first-child){text-align:center}
+.reveal table.w14-book tr.sum td{font-weight:700;border-top:3px solid #163C49}
 </style>
 </head>
 <body>
@@ -31,37 +48,42 @@
 <p class="vi">Câu chuyện tiếp tục</p>
 </div>
 <div class="flow">
-<div class="step"><b>葡萄糖</b><span>→ · Glucose</span></div>
+<div class="step"><b>葡萄糖</b><span>Glucose · 6C</span></div>
 <div class="arw">→</div>
-<div class="step"><b>丙酮酸</b><span>→ · Pyruvate</span></div>
+<div class="step"><b>丙酮酸 ×2</b><span>Pyruvate · 3C</span></div>
 <div class="arw">→</div>
-<div class="step"><b>乙醯CoA</b><span>→ · Acetyl-CoA</span></div>
+<div class="step"><b>乙醯CoA ×2</b><span>Acetyl-CoA · 2C</span></div>
 <div class="arw">→</div>
 <div class="step"><b>進入循環</b><span>Vào chu trình</span></div>
 </div>
-<p style="color:var(--accent);font-weight:700">今天:把碳徹底燒掉,收集電子。</p>
-<p class="vi">Hôm nay: đốt sạch carbon, thu electron.</p>
-<div class="cards">
+<p style="color:var(--accent);font-weight:700">今天：把碳變成 CO₂，把電子交給 NADH。</p>
+<p class="vi">Hôm nay: carbon thành CO₂, electron vào NADH.</p>
+<div class="cards c2">
+<div class="card s">
+<h4>入口：在粒線體裡</h4>
+<p>丙酮酸 → 乙醯CoA：放出 1 個 CO₂，做 1 個 NADH。</p>
+<p class="vi">Pyruvate → acetyl-CoA: 1 CO₂, 1 NADH</p>
+</div>
 <div class="card a">
 <h4>🔗 今天會用到的舊知識</h4>
-<p>丙酮酸是醣解終產物(第 13 週)。</p>
-<p>氧化還原產生NADH(第 12 週)。</p>
+<p>丙酮酸是糖解的產物（第 13 週）。</p>
+<p>氧化時電子交給 NAD⁺，變成 NADH（第 12 週）。</p>
 <p class="vi">Kiến thức cũ dùng hôm nay</p>
 </div>
 </div>
 <aside class="notes">
-指令:丙酮酸 變成 乙醯CoA,請說一次。
-白板:今天把碳燒掉,收集電子。
-提問:丙酮酸變成什麼?
+指令：丙酮酸 變成 乙醯CoA，請說一次。
+白板：三碳變二碳，少的那一個碳變成 CO₂。
+提問：丙酮酸變成什麼？少了幾個碳？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>三個名字,一個東西</h2>
+<h2>三個名字，一個東西</h2>
 <p class="vi">3 tên, 1 thứ</p>
 </div>
 <div class="banner">
-<b>三個名字,同一個循環。</b>
+<b>三個名字，同一個循環。</b>
 <span class="vi">Thấy tên nào cũng là chu trình này.</span>
 </div>
 <div class="cards c3">
@@ -82,20 +104,22 @@
 </div>
 </div>
 <aside class="notes">
-指令:請看關鍵句。
-白板:三個名字都是同一個循環。
-提問:克氏循環是誰的名字?
+指令：請看關鍵句。
+白板：三個名字都是同一個循環。
+提問：克氏循環是誰的名字？
 </aside>
 </section>
-<section class="animation-slide learning-lab-slide" id="animation">
-<iframe class="learning-frame" data-week="14" src="../assets/animations/w14/simulation.html" title="W14 六幕互動實驗室"></iframe>
-<p class="learning-open"><a href="../assets/animations/w14/simulation.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="#/learning-return">回本週課程 →</a></p>
-<aside class="notes">每幕一個觀看任務。先預測，再觀察、解釋與應用；答錯可重試。模型範圍見實驗室說明。</aside></section>
-
+<section class="animation-slide learning-lab-slide" id="animation" data-return-to="handwrite">
+<iframe class="learning-frame" data-week="14" src="../assets/animations/w14/ledger-lab.html" title="W14 循環帳本實驗室"></iframe>
+<p class="learning-open"><a href="../assets/animations/w14/ledger-lab.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="../assets/animations/w14/simulation.html" target="_blank" rel="noopener">舊版六幕動畫 ↗</a> · <a href="#/handwrite">回本週課程 →</a></p>
+<aside class="notes">三個情境（一個葡萄糖的總帳、缺氧的心肌、做胺基酸的肝細胞）。學生先預測，才能開始實驗；自己調氧氣、乙醯CoA 供應、拿中間物與回補。看 NAD⁺ 或草醯乙酸用完時循環會停。回饋針對常見迷思；完成後有一題應用題。作答紀錄存在學生裝置，可複製貼到表單。</aside></section>
+<!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>解釋：手寫動畫</h2><p class="vi">Giải thích bằng bài giảng viết tay</p></div><p style="font-size:.85em">剛才的實驗看到了什麼？用這兩章說清楚。遇到題目先寫答案，再按「繼續」。</p><p class="vi" style="font-size:.7em">Vừa thấy gì trong thí nghiệm? Hai chương này giải thích.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w14-01-entry/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">1．丙酮酸氧化：三碳到二碳乙醯基</a><a class="handwrite-chapter" href="../handwrite/w14-02-cycle/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">2．檸檬酸循環：四碳中間物再生</a></div><p style="font-size:.8em">第 3 章、第 4 章在後面講到時再看。 · <a href="../handwrite/w14.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">回互動實驗</a></p><aside class="notes">流程：實驗（預測、操作）→ 這頁的手寫動畫（解釋）→ 先看詞、循環圖。
+第 1 章講入口（丙酮酸 → 乙醯CoA），第 2 章講一圈怎麼轉；第 1 章可當課前預習。
+提問：實驗裡，一個葡萄糖的 6 個碳從哪裡離開？看完兩章再回答。</aside></section><!-- handwrite:slide:end -->
 <section id="learning-return">
 <div class="hd">
 <h2>先看詞</h2>
-<p class="vi">Từ vựng · 不用背,看過就好</p>
+<p class="vi">Từ vựng · 不用背，看過就好</p>
 </div>
 <table>
 <tr>
@@ -136,7 +160,7 @@
 <td>Citrate</td>
 <td>FADH₂</td>
 <td>FADH₂</td>
-<td>FADH2</td>
+<td>FADH₂</td>
 </tr>
 <tr>
 <td>GTP</td>
@@ -148,9 +172,9 @@
 </tr>
 </table>
 <aside class="notes">
-指令:跟我唸。
-白板:先看詞,不用背。
-提問:草醯乙酸怎麼說?
+指令：跟我唸。
+白板：先看詞，不用背。
+提問：草醯乙酸怎麼說？
 </aside>
 </section>
 <section>
@@ -158,40 +182,41 @@
 <h2>循環一圈</h2>
 <p class="vi">Một vòng</p>
 </div>
-<img class="r-stretch" src="../assets/figures/w14_tca.jpg" alt="檸檬酸循環全圖，找出入口與產物 / Sơ đồ chu trình acid citric, tìm điểm vào và sản phẩm">
-<p style="color:var(--accent);font-weight:700">入口:乙醯CoA + 草醯乙酸 → 檸檬酸。</p>
-<p class="vi">Vào: acetyl-CoA + oxaloacetate → citrate.</p>
+<img class="r-stretch" src="../assets/figures/w14_tca.jpg" alt="檸檬酸循環全圖：八個中間物，兩步放出 CO₂，三步做 NADH / Sơ đồ chu trình acid citric">
+<p style="color:var(--accent);font-weight:700">入口：乙醯CoA（2C）＋草醯乙酸（4C）→ 檸檬酸（6C）。</p>
+<p class="vi">Vào: acetyl-CoA (2C) + oxaloacetate (4C) → citrate (6C).</p>
 <aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:乙醯CoA加草醯乙酸變檸檬酸。
-提問:循環的入口是什麼?
+指令：請看圖。順時針走一圈，數碳：6C → 5C → 4C。
+白板：兩步放 CO₂（異檸檬酸、α-酮戊二酸），三步做 NADH。
+提問：循環的入口是什麼？哪兩步放出 CO₂？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>一圈的產物:記牢</h2>
+<h2>一圈的產物：記牢</h2>
 <p class="vi">Sản phẩm 1 vòng</p>
 </div>
 <div class="banner">
-<b>NADH、FADH₂ 帶電子,下週送去發電。</b>
-<span class="vi">NADH, FADH₂ mang electron → tuần sau phát điện.</span>
+<b>NADH、FADH₂ 帶著電子，下週拿去做 ATP。</b>
+<span class="vi">NADH, FADH₂ mang electron → tuần sau tạo ATP.</span>
 </div>
 <div class="flow">
 <div class="step"><b>3 NADH</b></div>
-<div class="arw">→</div>
+<div class="arw">＋</div>
 <div class="step"><b>1 FADH₂</b></div>
-<div class="arw">→</div>
-<div class="step"><b>1 GTP</b></div>
-<div class="arw">→</div>
+<div class="arw">＋</div>
+<div class="step"><b>1 GTP</b><span>有些組織是 ATP</span></div>
+<div class="arw">＋</div>
 <div class="step"><b>2 CO₂</b></div>
 </div>
+<p class="w14-task">四樣東西是同一圈做出來的，不是一個變成下一個。<span class="vi">Bốn sản phẩm cùng một vòng, không phải lần lượt biến đổi.</span></p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:3個NADH,1個FADH2,1個GTP。
-提問:一圈循環產生幾個NADH?
+指令：請看關鍵句。
+白板：3 個 NADH，1 個 FADH₂，1 個 GTP，2 個 CO₂。
+提問：一圈循環產生幾個 NADH？
 </aside>
 </section>
-<section>
+<section id="cycle">
 <div class="hd">
 <h2>為什麼叫「循環」</h2>
 <p class="vi">Vì sao gọi là chu trình</p>
@@ -208,48 +233,36 @@
 </div>
 <div class="card ">
 <h4>中間物也是原料</h4>
-<p>可拿去做胺基酸(兩性途徑)。</p>
-<p class="vi">Cũng làm nguyên liệu</p>
+<p>可拿去做胺基酸。拿走了，要用回補反應補回來。</p>
+<p class="vi">Lấy đi thì phải bổ sung lại</p>
 </div>
 </div>
 <img class="r-stretch" src="../assets/figures/w14_citrate.jpg" alt="乙醯CoA + 草醯乙酸 → 檸檬酸 / Acetyl-CoA + oxaloacetate → citrate">
+<p class="w14-hw"><a href="../handwrite/w14-04-refill/player.html" target="_blank" rel="noopener">✍ 手寫動畫第 4 章：中間物抽用、回補與氧氣 ↗</a></p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:草醯乙酸最後又生回來。
-提問:為什麼叫循環?
+指令：請看關鍵句。
+白板：草醯乙酸最後又生回來；拿走中間物要回補（丙酮酸 → 草醯乙酸）。
+提問：為什麼叫循環？實驗裡的肝細胞為什麼要回補？
 </aside>
 </section>
-<section>
+<section id="ledger">
 <div class="hd">
 <h2>整條路線盤點</h2>
-<p class="vi">Tổng kết đường đi</p>
+<p class="vi">Tổng kết đường đi · 1 glucose</p>
 </div>
-<table>
-<tr>
-<th>階段</th>
-<th>產物</th>
-</tr>
-<tr>
-<td>糖解</td>
-<td>2 ATP + 2 NADH</td>
-</tr>
-<tr>
-<td>丙酮酸 → 乙醯CoA (×2)</td>
-<td>2 NADH</td>
-</tr>
-<tr>
-<td>檸檬酸循環 (轉兩圈)</td>
-<td>6 NADH + 2 FADH₂ + 2 GTP</td>
-</tr>
-<tr>
-<td>下一步</td>
-<td>NADH、FADH₂ 送去第 15 週發電</td>
-</tr>
+<table class="w14-book">
+<tr><th>階段</th><th>NADH</th><th>FADH₂</th><th>ATP／GTP</th><th>CO₂</th></tr>
+<tr><td>糖解</td><td>2</td><td>0</td><td>2 ATP</td><td>0</td></tr>
+<tr><td>丙酮酸 → 乙醯CoA（×2）</td><td>2</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>檸檬酸循環（轉兩圈）</td><td>6</td><td>2</td><td>2 GTP</td><td>4</td></tr>
+<tr class="sum"><td>合計</td><td>10</td><td>2</td><td>2 ATP＋2 GTP</td><td>6</td></tr>
 </table>
+<p class="w14-task">CO₂ 共 6 個＝葡萄糖的 6 個碳。NADH、FADH₂ 第 15 週拿去做更多 ATP。<span class="vi">6 CO₂ = 6 carbon của glucose.</span></p>
+<p class="w14-hw"><a href="../handwrite/w14-03-yield/player.html" target="_blank" rel="noopener">✍ 手寫動畫第 3 章：每圈產物與每葡萄糖總帳 ↗</a></p>
 <aside class="notes">
-指令:跟我唸。
-白板:糖解、乙醯CoA、檸檬酸循環。
-提問:哪一階段產生GTP?
+指令：跟我唸。一列一列加起來。
+白板：糖解 2、入口 2、循環 6，NADH 合計 10；CO₂ 入口 2＋循環 4＝6。
+提問：哪一階段產生 GTP？CO₂ 為什麼正好是 6 個？
 </aside>
 </section>
 <section class="explainer-video-slide" id="explainer-video">
@@ -258,6 +271,7 @@
 <p class="vi">Video ôn tập: Chu trình acid citric · 中文／Tiếng Việt</p>
 </div>
 <p class="explainer-video-task">觀看任務：轉一圈做出幾個 NADH？為什麼叫「循環」？</p>
+<div class="w14-vq" data-answer="3"><label>看完寫答案：一圈做出 <input type="number" min="0" max="20" inputmode="numeric" aria-label="一圈做出幾個 NADH"> 個 NADH <span class="vi">Một vòng mấy NADH?</span></label> <button type="button" class="w14-btn" data-act="vcheck">核對</button> <span class="w14-fb" role="status"></span></div>
 <div class="explainer-video-frame">
 <video controls playsinline preload="none" poster="../assets/videos/w14-citric-acid-cycle-explainer-poster.jpg" data-src="../assets/videos/w14-citric-acid-cycle-explainer.mp4" title="檸檬酸循環｜中越雙語解說動畫"></video>
 </div>
@@ -270,74 +284,58 @@
 </section>
 <section>
 <div class="hd">
-<h2>練習:盤點</h2>
+<h2>練習：盤點</h2>
 <p class="vi">Bài tập: Đếm</p>
 </div>
-<div class="cards ">
-<div class="card ">
-<h4>____ 個</h4>
+<p style="color:var(--accent);font-weight:700">檸檬酸循環轉一圈，做出幾個？</p>
+<p class="vi">Một vòng chu trình acid citric tạo ra mấy…?</p>
+<div class="w14-count">
+<div class="cards c3">
+<div class="card"><h4>NADH</h4><p><input type="number" min="0" max="20" inputmode="numeric" data-k="NADH" aria-label="一圈幾個 NADH"> 個</p></div>
+<div class="card"><h4>FADH₂</h4><p><input type="number" min="0" max="20" inputmode="numeric" data-k="FADH2" aria-label="一圈幾個 FADH₂"> 個</p></div>
+<div class="card"><h4>CO₂</h4><p><input type="number" min="0" max="20" inputmode="numeric" data-k="CO2" aria-label="一圈放出幾個 CO₂"> 個</p></div>
 </div>
+<p><button type="button" class="w14-btn" data-act="ccheck">核對 Kiểm tra</button> <span class="w14-fb" role="status"></span></p>
 </div>
-<div class="cards ">
-<div class="card ">
-<h4>____ 個</h4>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>____ 個</h4>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">檸檬酸循環轉一圈,做出:</p>
-<p class="vi">Một vòng chu trình acid citric tạo ra:</p>
-<p>NADH</p>
-<p>FADH₂</p>
-<p>CO₂</p>
 <aside class="notes">
-指令:請作答/兩人一組。
-白板:檸檬酸循環一圈,做出幾個?
-提問:一圈做出幾個NADH?
+指令：請作答／兩人一組。
+白板：檸檬酸循環一圈，做出幾個？
+提問：一圈做出幾個 NADH？為什麼 CO₂ 是 2 個？
 </aside>
 </section>
 <section>
 <div class="hd">
-<h2>練習:對或錯</h2>
+<h2>練習：對或錯</h2>
 <p class="vi">Bài tập: Đúng hay sai</p>
 </div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>乙醯CoA 有 2 個碳。</p>
-<p class="vi">Acetyl-CoA có 2 carbon.</p>
+<p class="w14-task">每題按 O 或 X，馬上看回饋。<span class="vi">Bấm O hoặc X.</span></p>
+<div class="w14-ox">
+<div class="card w14-q" data-answer="O" data-ok="對！乙醯基有 2 個碳，一圈後變成 2 個 CO₂ 離開。" data-no="乙醯CoA 的乙醯基有 2 個碳（丙酮酸 3 個碳，少一個變 CO₂）。"><p>乙醯CoA 帶進 2 個碳。</p><p class="vi">Acetyl-CoA mang vào 2 carbon.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w14-fb" role="status"></p></div>
+<div class="card w14-q" data-answer="X" data-ok="對！一圈只有 1 個 FADH₂（琥珀酸 → 延胡索酸）。3 是 NADH 的數字。" data-no="3 是 NADH 的數字。FADH₂ 一圈只有 1 個（琥珀酸 → 延胡索酸）。"><p>一圈循環產生 3 個 FADH₂。</p><p class="vi">Một vòng chu trình tạo ra 3 FADH₂.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w14-fb" role="status"></p></div>
+<div class="card w14-q" data-answer="O" data-ok="對！最後一步蘋果酸 → 草醯乙酸，所以可以接下一個乙醯CoA。" data-no="草醯乙酸最後會生回來，所以才叫「循環」。"><p>草醯乙酸在一圈後會再生。</p><p class="vi">Oxaloacetate được tái tạo sau một vòng.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w14-fb" role="status"></p></div>
+<div class="card w14-q" data-answer="X" data-ok="對！循環沒有一步直接用 O₂；可是 NADH 要靠氧才能變回 NAD⁺，所以沒氧會停。" data-no="循環的反應裡沒有 O₂。它停下是因為 NAD⁺ 回不來（間接需要氧）。"><p>檸檬酸循環有一步直接用掉 O₂。</p><p class="vi">Có một bước dùng trực tiếp O₂.</p><p><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></p><p class="w14-fb" role="status"></p></div>
 </div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>一圈循環產生 3 個 FADH₂。</p>
-<p class="vi">Một vòng chu trình tạo ra 3 FADH₂.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>草醯乙酸在循環後會再生。</p>
-<p class="vi">Oxaloacetate được tái tạo sau chu trình.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>檸檬酸循環會放出 CO₂。</p>
-<p class="vi">Chu trình acid citric giải phóng CO₂.</p>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">想一想:一直拿走中間物。循環會怎樣?怎麼補救?</p>
-<p class="vi">Suy nghĩ: nếu liên tục lấy đi chất trung gian, chu trình sẽ ra sao?</p>
 <aside class="notes">
-指令:請作答/兩人一組。
-白板:對或錯,請選一個。
-提問:草醯乙酸會不會再生?
+指令：請作答／兩人一組。
+白板：對或錯，請選一個。
+提問：草醯乙酸會不會再生？沒有氧，循環為什麼會停？
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>練習：想一想</h2>
+<p class="vi">Bài tập: Suy nghĩ</p>
+</div>
+<p style="color:var(--accent);font-weight:700">肝細胞一直把中間物拿去做胺基酸。</p>
+<p class="vi">Tế bào gan liên tục lấy chất trung gian để tạo axit amin.</p>
+<div class="w14-qs">
+<div class="w14-q" data-answer="B" data-ok="對！草醯乙酸越來越少，新的乙醯CoA 接不上。" data-no="草醯乙酸再生是「用一個、生回一個」，不會變多。一直拿走，它會越來越少。"><b>1. 循環會怎樣？</b> <span class="vi">Chu trình sẽ ra sao?</span><br><button type="button" data-v="A">A 照常轉</button><button type="button" data-v="B">B 越轉越慢</button><button type="button" data-v="C">C 轉得更快</button> <span class="w14-fb" role="status"></span></div>
+<div class="w14-q" data-answer="A" data-ok="對！丙酮酸＋CO₂ → 草醯乙酸（丙酮酸羧化酶），用 1 個 ATP。" data-no="乙醯CoA 的 2 個碳一圈就變成 2 個 CO₂，補不了草醯乙酸；NAD⁺ 也補不了。要用回補反應。"><b>2. 怎麼補救？</b> <span class="vi">Bổ sung thế nào?</span><br><button type="button" data-v="A">A 丙酮酸 → 草醯乙酸</button><button type="button" data-v="B">B 多給乙醯CoA</button><button type="button" data-v="C">C 多給 NAD⁺</button> <span class="w14-fb" role="status"></span></div>
+</div>
+<aside class="notes">
+指令：兩人一組，先說答案再按。
+白板：回補反應：丙酮酸＋CO₂ → 草醯乙酸（用 ATP）。
+提問：實驗裡的肝細胞，回補關掉會怎樣？
 </aside>
 </section>
 <section data-background-color="#163C49">
@@ -346,22 +344,57 @@
     <h1 style="font-size:1.6em">氧化磷酸化</h1>
     <p class="vi" style="font-size:.75em">Phosphoryl hóa oxy hóa</p>
     <div style="margin-top:.8em;font-size:.72em;line-height:1.55">
-      <p style="color:#fff;margin:0">▶ 課前:看詞彙表第 15 週(17 個詞)</p>
+      <p style="color:#fff;margin:0">▶ 課前：看詞彙表第 15 週（17 個詞）</p>
       <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Xem trước 17 từ của tuần 15</p>
-      <p style="color:#fff;margin:0">▶ 小測:下週前 10 分鐘,考今天的詞</p>
+      <p style="color:#fff;margin:0">▶ 小測：下週前 10 分鐘，考今天的詞</p>
       <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Kiểm tra 5 câu</p>
-      <p style="color:#fff;margin:0">▶ 提示:今天的 NADH、FADH₂,下週拿去發電</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Gợi ý: NADH/FADH₂ → phát điện</p>
+      <p style="color:#fff;margin:0">▶ 提示：今天的 NADH、FADH₂，下週拿去做 ATP</p>
+      <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Gợi ý: NADH/FADH₂ → tạo ATP</p>
     </div>
   </div>
 </section>
-<!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>手寫動畫：檸檬酸循環</h2><p class="vi">Bài giảng viết tay</p></div><p style="font-size:.85em">先選一章；遇到題目想好後，再按「繼續」。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w14-01-entry/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">1．丙酮酸氧化：三碳到二碳乙醯基</a><a class="handwrite-chapter" href="../handwrite/w14-02-cycle/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">2．檸檬酸循環：四碳中間物再生</a><a class="handwrite-chapter" href="../handwrite/w14-03-yield/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">3．每圈產物與每葡萄糖總帳</a><a class="handwrite-chapter" href="../handwrite/w14-04-refill/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">4．中間物抽用、回補與氧氣</a></div><p style="font-size:1em"><a href="../handwrite/w14.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">互動實驗</a></p></section><!-- handwrite:slide:end -->
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
 <script>
 Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, height:720, margin:0, center:false, scrollActivationWidth:null,
   transition:'slide', plugins:[RevealNotes] });
+</script>
+<script>
+// W14 練習互動：盤點、O/X、想一想、影片作答（只在這台裝置上，不送出資料）
+(() => {
+ const say=(el,ok,msg)=>{el.textContent=msg;el.className='w14-fb '+(ok?'ok':'no')};
+ document.querySelectorAll('.w14-count').forEach(box=>{
+  const fb=box.querySelector('.w14-fb'),ins=[...box.querySelectorAll('input')],ans={NADH:'3',FADH2:'1',CO2:'2'};
+  const hint={NADH:{'6':'6 是兩圈的。這題問一圈：3 個 NADH。','4':'4 把入口（丙酮酸 → 乙醯CoA）的 NADH 也算進來了。循環一圈是 3 個。','1':'一圈有三步做 NADH：異檸檬酸、α-酮戊二酸、蘋果酸。'},
+   FADH2:{'3':'3 是 NADH 的數字。FADH₂ 一圈只有 1 個（琥珀酸 → 延胡索酸）。','2':'2 是兩圈的。一圈只有 1 個 FADH₂。'},
+   CO2:{'3':'3 把入口的 CO₂ 也算進來了。循環一圈放出 2 個。','1':'有兩步放 CO₂：異檸檬酸、α-酮戊二酸。進來 2 個碳，出去 2 個 CO₂。','4':'4 是兩圈的。一圈放出 2 個 CO₂。'}};
+  const name={NADH:'NADH',FADH2:'FADH₂',CO2:'CO₂'};
+  const check=()=>{
+   if(ins.some(i=>i.value.trim()===''))return say(fb,false,'三格都要寫一個數字。Điền cả 3 ô.');
+   const bad=ins.filter(i=>i.value.trim()!==ans[i.dataset.k]);
+   ins.forEach(i=>{const ok=!bad.includes(i);i.classList.toggle('right',ok);i.classList.toggle('wrong',!ok)});
+   if(!bad.length)return say(fb,true,'全對！一圈：3 NADH＋1 FADH₂＋1 GTP＋2 CO₂。');
+   const k=bad[0].dataset.k,v=bad[0].value.trim();
+   say(fb,false,(hint[k][v]||name[k]+' 再數一次：看循環圖，一圈有幾步做出 '+name[k]+'？')+(bad.length>1?'（還有 '+(bad.length-1)+' 格要再看）':''));};
+  ins.forEach(i=>i.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')check()}));
+  box.querySelector('[data-act=ccheck]').onclick=check;});
+ document.querySelectorAll('.w14-q').forEach(q=>{
+  const fb=q.querySelector('.w14-fb'),ans=q.dataset.answer;
+  q.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{
+   q.querySelectorAll('button[data-v]').forEach(x=>x.classList.remove('right','wrong'));
+   const ok=b.dataset.v===ans;b.classList.add(ok?'right':'wrong');say(fb,ok,ok?q.dataset.ok:q.dataset.no);});});
+ document.querySelectorAll('.w14-vq').forEach(v=>{
+  const inp=v.querySelector('input'),fb=v.querySelector('.w14-fb');
+  const check=()=>{const n=inp.value.trim();
+   if(n==='')return say(fb,false,'先寫一個數字。');
+   if(n==='3')return say(fb,true,'對：異檸檬酸、α-酮戊二酸、蘋果酸三步，各做 1 個 NADH。');
+   if(n==='6')return say(fb,false,'6 是兩圈（一個葡萄糖）的。這題問一圈。');
+   if(n==='4')return say(fb,false,'4 把入口（丙酮酸 → 乙醯CoA）也算進來了。循環一圈是 3 個。');
+   say(fb,false,'再看一次影片：一圈有幾步做出 NADH？');};
+  v.querySelector('[data-act=vcheck]').onclick=check;
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')check()});});
+})();
 </script>
 <script src="../assets/animation-controls.js"></script>
 <script src="../assets/learning-lab-route.js"></script>
