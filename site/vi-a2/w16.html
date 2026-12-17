@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/css/course.css?v=4">
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
+<link rel="stylesheet" href="../assets/class-deck.css?v=1">
 <style>
 .explainer-video-frame{position:relative;width:800px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
 .reveal .explainer-video-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;}
@@ -18,41 +19,304 @@
 </head>
 <body>
 <div class="reveal"><div class="slides">
-<section data-background-color="#163C49">
+<section data-background-color="#163C49" data-seg="">
   <div class="title-slide">
     <p style="color:#9AAEB5;font-size:.72em;margin:0">第 16 週</p>
     <h1>脂肪酸與胺基酸代謝</h1>
     <p class="vi">Chuyển hóa acid béo &amp; amino acid</p>
+    <p style="font-size:1.05em;color:#FFCE81;margin-top:1em">熊冬天不吃東西，為什麼不會餓死？</p>
+    <p class="vi">Gấu ngủ đông không ăn, sao không chết đói?</p>
   <!-- handwrite:shortcut:start --><p style="font-size:1em;margin-top:1em"><a href="#/handwrite" style="color:#9fd3de">✍ 手寫動畫／Bài giảng viết tay →</a>　<a href="#/lab16" style="color:#ffce81;white-space:nowrap">遊戲 QR · Trò chơi →</a></p><!-- handwrite:shortcut:end --></div>
+<aside class="notes">
+上課只開這一頁：一直按「下一頁」，答案和圖會一步一步出現。
+右下角有這一段的倒數；T 鍵隱藏計時，H 鍵看老師提示。
+課前印通關單：teacher/w16-pass-sheet.pdf（雙面）。
+核心約 50 分鐘（到「離場卡」）；後面是★補充。要 100 分鐘就加做★頁、遊戲和互動實驗。
+</aside>
+</section>
+<section data-seg="開場回顧|4">
+<div class="hd">
+<h2>先想一想：上次學了什麼？</h2>
+<p class="vi">Ôn nhanh: giơ ngón tay 1–3</p>
+</div>
+<div class="routemap" data-week="16"></div><div class="vote mini row" data-answer="2" data-ok="氧氣。接了電子，變成水。" data-no="再想一想。"><p class="qz">電子最後交給誰？</p><p class="vi">Electron cuối cùng cho ai?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">水</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">氧氣</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">CO₂</span></button></div></div><div class="vote mini row" data-answer="3" data-ok="ATP 合成酶。一邊流，一邊做 ATP。" data-no="再想一想。"><p class="qz">H⁺ 從哪裡流回基質？</p><p class="vi">H⁺ chảy về chất nền qua đâu?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">複合體 II</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">細胞色素 c</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">ATP 合成酶</span></button></div></div><div class="vote mini row" data-answer="3" data-ok="大約 30–32 個。" data-no="再想一想。"><p class="qz">一個葡萄糖，大約幾個 ATP？</p><p class="vi">1 glucose: khoảng mấy ATP?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">8</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">36–38</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">30–32</span></button></div></div>
+<aside class="notes">
+全班比手指，再按「下一頁」公布。每題 30 秒。
+錯的人多，就請一位同學用越南語說一次。
+同時發通關單；還沒通關的人先補。
+</aside>
+</section>
+<section data-seg="先猜＋動畫|9">
+<div class="hd">
+<h2>熊冬天靠什麼活？</h2>
+<p class="vi">Gấu ngủ đông sống nhờ gì?</p>
+</div>
+<div class="vote" data-answer="2" data-ok="對！同樣重量，脂肪的能量比糖多。" data-no="肝醣很少，用不久。冬天前，熊會變胖！"><p class="qz">熊冬眠好幾個月，主要燒什麼？</p><p class="vi">Gấu ngủ đông nhiều tháng, chủ yếu đốt gì?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">肝醣</span><span class="vi">Glycogen</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">脂肪</span><span class="vi">Mỡ</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">骨頭</span><span class="vi">Xương</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">不用能量</span><span class="vi">Không cần năng lượng</span></button></div></div>
+<aside class="notes">
+問：「冬天前，熊為什麼一直吃？」
+說一句：今天看脂肪怎麼變成 ATP。
+</aside>
 </section>
 <section>
 <div class="hd">
-<h2>不只葡萄糖能燒</h2>
-<p class="vi">Không chỉ glucose</p>
+<h2>先猜：C16 要切幾圈？</h2>
+<p class="vi">Đoán trước</p>
+</div>
+<div class="vote" data-guess data-hold="先不公布答案。看完動畫，再猜一次！"><p class="qz">脂肪酸有 16 個碳。每圈切 2 個碳。要切幾圈？</p><p class="vi">Acid béo C16, mỗi vòng cắt 2 carbon. Cần mấy vòng?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">6 圈</span><span class="vi">6 vòng</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">7 圈</span><span class="vi">7 vòng</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">8 圈</span><span class="vi">8 vòng</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">16 圈</span><span class="vi">16 vòng</span></button></div></div>
+<aside class="notes">
+全班同時比手指，數一數答對的人，記在黑板。不說答案。
+兩人一組，用越南語說 30 秒：為什麼選這個？
+學生也在通關單上圈「第一次」。
+</aside>
+</section>
+<section class="explainer-video-slide" id="explainer-video">
+<div class="hd">
+<h2>看動畫：脂肪酸與胺基酸代謝</h2>
+<p class="vi">Video ôn tập: Chuyển hóa acid béo và amino acid · 中文／Tiếng Việt</p>
+</div>
+<p class="explainer-video-task">觀看任務：C16 脂肪酸要切幾圈？氨要變成什麼才能排出？</p>
+<div class="explainer-video-frame">
+<video controls playsinline preload="none" poster="../assets/videos/w16-fat-protein-explainer-poster.jpg" data-src="../assets/videos/w16-fat-protein-explainer.mp4" title="脂肪酸與胺基酸代謝｜中越雙語解說動畫"></video>
+</div>
+<p class="explainer-video-link"><a href="../assets/videos/w16-fat-protein-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
+<aside class="notes">
+觀看前：請學生預測，C16 脂肪酸要切幾圈。
+觀看後：確認「β-氧化每圈切 2 碳，出 1 乙醯CoA＋1 FADH₂＋1 NADH；C16＝7 圈→8 乙醯CoA；乙醯CoA 過多→肝臟做酮體，太多→酮酸中毒（糖尿病沒控制好）；轉胺、去胺放出氨→肝臟尿素循環→尿排出；三種燃料匯進同一條線」。
+本片 2 分 32 秒，中文旁白（AI 合成語音）＋中越雙語字幕，全部圖解為程式繪製。旁白「β-氧化」念「貝塔氧化」。不計算脂肪酸 ATP 總數。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>再猜一次</h2>
+<p class="vi">Đoán lại</p>
+</div>
+<div class="vote" data-answer="2" data-ok="對！7 圈，得到 8 個乙醯CoA。下一頁看為什麼。" data-no="8 是乙醯CoA 的數目。最後一刀會怎樣？"><p class="qz">C16 脂肪酸做 β-氧化，要切幾圈？</p><p class="vi">Acid béo C16 cần cắt mấy vòng?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">6 圈</span><span class="vi">6 vòng</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">7 圈</span><span class="vi">7 vòng</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">8 圈</span><span class="vi">8 vòng</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">16 圈</span><span class="vi">16 vòng</span></button></div></div>
+<aside class="notes">
+再比一次手指，和第一次的人數比一比。
+請一位改變答案的同學說：為什麼改？
+按「下一頁」公布答案。
+</aside>
+</section>
+<section data-seg="① 切脂肪酸|9">
+<div class="hd">
+<h2>今天只要四個詞</h2>
+<p class="vi">4 từ quan trọng hôm nay</p>
+</div>
+<div class="words"><div><span class="em">✂️</span><b>β-氧化</b><span class="py">β-yǎng huà</span><span class="vi">β-Oxy hóa</span><span class="say">每圈切下 2 個碳。</span></div><div><span class="em">🔋</span><b>酮體</b><span class="py">tóng tǐ</span><span class="vi">Thể ceton</span><span class="say">飢餓時的備用燃料。</span></div><div><span class="em">☠️</span><b>氨</b><span class="py">ān</span><span class="vi">Ammonia (NH₃)</span><span class="say">有毒，要處理。</span></div><div><span class="em">🚽</span><b>尿素</b><span class="py">niào sù</span><span class="vi">Urea</span><span class="say">安全，從尿排出。</span></div></div>
+<aside class="notes">
+跟我唸，每個詞兩次。
+氨和尿素放在一起記：有毒 → 安全。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>動起來：8 個人，切幾刀？</h2>
+<p class="vi">Diễn: 8 người, cắt mấy nhát?</p>
+</div>
+<div class="act"><ol><li>8 位同學手牽手，站一排。<span class="vi">8 bạn nắm tay thành một hàng</span></li><li>每人是 2 個碳。一共 C16。<span class="vi">Mỗi bạn là 2 carbon → C16</span></li><li>老師「切」一次，放開一隻手。<span class="vi">Thầy "cắt" một lần: buông một cặp tay</span></li><li>全班一起數：1、2、3……<span class="vi">Cả lớp cùng đếm</span></li><li>全部分開，切了幾次？<span class="vi">Tách hết ra: cắt mấy lần?</span></li></ol></div>
+<div class="fragment"><div class="punch"><b>切 7 次，變成 8 個人！</b><span class="vi">7 nhát cắt → 8 người. 7 vòng → 8 acetyl-CoA</span></div></div>
+<aside class="notes">
+人不夠就用 8 支筆或 8 張紙連在一起。
+讓學生自己數，不要先說答案。
+問：「為什麼切的次數比人少 1？」約 3 分鐘。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>再切一次：看產物</h2>
+<p class="vi">Cắt lại: xem sản phẩm</p>
+</div>
+<div class="cw" data-cw="cut"></div>
+<aside class="notes">
+一直按「下一頁」，圖就會一步一步走。每一步先問，再按。
+也可以請同學上來按按鈕。
+每一圈：1 乙醯CoA＋1 FADH₂＋1 NADH；最後一圈多 1 個乙醯CoA。
+走完 C16 後，請學生先算 C18，再按按鈕檢查。
+然後寫通關單「一、β-氧化的一圈」。
+只適用偶數碳、飽和的脂肪酸。
+</aside>
+</section>
+<section data-seg="標圖|4">
+<div class="hd">
+<h2>標圖：β-氧化</h2>
+<p class="vi">Ghi nhãn: β-oxy hóa</p>
+</div>
+<p class="small" style="margin:0 0 .3em">① 安靜寫 30 秒，寫中文詞。② 比手指。③ 看答案。　<span class="vi">Viết 30 giây → giơ ngón tay → xem đáp án. Bấm vào hình để phóng to.</span></p>
+<div class="labrow"><img src="../assets/figures/labeled/w16_beta_ox.jpg" alt="β-氧化圖（標號圖，點一下放大）"><div class="lablist"><div class="bank"><b>詞庫</b>　輔酶 A · NADH · FADH₂ · 乙醯CoA</div><div class="it ask"><span class="n">1</span><span class="fragment"><b>FADH₂</b><span class="vi">氧化 Oxy hóa, bước 1</span></span></div><div class="it"><span class="n">2</span><span><b>加水</b><span class="vi">Hydrat hóa</span></span></div><div class="it"><span class="n">3</span><span><b>NADH</b><span class="vi">氧化 Oxy hóa, bước 3</span></span></div><div class="it"><span class="n">4</span><span><b>切下乙醯CoA</b><span class="vi">Cắt ra acetyl-CoA</span></span></div></div></div>
+<aside class="notes">
+先安靜寫 30 秒，把中文詞寫在通關單上（12/10 有 13 人空白）。
+用手指著圖上的紅色號碼問。提醒：寫中文詞，不寫數字。
+按「下一頁」，一個一個公布。點圖可以放大。
+期末只問 ①。順序：FADH₂ 先，NADH 後。
+</aside>
+</section>
+<section data-seg="② 酮體與氮|9">
+<div class="hd">
+<h2>脂肪燒太多：酮體</h2>
+<p class="vi">Đốt quá nhiều mỡ: thể ceton</p>
+</div>
+<div class="why"><div class="fragment"><span class="k">1</span><span>很久沒吃，燒很多脂肪。</span><span class="vi">Đói lâu → đốt nhiều mỡ</span></div><div class="fragment"><span class="k">2</span><span>乙醯CoA 太多，用不完。</span><span class="vi">Quá nhiều acetyl-CoA, dùng không hết</span></div><div class="fragment"><span class="k">3</span><span>肝臟把它做成酮體。</span><span class="vi">Gan biến thành thể ceton</span></div><div class="fragment"><span class="k">4</span><span>腦和肌肉可以用酮體。</span><span class="vi">Não và cơ dùng được thể ceton</span></div><div class="fragment"><span class="k">5</span><span>可是酮體是酸。太多，pH 下降。</span><span class="vi">Nhưng thể ceton là acid → pH giảm</span></div></div><div class="punch"><b>太多酮體 → 酮酸中毒</b><span class="vi">Quá nhiều thể ceton → nhiễm toan ceton (ketoacidosis)</span></div>
+<aside class="notes">
+一句一句按，先問「然後呢？」。
+連回第 2 週：酸多，血液 pH 往哪裡走？
+糖尿病沒有控制好，會發生這件事。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>蛋白質也能燒，可是有氮</h2>
+<p class="vi">Protein cũng đốt được, nhưng có nitơ</p>
+</div>
+<div class="why"><div class="fragment"><span class="k">1</span><span>胺基酸＝碳架 ＋ 胺基（氮）。</span><span class="vi">Amino acid = khung carbon + nhóm amin</span></div><div class="fragment"><span class="k">2</span><span>轉胺作用：把胺基搬走。</span><span class="vi">Chuyển amin: chuyển nhóm amin đi</span></div><div class="fragment"><span class="k">3</span><span>麩胺酸做去胺作用，放出氨 NH₃。</span><span class="vi">Glutamate khử amin: thải ra NH₃</span></div><div class="fragment"><span class="k">4</span><span>氨有毒！肝臟做成尿素。</span><span class="vi">NH₃ độc! Gan biến thành urea</span></div><div class="fragment"><span class="k">5</span><span>尿素從尿排出去。</span><span class="vi">Urea thải qua nước tiểu</span></div></div><div class="punch"><b>所以尿裡面有尿素。</b><span class="vi">Vì vậy trong nước tiểu có urea. Khung carbon thì đem đốt.</span></div>
+<aside class="notes">
+問：「吃很多肉，尿素會變多還是變少？」（變多）
+麩胺酸去胺會放出氨（期末題）。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>標圖：尿素循環</h2>
+<p class="vi">Ghi nhãn: chu trình ure</p>
+</div>
+<p class="small" style="margin:0 0 .3em">① 安靜寫 30 秒，寫中文詞。② 比手指。③ 看答案。　<span class="vi">Viết 30 giây → giơ ngón tay → xem đáp án. Bấm vào hình để phóng to.</span></p>
+<div class="labrow"><img src="../assets/figures/labeled/w16_urea.jpg" alt="尿素循環圖（標號圖，點一下放大）"><div class="lablist"><div class="bank"><b>詞庫</b>　鳥胺酸 · 尿素 · 精胺酸 · 瓜胺酸</div><div class="it ask"><span class="n">1</span><span class="fragment"><b>NH₃ 進來：粒線體基質</b><span class="vi">NH₃ vào: chất nền ti thể</span></span></div><div class="it ask"><span class="n">4</span><span class="fragment"><b>尿素</b><span class="vi">Urea</span></span></div><div class="it"><span class="n">2</span><span><b>瓜胺酸：離開粒線體</b><span class="vi">Citrulline rời ti thể</span></span></div><div class="it"><span class="n">3</span><span><b>切成精胺酸＋延胡索酸</b><span class="vi">Argininosuccinate lyase</span></span></div><p class="small" style="margin:0">左邊綠色＝粒線體。右邊藍色＝細胞質。</p></div></div>
+<aside class="notes">
+先安靜寫 30 秒，把中文詞寫在通關單上（12/10 有 13 人空白）。
+用手指著圖上的紅色號碼問。提醒：寫中文詞，不寫數字。
+按「下一頁」，一個一個公布。點圖可以放大。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>三種燃料，同一條路</h2>
+<p class="vi">3 nhiên liệu, cùng một con đường</p>
+</div>
+<table class="book"><tr><th>燃料</th><th>先變成</th><th>再變成</th><th>最後</th></tr><tr><td>🍚 葡萄糖</td><td><span class="ans fragment">丙酮酸</span></td><td><span class="ans fragment">乙醯CoA</span></td><td>循環 → 電子鏈 → ATP</td></tr><tr><td>🥓 脂肪酸</td><td>（β-氧化）</td><td><span class="ans fragment">乙醯CoA</span></td><td>循環 → 電子鏈 → ATP</td></tr><tr><td>🥩 胺基酸</td><td><span class="ans fragment">先去掉氮</span></td><td><span class="ans fragment">乙醯CoA／中間物</span></td><td>循環 → 電子鏈 → ATP</td></tr></table><div class="punch"><b>大家都在「乙醯CoA」見面。</b><span class="vi">Mọi con đường gặp nhau ở acetyl-CoA.</span></div>
+<aside class="notes">
+先讓學生說，再按出答案。
+這就是第 13–15 週走過的路。
+</aside>
+</section>
+<section data-seg="練習|8">
+<div class="hd">
+<h2>通關 ①：計算</h2>
+<p class="vi">Qua cửa ①: tính toán</p>
+</div>
+<table class="book"><tr><th>脂肪酸</th><th>幾個乙醯CoA？（碳 ÷ 2）</th><th>幾圈？（再 − 1）</th></tr><tr><td>C16</td><td><span class="ans fragment">8</span></td><td><span class="ans fragment">7</span></td></tr><tr><td>C18</td><td><span class="ans fragment">9</span></td><td><span class="ans fragment">8</span></td></tr><tr><td>C14</td><td><span class="ans fragment">7</span></td><td><span class="ans fragment">6</span></td></tr></table><p class="lead">先算乙醯CoA，再減 1 就是圈數。</p><p class="vi">Tính acetyl-CoA trước (số C ÷ 2), rồi trừ 1 = số vòng.</p><p class="big small">排順序：<span class="fragment">長期飢餓 → 大量燒脂肪 → 乙醯CoA 過剩 → 做成酮體</span></p>
+<p class="big small">配對：轉胺作用＝<span class="fragment">把胺基搬走　</span>去胺作用＝<span class="fragment">放出氨</span></p>
+<aside class="notes">
+手機放籃子。兩人一組：一人寫，一人檢查。
+老師巡堂，全對就打勾；同時看標圖格有沒有空白。
+最後按「下一頁」，一格一格對答案。
+通關單題 3：轉胺＝搬走胺基；去胺＝放出氨。
+C14 給快的人。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>對或錯</h2>
+<p class="vi">Đúng hay sai</p>
+</div>
+<div class="vote mini row ox" data-answer="X" data-ok="錯。7 圈，8 個乙醯CoA。" data-no="錯。7 圈，8 個乙醯CoA。"><p class="qz">C16 做 β-氧化要 8 圈。</p><p class="vi">C16 cần 8 vòng.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="O" data-ok="對。酮體是酸。" data-no="對。酮體是酸。"><p class="qz">酮體太多，血液 pH 下降。</p><p class="vi">Nhiều thể ceton → pH máu giảm.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="X" data-ok="錯。氨有毒，肝臟把它變成尿素。" data-no="錯。氨有毒，肝臟把它變成尿素。"><p class="qz">氨沒有毒，可以留在血裡。</p><p class="vi">NH₃ không độc.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="O" data-ok="對。走同一條路做 ATP。" data-no="對。走同一條路做 ATP。"><p class="qz">脂肪酸和葡萄糖都變成乙醯CoA。</p><p class="vi">Acid béo và glucose đều thành acetyl-CoA.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div>
+<aside class="notes">
+先比手勢 O／X，再按「下一頁」公布。
+每題請一位說「為什麼」，中文、越南語都可以。
+</aside>
+</section>
+<section data-seg="離場|6">
+<div class="hd">
+<h2>離場卡：說三句</h2>
+<p class="vi">Thẻ ra về: nói 3 câu</p>
+</div>
+<div class="say"><div>C16 切<u>　</u>圈，得<u>　</u>個乙醯CoA。<span class="vi">C16: … vòng, được … acetyl-CoA</span></div><div>乙醯CoA 太多，肝臟做<u>　</u>。<span class="vi">Quá nhiều acetyl-CoA → gan tạo …</span></div><div>氨有毒，變成<u>　</u>排出去。<span class="vi">NH₃ độc → thành … rồi thải ra</span></div></div>
+<p class="lead" style="margin-top:.4em">再寫：今天最難的是什麼？</p>
+<p class="vi">Viết: Hôm nay khó nhất là gì?</p>
+<div class="punch"><b>抽 2 位說一個詞：β-氧化、酮體、尿素</b><span class="vi">Thầy gọi 2 bạn giải thích một từ. Nói tiếng Việt cũng được.</span></div>
+<aside class="notes">
+兩人互相說三句，再寫離場卡。
+抽 2 位說一個詞，說得出來就簽名。
+收卡時看「最難的是」，下次開場先講。
+</aside>
+</section>
+<section data-background-color="#163C49" data-seg="">
+  <div class="title-slide">
+    <p style="color:#9AAEB5;font-size:.68em;margin:0">下次 · Lần sau</p>
+    <h1 style="font-size:1.6em">代謝整合與激素調節</h1>
+    <p class="vi" style="font-size:.75em">Tích hợp chuyển hóa và điều hòa hormone</p>
+    <p style="font-size:1.05em;color:#FFCE81;margin-top:1em">沒吃早餐，你的腦在用什麼？</p>
+    <p class="vi">Không ăn sáng, não bạn dùng gì?</p>
+    <p style="font-size:.8em;color:#fff;margin-top:1em">今天不用寫作業。</p>
+    <p class="vi">Hôm nay không có bài tập về nhà.</p>
+  </div>
+</section>
+<section data-background-color="#163C49" data-seg="">
+  <div class="title-slide">
+    <h1 style="font-size:1.5em">★ 補充</h1>
+    <p class="vi">Phần thêm · 時間多再用，不用全部上</p>
+  </div>
+</section>
+<section>
+<div class="hd">
+<h2>酮體：飢餓的備用燃料<span class="star">★ 時間多再用</span></h2>
+<p class="vi">Thể ceton</p>
+</div>
+<div class="flow">
+<div class="step"><b>長期飢餓</b><span>Đói lâu</span></div>
+<div class="arw">→</div>
+<div class="step"><b>大量燒脂肪</b><span>Đốt nhiều mỡ</span></div>
+<div class="arw">→</div>
+<div class="step"><b>乙醯CoA 過剩</b><span>Acetyl-CoA dư</span></div>
+<div class="arw">→</div>
+<div class="step"><b>做成酮體</b><span>Tạo thể ceton</span></div>
+</div>
+<div class="cards ">
+<div class="card a">
+<h4>酮體是酸</h4>
+<p>太多 → 血液 pH 下降 → 酮酸中毒。這是第 2 週埋的伏筆（糖尿病）。</p>
+<p class="vi">Thể ceton là acid → nhiễm toan ceton</p>
+</div>
+</div>
+<img class="r-stretch" src="../assets/figures/w16_ketone_bodies.jpg" alt="三種酮體的結構 / Cấu trúc ba thể ceton">
+<aside class="notes">
+指令：飢餓 變成 酮體，請說一次。
+白板：酮體是備用燃料。
+提問：酮體太多會怎樣？
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>蛋白質當燃料：先處理氮<span class="star">★ 時間多再用</span></h2>
+<p class="vi">Xử lý nitơ trước</p>
 </div>
 <div class="banner">
-<b>脂肪儲存的能量。比葡萄糖更多。</b>
-<span class="vi">Mỡ chứa nhiều năng lượng hơn glucose.</span>
+<b>問題：氨有毒。不能放在血裡。</b>
+<span class="vi">Vấn đề: ammonia độc.</span>
 </div>
-<p>今天看脂肪和蛋白質。怎麼進發電線。</p>
-<div class="cards">
-<div class="card a">
-<h4>🔗 今天會用到的舊知識</h4>
-<p>脂肪酸有長碳鏈結構(第 10 週)。</p>
-<p>乙醯CoA進入檸檬酸循環(第 14 週)。</p>
-<p class="vi">Kiến thức cũ dùng hôm nay</p>
+<div class="cards c2">
+<div class="card s">
+<h4>轉胺作用</h4>
+<p>把胺基搬走。</p>
+<p>碳架去燒。</p>
+<p class="vi">Chuyển amin</p>
+</div>
+<div class="card ">
+<h4>去胺作用</h4>
+<p>拿掉胺基。</p>
+<p>放出氨（NH₃)。</p>
+<p class="vi">Khử amin → NH₃</p>
 </div>
 </div>
+<img class="r-stretch" src="../assets/figures/w16_transamination.jpg" alt="轉胺作用：胺基從胺基酸搬到 α-酮戊二酸 / Chuyển amin">
 <aside class="notes">
-指令:請看關鍵句。
-白板:脂肪能量比葡萄糖多。
-提問:脂肪儲存能量多不多?
+指令：請看關鍵句。
+白板：氨有毒，不能放血裡。
+提問：轉胺作用做什麼？
 </aside>
 </section>
 <section>
 <div class="hd">
 <h2>先看詞</h2>
-<p class="vi">Từ vựng · 不用背,看過就好</p>
+<p class="vi">Từ vựng · 不用背，看過就好</p>
 </div>
 <table>
 <tr>
@@ -105,265 +369,28 @@
 </tr>
 </table>
 <aside class="notes">
-指令:跟我唸。
-白板:先看詞,不用背。
-提問:β氧化怎麼說?
+指令：跟我唸。
+白板：先看詞，不用背。
+提問：β氧化怎麼說？
 </aside>
 </section>
 <section class="animation-slide learning-lab-slide" id="animation">
 <iframe class="learning-frame" data-week="16" src="../assets/animations/w16/simulation.html" title="W16 六幕互動實驗室"></iframe>
 <p class="learning-open"><a href="../assets/animations/w16/simulation.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="#/learning-return">回本週課程 →</a></p>
 <aside class="notes">每幕一個觀看任務。先預測，再觀察、解釋與應用；答錯可重試。模型範圍見實驗室說明。</aside></section>
-
-<section id="learning-return">
+<section id="learning-return" data-seg="">
 <div class="hd">
-<h2>β-氧化:把脂肪酸切碎</h2>
-<p class="vi">β-oxy hóa</p>
+<h2>做完的人：拿手機練習</h2>
+<p class="vi">Ai xong trước: lấy điện thoại luyện tập</p>
 </div>
-<img class="r-stretch" src="../assets/figures/w16_beta_ox.jpg" alt="β-氧化，每圈切2個碳 ／ β-oxy hóa, mỗi vòng cắt 2 carbon">
-<p class="vi">每圈:切 2 個碳,做出 1 乙醯CoA + 1 FADH₂ + 1 NADH。</p>
+<div class="tools"><div><a href="../assets/games/w16/index.html" target="_blank" rel="noopener"><img src="../assets/figures/qr/w16_game.png" alt="第 16 週遊戲 QR code"></a><div><h4>🕹 遊戲：燃料切割廠</h4><p class="vi">Xưởng cắt nhiên liệu</p><p>約 4 分鐘，三關。</p><p class="vi">Khoảng 4 phút, 3 màn</p></div></div><div><a href="lessons/w03.html" target="_blank" rel="noopener"><img src="../assets/figures/qr/w03_lesson.png" alt="第 3 週互動課程 QR code"></a><div><h4>🎮 還課件：第 3 週</h4><p class="vi">Bù bài tuần 3</p><p>寫學號和姓名，做 3 個以上。</p><p class="vi">Ghi mã số và tên, làm ít nhất 3 trò</p></div></div></div>
+<p class="small"><a href="#/animation">互動實驗</a> · <a href="#/handwrite">手寫動畫</a>　<span class="vi">Chọn 1 mục là được.</span></p>
 <aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:每圈切兩個碳。
-提問:每圈切幾個碳?
+通關單 ③ 是還第 3 週課件（右邊 QR），做完 3 個以上給老師看。遊戲是給先做完的人。
+通關的人才拿手機；選一個做就好，不用全部做完。
+遊戲約 4 分鐘，分數會上傳（先填學號和姓名）。
+網路不好就跳過這頁，不影響上課。
 </aside>
-</section>
-<section>
-<div class="hd">
-<h2>C16 要 7 圈,不是 8 圈</h2>
-<p class="vi">7 vòng, không phải 8</p>
-</div>
-<div class="wrong"><b>最後一圈一次生出 2 個乙醯CoA。</b></div>
-<div class="banner">
-<b>7 圈 → 8 個乙醯CoA。</b>
-<span class="vi">7 vòng → 8 acetyl-CoA.</span>
-</div>
-<p>這個 off-by-one 幾乎人人會錯。脂肪比同重量的糖產能多。</p>
-<aside class="notes">
-指令:請看關鍵句。
-白板:七圈變八個乙醯CoA。
-提問:C16要幾圈?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>酮體:飢餓的備用燃料</h2>
-<p class="vi">Thể ceton</p>
-</div>
-<div class="flow">
-<div class="step"><b>長期飢餓</b><span>→ · Đói lâu</span></div>
-<div class="arw">→</div>
-<div class="step"><b>大量燒脂肪</b><span>→ · Đốt nhiều mỡ</span></div>
-<div class="arw">→</div>
-<div class="step"><b>乙醯CoA 過剩</b><span>→ · Acetyl-CoA dư</span></div>
-<div class="arw">→</div>
-<div class="step"><b>做成酮體</b><span>Tạo thể ceton</span></div>
-</div>
-<div class="cards ">
-<div class="card a">
-<h4>酮體是酸</h4>
-<p>太多 → 血液 pH 下降 → 酮酸中毒。這是第 2 週埋的伏筆(糖尿病)。</p>
-<p class="vi">Thể ceton là acid → nhiễm toan ceton</p>
-</div>
-</div>
-<img class="r-stretch" src="../assets/figures/w16_ketone_bodies.jpg" alt="三種酮體的結構 / Cấu trúc ba thể ceton">
-<aside class="notes">
-指令:飢餓 變成 酮體,請說一次。
-白板:酮體是備用燃料。
-提問:酮體太多會怎樣?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>蛋白質當燃料:先處理氮</h2>
-<p class="vi">Xử lý nitơ trước</p>
-</div>
-<div class="banner">
-<b>問題:氨有毒。不能放在血裡。</b>
-<span class="vi">Vấn đề: ammonia độc.</span>
-</div>
-<div class="cards c2">
-<div class="card s">
-<h4>轉胺作用</h4>
-<p>把胺基搬走。</p>
-<p>碳架去燒。</p>
-<p class="vi">Chuyển amin</p>
-</div>
-<div class="card ">
-<h4>去胺作用</h4>
-<p>拿掉胺基。</p>
-<p>放出氨(NH₃)。</p>
-<p class="vi">Khử amin → NH₃</p>
-</div>
-</div>
-<img class="r-stretch" src="../assets/figures/w16_transamination.jpg" alt="轉胺作用:胺基從胺基酸搬到 α-酮戊二酸 / Chuyển amin">
-<aside class="notes">
-指令:請看關鍵句。
-白板:氨有毒,不能放血裡。
-提問:轉胺作用做什麼?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>尿素循環:把氨變安全</h2>
-<p class="vi">Chu trình urê</p>
-</div>
-<img class="r-stretch" src="../assets/figures/w16_urea.jpg" alt="尿素循環，氨變成尿素 ／ Chu trình ure, ammonia thành ure">
-<p style="color:var(--accent);font-weight:700">前兩步在粒線體。其餘在細胞質。氨 → 尿素 → 尿排出。</p>
-<p class="vi">2 bước đầu ở ty thể, còn lại ở tế bào chất.</p>
-<p class="vi">Ammonia → urea → thải qua nước tiểu.</p>
-<aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:氨變尿素,尿排出。
-提問:尿素從哪裡排出?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>大整合:三種燃料一條線</h2>
-<p class="vi">3 nhiên liệu, 1 đường</p>
-</div>
-<table>
-<tr>
-<th>燃料</th>
-<th>怎麼進來</th>
-</tr>
-<tr>
-<td>葡萄糖</td>
-<td>→ 丙酮酸 → 乙醯CoA</td>
-</tr>
-<tr>
-<td>脂肪酸</td>
-<td>→ β-氧化 → 乙醯CoA</td>
-</tr>
-<tr>
-<td>胺基酸</td>
-<td>→ 去掉氮 → 乙醯CoA / 中間物</td>
-</tr>
-<tr>
-<td>全部匯集</td>
-<td>乙醯CoA → 循環 → 電子鏈 → ATP</td>
-</tr>
-</table>
-<aside class="notes">
-指令:請看關鍵句。
-白板:三種燃料都變乙醯CoA。
-提問:脂肪酸怎麼進來?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>代謝的全貌</h2>
-<p class="vi">Toàn cảnh chuyển hóa</p>
-</div>
-<div class="banner">
-<b>所有燃料最後都變成乙醯CoA。</b>
-<span class="vi">Mọi nhiên liệu cuối cùng thành acetyl-CoA.</span>
-</div>
-<p>走同一條發電線。下週講身體怎麼決定燒哪個。 <span class="vi">Cùng một đường dây. Tuần sau: cơ thể chọn đốt cái nào.</span></p>
-<aside class="notes">
-指令:請看關鍵句。
-白板:所有燃料變乙醯CoA。
-提問:下週要學什麼?
-</aside>
-</section>
-<section class="explainer-video-slide" id="explainer-video">
-<div class="hd">
-<h2>動畫複習：脂肪酸與胺基酸代謝</h2>
-<p class="vi">Video ôn tập: Chuyển hóa acid béo và amino acid · 中文／Tiếng Việt</p>
-</div>
-<p class="explainer-video-task">觀看任務：C16 脂肪酸要切幾圈？氨要變成什麼才能排出？</p>
-<div class="explainer-video-frame">
-<video controls playsinline preload="none" poster="../assets/videos/w16-fat-protein-explainer-poster.jpg" data-src="../assets/videos/w16-fat-protein-explainer.mp4" title="脂肪酸與胺基酸代謝｜中越雙語解說動畫"></video>
-</div>
-<p class="explainer-video-link"><a href="../assets/videos/w16-fat-protein-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
-<aside class="notes">
-觀看前：請學生預測，C16 脂肪酸要切幾圈。
-觀看後：確認「β-氧化每圈切 2 碳，出 1 乙醯CoA＋1 FADH₂＋1 NADH；C16＝7 圈→8 乙醯CoA；乙醯CoA 過多→肝臟做酮體，太多→酮酸中毒（糖尿病沒控制好）；轉胺、去胺放出氨→肝臟尿素循環→尿排出；三種燃料匯進同一條線」。
-本片 2 分 32 秒，中文旁白（AI 合成語音）＋中越雙語字幕，全部圖解為程式繪製。旁白「β-氧化」念「貝塔氧化」。不計算脂肪酸 ATP 總數。
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>練習:計算</h2>
-<p class="vi">Bài tập: Tính</p>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>____ 圈</h4>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>____ 個</h4>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">C16 脂肪酸做 β-氧化:</p>
-<p class="vi">Acid béo C16 làm β-oxy hóa:</p>
-<p>要幾圈?</p>
-<p class="vi">Cần mấy vòng?</p>
-<p>幾個乙醯CoA?</p>
-<p class="vi">Mấy Acetyl-CoA?</p>
-<aside class="notes">
-指令:請作答/兩人一組。
-白板:C16要幾圈,幾個乙醯CoA。
-提問:C16要做幾圈?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>練習:對或錯</h2>
-<p class="vi">Bài tập: Đúng hay sai</p>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>C16 脂肪酸做 β-氧化要 8 圈。</p>
-<p class="vi">Acid béo C16 làm β-oxy hóa cần 8 vòng.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>氨對身體有毒。</p>
-<p class="vi">Ammonia độc với cơ thể.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>尿素循環把氨變成尿素。</p>
-<p class="vi">Chu trình ure biến ammonia thành urea.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>脂肪酸和葡萄糖。都會變成乙醯CoA。</p>
-<p class="vi">Acid béo và glucose đều thành Acetyl-CoA.</p>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">想一想:脂肪儲存能量。為何不全用肝醣?</p>
-<aside class="notes">
-指令:請作答/兩人一組。
-白板:對或錯,請選一個。
-提問:尿素循環做什麼?
-</aside>
-</section>
-<section data-background-color="#163C49">
-  <div class="title-slide">
-    <p style="color:#9AAEB5;font-size:.68em;margin:0">下週 · Tuần sau</p>
-    <h1 style="font-size:1.6em">代謝整合與激素調節</h1>
-    <p class="sub" style="font-size:.75em">Tích hợp chuyển hóa</p>
-    <div style="margin-top:.8em;font-size:.72em;line-height:1.55">
-      <p style="color:#fff;margin:0">▶ 課前:看詞彙表第 17 週(20 個詞)</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em">Xem trước 20 từ của tuần 17</p>
-      <p style="color:#fff;margin:0">▶ 小測:下週前 10 分鐘,考今天的詞</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em">Kiểm tra 5 câu</p>
-      <p style="color:#fff;margin:0">▶ 提示:三種燃料學完了。下週看身體怎麼決定燒哪個</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em">Gợi ý: cơ thể chọn đốt cái nào</p>
-    </div>
-  </div>
 </section>
 <!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>手寫動畫：脂肪酸與胺基酸代謝</h2><p class="vi">Bài giảng viết tay</p></div><p style="font-size:.85em">先選一章；遇到題目想好後，再按「繼續」。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w16-01-entry/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">1．脂肪酸：活化與進入粒線體</a><a class="handwrite-chapter" href="../handwrite/w16-02-beta/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">2．β-氧化：C16 為什麼是七圈？</a><a class="handwrite-chapter" href="../handwrite/w16-03-ketones/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">3．酮體：肝臟製造、其他組織利用</a><a class="handwrite-chapter" href="../handwrite/w16-04-nitrogen/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">4．胺基酸：氮的處理與碳架去路</a></div><p style="font-size:1em"><a href="../handwrite/w16.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">互動實驗</a></p></section><!-- handwrite:slide:end -->
 <section id="lab16" data-background-color="#163C49" style="color:white;text-align:center">
@@ -378,6 +405,7 @@
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+<script src="../assets/class-deck.js?v=1"></script>
 <script>
 Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, height:720, margin:0, center:false, scrollActivationWidth:null,
   transition:'slide', plugins:[RevealNotes] });

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/css/course.css?v=4">
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
+<link rel="stylesheet" href="../assets/class-deck.css?v=1">
 <style>
 .explainer-video-frame{position:relative;width:800px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
 .reveal .explainer-video-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;}
@@ -18,43 +19,296 @@
 </head>
 <body>
 <div class="reveal"><div class="slides">
-<section data-background-color="#163C49">
+<section data-background-color="#163C49" data-seg="">
   <div class="title-slide">
     <p style="color:#9AAEB5;font-size:.72em;margin:0">第 15 週</p>
-    <h1>氧化磷酸化</h1>
-    <p class="sub">與電子傳遞鏈</p>
+    <h1>氧化磷酸化<br>與電子傳遞鏈</h1>
     <p class="vi">Phosphoryl hóa oxy hóa</p>
+    <p style="font-size:1.05em;color:#FFCE81;margin-top:1em">為什麼不呼吸，幾分鐘就會死？</p>
+    <p class="vi">Vì sao ngừng thở vài phút là chết?</p>
   <!-- handwrite:shortcut:start --><p style="font-size:1em;margin-top:1em"><a href="#/handwrite" style="color:#9fd3de">✍ 手寫動畫／Bài giảng viết tay →</a>　<a href="#/lab15" style="color:#ffce81;white-space:nowrap">遊戲 QR · Trò chơi →</a></p><!-- handwrite:shortcut:end --></div>
+<aside class="notes">
+上課只開這一頁：一直按「下一頁」，答案和圖會一步一步出現。
+右下角有這一段的倒數；T 鍵隱藏計時，H 鍵看老師提示。
+課前印通關單：teacher/w15-pass-sheet.pdf（雙面）。
+核心約 50 分鐘（到「離場卡」）；後面是★補充。要 100 分鐘就加做★頁、遊戲和互動實驗。
+</aside>
+</section>
+<section data-seg="開場回顧|4">
+<div class="hd">
+<h2>先想一想：上次學了什麼？</h2>
+<p class="vi">Ôn nhanh: giơ ngón tay 1–3</p>
+</div>
+<div class="routemap" data-week="15"></div><div class="vote mini row" data-answer="1" data-ok="3 NADH、1 FADH₂、1 GTP、2 CO₂。" data-no="再想一想。"><p class="qz">循環轉一圈，做幾個 NADH？</p><p class="vi">Một vòng tạo mấy NADH?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">3 個</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">1 個</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">2 個</span></button></div></div><div class="vote mini row" data-answer="2" data-ok="電子。今天把電子交出去。" data-no="再想一想。"><p class="qz">NADH 帶著什麼？</p><p class="vi">NADH mang gì?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">氧氣</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">電子</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">葡萄糖</span></button></div></div><div class="vote mini row" data-answer="2" data-ok="從多的地方，走到少的地方。" data-no="再想一想。"><p class="qz">H⁺ 自己會往哪裡走？（第 10 週）</p><p class="vi">H⁺ tự đi về đâu?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">少 → 多</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">多 → 少</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">不會動</span></button></div></div>
+<aside class="notes">
+全班比手指，再按「下一頁」公布。每題 30 秒。
+錯的人多，就請一位同學用越南語說一次。
+同時發通關單；還沒通關的人先補。
+</aside>
+</section>
+<section data-seg="先猜＋動畫|8">
+<div class="hd">
+<h2>先猜：電子最後交給誰？</h2>
+<p class="vi">Đoán trước</p>
+</div>
+<div class="vote" data-guess data-hold="先不公布答案。看完動畫，再猜一次！"><p class="qz">NADH 帶著電子。電子最後交給誰？</p><p class="vi">NADH mang electron. Electron cuối cùng cho ai?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">水</span><span class="vi">Nước</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">氧氣</span><span class="vi">Oxy</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">二氧化碳</span><span class="vi">CO₂</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">NADH</span></button></div></div>
+<aside class="notes">
+全班同時比手指，數一數答對的人，記在黑板。不說答案。
+兩人一組，用越南語說 30 秒：為什麼選這個？
+學生也在通關單上圈「第一次」。
+可以請全班憋氣 10 秒：身體為什麼一定要氧？
+</aside>
+</section>
+<section class="explainer-video-slide" id="explainer-video">
+<div class="hd">
+<h2>看動畫：氧化磷酸化</h2>
+<p class="vi">Video ôn tập: Phosphoryl hóa oxy hóa · 中文／Tiếng Việt</p>
+</div>
+<p class="explainer-video-task">觀看任務：哪些複合體會泵質子？質子要經過什麼才能流回基質？</p>
+<div class="explainer-video-frame">
+<video controls playsinline preload="none" poster="../assets/videos/w15-oxphos-explainer-poster.jpg" data-src="../assets/videos/w15-oxphos-explainer.mp4" title="氧化磷酸化｜中越雙語解說動畫"></video>
+</div>
+<p class="explainer-video-link"><a href="../assets/videos/w15-oxphos-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
+<aside class="notes">
+觀看前：請學生預測，電子最後交給誰。
+觀看後：確認「電子 I→Q→III→cyt c→IV→O₂→H₂O；I、III、IV 泵質子，II 不泵；質子只能經 ATP 合成酶流回基質＝化學滲透；氰化物擋 IV、解偶聯劑漏質子只發熱；一個葡萄糖約 30–32 ATP」。
+本片 2 分 21 秒，中文旁白（AI 合成語音）＋中越雙語字幕，全部圖解為程式繪製。旁白「氰化物」念 qīng（同「氫」）。不以圖上質子數計算 ATP。
+</aside>
 </section>
 <section>
 <div class="hd">
-<h2>終於發電了</h2>
-<p class="vi">Cuối cùng cũng phát điện</p>
+<h2>再猜一次</h2>
+<p class="vi">Đoán lại</p>
+</div>
+<div class="vote" data-answer="2" data-ok="對！氧氣接電子，變成水。所以要呼吸。" data-no="水是接完電子「做出來」的。誰先接電子？"><p class="qz">電子最後交給誰？</p><p class="vi">Electron cuối cùng cho ai?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">水</span><span class="vi">Nước</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">氧氣</span><span class="vi">Oxy</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">二氧化碳</span><span class="vi">CO₂</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">NADH</span></button></div></div>
+<aside class="notes">
+再比一次手指，和第一次的人數比一比。
+請一位改變答案的同學說：為什麼改？
+按「下一頁」公布答案。
+</aside>
+</section>
+<section data-seg="① 電子怎麼走|9">
+<div class="hd">
+<h2>今天只要四個詞</h2>
+<p class="vi">4 từ quan trọng hôm nay</p>
+</div>
+<div class="words"><div><span class="em">🏃</span><b>電子傳遞鏈</b><span class="py">diàn zǐ chuán dì liàn</span><span class="vi">Chuỗi vận chuyển điện tử</span><span class="say">電子一站一站往下傳。</span></div><div><span class="em">💧</span><b>質子梯度</b><span class="py">zhì zǐ tī dù</span><span class="vi">Gradient proton</span><span class="say">一邊 H⁺ 多，一邊少。</span></div><div><span class="em">⚙️</span><b>ATP 合成酶</b><span class="py">ATP hé chéng méi</span><span class="vi">ATP synthase</span><span class="say">H⁺ 流過，做出 ATP。</span></div><div><span class="em">🌊</span><b>化學滲透</b><span class="py">huà xué shèn tòu</span><span class="vi">Thẩm thấu hóa học</span><span class="say">用 H⁺ 的流動做 ATP。</span></div></div>
+<aside class="notes">
+跟我唸，每個詞兩次。
+比喻：水庫。幫浦把水打上去，水流下來推水車。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>電子走，H⁺ 被泵出去</h2>
+<p class="vi">Electron chạy, H⁺ được bơm ra</p>
+</div>
+<div class="cw" data-cw="pump"></div>
+<aside class="notes">
+一直按「下一頁」，圖就會一步一步走。每一步先問，再按。
+也可以請同學上來按按鈕。
+黃色是電子，紅色是 H⁺。
+問：「這次經過幾個幫浦？」II 不泵質子。
+圖上 H⁺ 的顆數只是示意，不能拿來算 ATP。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>動起來：傳電子</h2>
+<p class="vi">Diễn: truyền electron</p>
+</div>
+<div class="act"><ol><li>6 位排一排：I、Q、III、c、IV、氧氣。<span class="vi">6 bạn xếp hàng: I, Q, III, c, IV, oxy</span></li><li>傳一個球。球是電子。<span class="vi">Chuyền một quả bóng: electron</span></li><li>I、III、IV 拿到，喊「H⁺！」<span class="vi">I, III, IV nhận bóng thì hô "H⁺!"</span></li><li>氧氣接到，喊「水！」<span class="vi">Oxy nhận bóng, hô "nước!"</span></li><li>氧氣坐下，再傳一次。怎麼了？<span class="vi">Oxy ngồi xuống, chuyền lại. Chuyện gì xảy ra?</span></li></ol></div>
+<div class="fragment"><div class="punch"><b>沒有氧氣，球卡住，大家都停。</b><span class="vi">Không có oxy → bóng kẹt, tất cả dừng lại.</span></div></div>
+<aside class="notes">
+用紙團當球。傳第二次時，老師請「氧氣」坐下。
+問：「誰先停？然後呢？」→ 接到下一頁。
+約 4 分鐘。
+</aside>
+</section>
+<section data-seg="標圖|5">
+<div class="hd">
+<h2>標圖：電子傳遞鏈</h2>
+<p class="vi">Ghi nhãn: chuỗi vận chuyển điện tử</p>
+</div>
+<p class="small" style="margin:0 0 .3em">① 安靜寫 30 秒，寫中文詞。② 比手指。③ 看答案。　<span class="vi">Viết 30 giây → giơ ngón tay → xem đáp án. Bấm vào hình để phóng to.</span></p>
+<div class="labrow"><img src="../assets/figures/labeled/w15_etc.jpg" alt="電子傳遞鏈圖（標號圖，點一下放大）"><div class="lablist tight"><div class="bank"><b>詞庫</b>　細胞色素 c · ATP 合成酶 · 複合體 IV · 複合體 II</div><div class="it ask"><span class="n">2</span><span class="fragment"><b>複合體 II</b><span class="vi">Phức hợp II · 不泵 H⁺</span></span></div><div class="it ask"><span class="n">5</span><span class="fragment"><b>ATP 合成酶</b><span class="vi">ATP synthase</span></span></div><div class="it"><span class="n">1</span><span><b>複合體 I：NADH 進來</b><span class="vi">Phức hợp I</span></span></div><div class="it"><span class="n">3</span><span><b>複合體 III</b><span class="vi">Phức hợp III</span></span></div><div class="it"><span class="n">4</span><span><b>複合體 IV：交給氧氣</b><span class="vi">Phức hợp IV</span></span></div></div></div>
+<aside class="notes">
+先安靜寫 30 秒，把中文詞寫在通關單上（12/10 有 13 人空白）。
+用手指著圖上的紅色號碼問。提醒：寫中文詞，不寫數字。
+按「下一頁」，一個一個公布。點圖可以放大。
+英文：Matrix＝基質，Intermembrane space＝膜間隙。
+ATP 合成酶的 H⁺ 是從上往下流（膜間隙 → 基質）。
+</aside>
+</section>
+<section data-seg="② 水庫與毒藥|9">
+<div class="hd">
+<h2>H⁺ 像水庫的水</h2>
+<p class="vi">H⁺ như nước trong đập</p>
+</div>
+<div class="why"><div class="fragment"><span class="k">1</span><span>幫浦把 H⁺ 推到膜間隙。</span><span class="vi">Bơm đẩy H⁺ ra khoang gian màng</span></div><div class="fragment"><span class="k">2</span><span>外面 H⁺ 很多，想回來。</span><span class="vi">Bên ngoài nhiều H⁺ → muốn chảy về</span></div><div class="fragment"><span class="k">3</span><span>膜不讓 H⁺ 隨便過。</span><span class="vi">Màng không cho H⁺ đi qua tự do</span></div><div class="fragment"><span class="k">4</span><span>只能走 ATP 合成酶的門。</span><span class="vi">Chỉ đi qua cửa ATP synthase</span></div><div class="fragment"><span class="k">5</span><span>門一轉，就做出 ATP！</span><span class="vi">Cửa quay → tạo ATP!</span></div></div><div class="punch"><b>這就叫「化學滲透」。</b><span class="vi">Đó là thẩm thấu hóa học: H⁺ chảy từ nơi nhiều về nơi ít, tạo ATP.</span></div>
+<aside class="notes">
+一句一句按。每句先問：「然後 H⁺ 會怎樣？」
+第 10 週：鈉鉀幫浦做梯度；今天：用梯度做 ATP。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>標圖：化學滲透</h2>
+<p class="vi">Ghi nhãn: thẩm thấu hóa học</p>
+</div>
+<p class="small" style="margin:0 0 .3em">① 安靜寫 30 秒，寫中文詞。② 比手指。③ 看答案。　<span class="vi">Viết 30 giây → giơ ngón tay → xem đáp án. Bấm vào hình để phóng to.</span></p>
+<div class="labrow"><img src="../assets/figures/labeled/w15_chemiosmosis.jpg" alt="化學滲透圖（標號圖，點一下放大）"><div class="lablist"><div class="bank"><b>詞庫</b>　電子傳遞鏈 · 質子梯度 · 呼吸鏈 · 化學滲透</div><div class="it ask"><span class="n">1</span><span class="fragment"><b>質子梯度</b><span class="vi">Gradient proton · 膜間隙 H⁺ 多</span></span></div><div class="it"><span class="n">2</span><span><b>H⁺ 流過 ATP 合成酶</b><span class="vi">H⁺ chảy qua ATP synthase</span></span></div><div class="it"><span class="n">3</span><span><b>在基質做出 ATP</b><span class="vi">Tạo ATP ở chất nền (matrix)</span></span></div></div></div>
+<aside class="notes">
+先安靜寫 30 秒，把中文詞寫在通關單上（12/10 有 13 人空白）。
+用手指著圖上的紅色號碼問。提醒：寫中文詞，不寫數字。
+按「下一頁」，一個一個公布。點圖可以放大。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>壞掉會怎樣？先猜再按</h2>
+<p class="vi">Nếu hỏng thì sao? Đoán rồi bấm</p>
+</div>
+<div class="cw" data-cw="dam"></div>
+<aside class="notes">
+一直按「下一頁」，圖就會一步一步走。每一步先問，再按。
+也可以請同學上來按按鈕。
+每次先問三件事：電子走嗎？H⁺ 多嗎？有 ATP 嗎？
+解偶聯劑：電子還在走，能量變成熱（DNP 減肥藥會熱死人）。
+</aside>
+</section>
+<section data-seg="練習|9">
+<div class="hd">
+<h2>通關 ②：電子路線與總帳</h2>
+<p class="vi">Qua cửa ②: đường đi và tổng kết</p>
+</div>
+<table class="book"><tr><th>一個葡萄糖</th><th>ATP／GTP</th><th>NADH</th><th>FADH₂</th></tr><tr><td>糖解</td><td><span class="ans fragment">2</span></td><td><span class="ans fragment">2</span></td><td><span class="ans fragment">0</span></td></tr><tr><td>丙酮酸 → 乙醯CoA</td><td><span class="ans fragment">0</span></td><td><span class="ans fragment">2</span></td><td><span class="ans fragment">0</span></td></tr><tr><td>檸檬酸循環（兩圈）</td><td><span class="ans fragment">2</span></td><td><span class="ans fragment">6</span></td><td><span class="ans fragment">2</span></td></tr><tr class=sum><td>合計</td><td><span class="ans fragment">4</span></td><td><span class="ans fragment">10</span></td><td><span class="ans fragment">2</span></td></tr></table><p class="big">電子路線：<span class="fragment">NADH → I → III → IV → 氧氣</span></p><p class="lead">全部大約 <span class="fragment">30–32 個 ATP</span></p><p class="vi">Tổng cộng khoảng 30–32 ATP cho 1 glucose.</p>
+<aside class="notes">
+手機放籃子。兩人一組：一人寫，一人檢查。
+老師巡堂，全對就打勾；同時看標圖格有沒有空白。
+最後按「下一頁」，一格一格對答案。
+「約 30–32」不是固定數字，看糖解的 NADH 怎麼進粒線體。
+路線是簡化的，省略 Q 和細胞色素 c。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>對或錯</h2>
+<p class="vi">Đúng hay sai</p>
+</div>
+<div class="vote mini row ox" data-answer="X" data-ok="錯。只有 I、III、IV 泵質子。" data-no="錯。只有 I、III、IV 泵質子。"><p class="qz">複合體 II 會泵質子。</p><p class="vi">Phức hợp II bơm proton.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="O" data-ok="對。這題期末會考。" data-no="對。這題期末會考。"><p class="qz">複合體 IV 把電子交給氧，生成水。</p><p class="vi">Phức hợp IV chuyển electron cho oxy, tạo nước.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="X" data-ok="錯。是氧氣。CO₂ 是前面循環放的。" data-no="錯。是氧氣。CO₂ 是前面循環放的。"><p class="qz">電子最後交給 CO₂。</p><p class="vi">Electron cuối cùng cho CO₂.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="X" data-ok="錯。H⁺ 漏光，沒有梯度，只發熱。" data-no="錯。H⁺ 漏光，沒有梯度，只發熱。"><p class="qz">膜漏了，還是能做很多 ATP。</p><p class="vi">Màng bị rò vẫn tạo nhiều ATP.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div>
+<aside class="notes">
+先比手勢 O／X，再按「下一頁」公布。
+每題請一位說「為什麼」，中文、越南語都可以。
+</aside>
+</section>
+<section data-seg="離場|6">
+<div class="hd">
+<h2>離場卡：說三句</h2>
+<p class="vi">Thẻ ra về: nói 3 câu</p>
+</div>
+<div class="say"><div>電子最後交給<u>　</u>，變成水。<span class="vi">Electron cuối cùng cho …, tạo thành nước</span></div><div>複合體<u>　</u>不泵質子。<span class="vi">Phức hợp … không bơm proton</span></div><div>H⁺ 流過<u>　</u>，做出 ATP。<span class="vi">H⁺ chảy qua …, tạo ra ATP</span></div></div>
+<p class="lead" style="margin-top:.4em">再寫：今天最難的是什麼？</p>
+<p class="vi">Viết: Hôm nay khó nhất là gì?</p>
+<div class="punch"><b>抽 2 位說一個詞：質子梯度、ATP 合成酶、電子傳遞鏈</b><span class="vi">Thầy gọi 2 bạn giải thích một từ. Nói tiếng Việt cũng được.</span></div>
+<aside class="notes">
+兩人互相說三句，再寫離場卡。
+抽 2 位說一個詞，說得出來就簽名。
+收卡時看「最難的是」，下次開場先講。
+</aside>
+</section>
+<section data-background-color="#163C49" data-seg="">
+  <div class="title-slide">
+    <p style="color:#9AAEB5;font-size:.68em;margin:0">下次 · Lần sau</p>
+    <h1 style="font-size:1.6em">脂肪酸與胺基酸代謝</h1>
+    <p class="vi" style="font-size:.75em">Chuyển hóa acid béo & amino acid</p>
+    <p style="font-size:1.05em;color:#FFCE81;margin-top:1em">熊冬天不吃東西，為什麼不會餓死？</p>
+    <p class="vi">Gấu ngủ đông không ăn, sao không chết đói?</p>
+    <p style="font-size:.8em;color:#fff;margin-top:1em">今天不用寫作業。</p>
+    <p class="vi">Hôm nay không có bài tập về nhà.</p>
+  </div>
+</section>
+<section data-background-color="#163C49" data-seg="">
+  <div class="title-slide">
+    <h1 style="font-size:1.5em">★ 補充</h1>
+    <p class="vi">Phần thêm · 時間多再用，不用全部上</p>
+  </div>
+</section>
+<section>
+<div class="hd">
+<h2>複合體 II 不泵質子<span class="star">★ 時間多再用</span></h2>
+<p class="vi">Complex II KHÔNG bơm proton</p>
+</div>
+<div class="wrong"><b>泵質子的只有 I、III、IV。II 不泵。</b></div>
+<div class="banner">
+<b>所以 FADH₂ 產的 ATP 比 NADH 少。</b>
+<span class="vi">FADH₂ tạo ít ATP hơn NADH.</span>
+</div>
+<p>因為 FADH₂ 從複合體 II 進來。少經過一個泵。</p>
+<aside class="notes">
+指令：請看關鍵句。
+白板：複合體二不泵質子。
+提問：哪些複合體會泵質子？
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>這是第 10 週的梯度，反過來用<span class="star">★ 時間多再用</span></h2>
+<p class="vi">Gradient tuần 10, dùng ngược</p>
 </div>
 <div class="banner">
-<b>前面做了一堆 NADH、FADH₂。今天收成。</b>
-<span class="vi">Đã tạo nhiều NADH, FADH₂. Hôm nay thu hoạch.</span>
+<b>同一個原理，反過來用。</b>
+<span class="vi">Cùng nguyên lý, dùng ngược lại.</span>
 </div>
-<p>真正的 ATP,大部分在這裡才產生。</p>
-<p class="vi">Phần lớn ATP thật sự được tạo ra ở đây.</p>
-<div class="cards">
+<div class="cards c2">
+<div class="card s">
+<h4>第 10 週</h4>
+<p>鈉鉀幫浦「建立」梯度。</p>
+<p class="vi">Tuần 10: tạo gradient</p>
+</div>
 <div class="card a">
-<h4>🔗 今天會用到的舊知識</h4>
-<p>電子傳遞需要NADH(第 14 週)。</p>
-<p>膜兩邊梯度可以發電(第 10 週)。</p>
-<p class="vi">Kiến thức cũ dùng hôm nay</p>
+<h4>這週</h4>
+<p>ATP 合成酶「用」梯度。</p>
+<p class="vi">Tuần này: dùng gradient</p>
 </div>
 </div>
 <aside class="notes">
-指令:請看關鍵句。
-白板:今天收成 ATP。
-提問:ATP 大部分在哪裡產生?
+指令：請看關鍵句。
+白板：同一原理，反過來用。
+提問：第10週梯度怎麼建立？
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>為什麼氰化物致命<span class="star">★ 時間多再用</span></h2>
+<p class="vi">Vì sao cyanide gây chết</p>
+</div>
+<div class="flow">
+<div class="step"><b>氰化物</b><span>Cyanide</span></div>
+<div class="arw">→</div>
+<div class="step"><b>擋複合體 IV</b><span>Chặn complex IV</span></div>
+<div class="arw">→</div>
+<div class="step"><b>電子塞住</b><span>Electron kẹt</span></div>
+<div class="arw">→</div>
+<div class="step"><b>幾分鐘內死</b><span>Chết trong vài phút</span></div>
+</div>
+<div class="cards ">
+<div class="card a">
+<h4>解偶聯劑：另一種毒</h4>
+<p>在膜上打洞 → 質子漏光 → 燒燃料但做不出 ATP → 發熱。有種減肥藥（DNP）就是，很多人熱死。</p>
+<p class="vi">Chất tách cặp: đục màng → sinh nhiệt</p>
+</div>
+</div>
+<aside class="notes">
+指令：氰化物 變成 死亡，請說一次。
+白板：氰化物擋複合體四。
+提問：氰化物擋住哪個複合體？
 </aside>
 </section>
 <section>
 <div class="hd">
 <h2>先看詞</h2>
-<p class="vi">Từ vựng · 不用背,看過就好</p>
+<p class="vi">Từ vựng · 不用背，看過就好</p>
 </div>
 <table>
 <tr>
@@ -107,241 +361,27 @@
 </tr>
 </table>
 <aside class="notes">
-指令:跟我唸。
-白板:先看詞,不用背。
-提問:電子傳遞鏈怎麼說?
+指令：跟我唸。
+白板：先看詞，不用背。
+提問：電子傳遞鏈怎麼說？
 </aside>
 </section>
 <section class="animation-slide learning-lab-slide" id="animation">
 <iframe class="learning-frame" data-week="15" src="../assets/animations/w15/simulation.html" title="W15 六幕互動實驗室"></iframe>
 <p class="learning-open"><a href="../assets/animations/w15/simulation.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="#/learning-return">回本週課程 →</a></p>
 <aside class="notes">每幕一個觀看任務。先預測，再觀察、解釋與應用；答錯可重試。模型範圍見實驗室說明。</aside></section>
-
-<section id="learning-return">
+<section id="learning-return" data-seg="">
 <div class="hd">
-<h2>電子傳遞鏈</h2>
-<p class="vi">Chuỗi vận chuyển điện tử</p>
+<h2>做完的人：拿手機練習</h2>
+<p class="vi">Ai xong trước: lấy điện thoại luyện tập</p>
 </div>
-<img class="r-stretch" src="../assets/figures/w15_etc.jpg" alt="電子傳遞鏈，複合體 I 到 IV ／ Chuỗi vận chuyển điện tử, phức hợp I đến IV">
-<p class="vi">Tiếp sức electron: I/II → Q → III → cyt c → IV → oxy (thành nước).</p>
-<p class="vi">Chuyển tiếp electron: I/II → Q → III → cyt c → IV → oxy (thành nước).</p>
+<div class="tools"><div><a href="../assets/games/w15/index.html" target="_blank" rel="noopener"><img src="../assets/figures/qr/w15_game.png" alt="第 15 週遊戲 QR code"></a><div><h4>🕹 遊戲：質子水壩</h4><p class="vi">Đập proton</p><p>約 4 分鐘，三關。</p><p class="vi">Khoảng 4 phút, 3 màn</p></div></div><div><a href="lessons/w15.html" target="_blank" rel="noopener"><img src="../assets/figures/qr/w15_lesson.png" alt="第 15 週互動課程 QR code"></a><div><h4>🎮 互動課程</h4><p class="vi">Bài học tương tác</p><p>先寫名字，再做「對或錯」。</p><p class="vi">Ghi tên trước, rồi làm 「對或錯」</p></div></div></div>
+<p class="small"><a href="#/animation">互動實驗</a> · <a href="#/handwrite">手寫動畫</a>　<span class="vi">Chọn 1 mục là được.</span></p>
 <aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:電子接力,I到IV。
-提問:電子最後給誰?
+通關的人才拿手機；選一個做就好，不用全部做完。
+遊戲約 4 分鐘，分數會上傳（先填學號和姓名）。
+網路不好就跳過這頁，不影響上課。
 </aside>
-</section>
-<section>
-<div class="hd">
-<h2>複合體 II 不泵質子</h2>
-<p class="vi">Complex II KHÔNG bơm proton</p>
-</div>
-<div class="wrong"><b>泵質子的只有 I、III、IV。II 不泵。</b></div>
-<div class="banner">
-<b>所以 FADH₂ 產的 ATP 比 NADH 少。</b>
-<span class="vi">FADH₂ tạo ít ATP hơn NADH.</span>
-</div>
-<p>因為 FADH₂ 從複合體 II 進來。少經過一個泵。</p>
-<aside class="notes">
-指令:請看關鍵句。
-白板:複合體二不泵質子。
-提問:哪些複合體會泵質子?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>化學滲透:梯度變 ATP</h2>
-<p class="vi">Thẩm thấu hóa học</p>
-</div>
-<img class="r-stretch" src="../assets/figures/w15_chemiosmosis.jpg" alt="化學滲透，質子梯度驅動 ATP 合成酶 ／ Thẩm thấu hóa học, gradient proton chạy ATP synthase">
-<p style="color:var(--accent);font-weight:700">質子泵到膜間隙(蓄水)→ 流回時經 ATP 合成酶(水閘)→ 做 ATP。</p>
-<p class="vi">Bơm proton (tích nước) → chảy về qua ATP synthase → tạo ATP.</p>
-<aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:梯度變 ATP。
-提問:誰用質子做 ATP?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>這是第 10 週的梯度,反過來用</h2>
-<p class="vi">Gradient tuần 10, dùng ngược</p>
-</div>
-<div class="banner">
-<b>同一個原理,反過來用。</b>
-<span class="vi">Cùng nguyên lý, dùng ngược lại.</span>
-</div>
-<div class="cards c2">
-<div class="card s">
-<h4>第 10 週</h4>
-<p>鈉鉀幫浦「建立」梯度。</p>
-<p class="vi">Tuần 10: tạo gradient</p>
-</div>
-<div class="card a">
-<h4>這週</h4>
-<p>ATP 合成酶「用」梯度。</p>
-<p class="vi">Tuần này: dùng gradient</p>
-</div>
-</div>
-<aside class="notes">
-指令:請看關鍵句。
-白板:同一原理,反過來用。
-提問:第10週梯度怎麼建立?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>為什麼氰化物致命</h2>
-<p class="vi">Vì sao cyanide gây chết</p>
-</div>
-<div class="flow">
-<div class="step"><b>氰化物</b><span>→ · Cyanide</span></div>
-<div class="arw">→</div>
-<div class="step"><b>擋複合體 IV</b><span>→ · Chặn complex IV</span></div>
-<div class="arw">→</div>
-<div class="step"><b>電子塞住</b><span>→ · Electron kẹt</span></div>
-<div class="arw">→</div>
-<div class="step"><b>幾分鐘內死</b><span>Chết trong vài phút</span></div>
-</div>
-<div class="cards ">
-<div class="card a">
-<h4>解偶聯劑:另一種毒</h4>
-<p>在膜上打洞 → 質子漏光 → 燒燃料但做不出 ATP → 發熱。有種減肥藥(DNP)就是,很多人熱死。</p>
-<p class="vi">Chất tách cặp: đục màng → sinh nhiệt</p>
-</div>
-</div>
-<aside class="notes">
-指令:氰化物 變成 死亡,請說一次。
-白板:氰化物擋複合體四。
-提問:氰化物擋住哪個複合體?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>大盤點:一個葡萄糖</h2>
-<p class="vi">Tổng: 1 glucose</p>
-</div>
-<table>
-<tr>
-<th>階段</th>
-<th>產物</th>
-</tr>
-<tr>
-<td>糖解</td>
-<td>2 ATP + 2 NADH</td>
-</tr>
-<tr>
-<td>丙酮酸→乙醯CoA</td>
-<td>2 NADH</td>
-</tr>
-<tr>
-<td>檸檬酸循環</td>
-<td>6 NADH + 2 FADH₂ + 2 GTP</td>
-</tr>
-<tr>
-<td>總計</td>
-<td>約 30–32 ATP</td>
-</tr>
-</table>
-<aside class="notes">
-指令:請看關鍵句。
-白板:一個葡萄糖約30到32ATP。
-提問:總共產生幾個ATP?
-</aside>
-</section>
-<section class="explainer-video-slide" id="explainer-video">
-<div class="hd">
-<h2>動畫複習：氧化磷酸化</h2>
-<p class="vi">Video ôn tập: Phosphoryl hóa oxy hóa · 中文／Tiếng Việt</p>
-</div>
-<p class="explainer-video-task">觀看任務：哪些複合體會泵質子？質子要經過什麼才能流回基質？</p>
-<div class="explainer-video-frame">
-<video controls playsinline preload="none" poster="../assets/videos/w15-oxphos-explainer-poster.jpg" data-src="../assets/videos/w15-oxphos-explainer.mp4" title="氧化磷酸化｜中越雙語解說動畫"></video>
-</div>
-<p class="explainer-video-link"><a href="../assets/videos/w15-oxphos-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
-<aside class="notes">
-觀看前：請學生預測，電子最後交給誰。
-觀看後：確認「電子 I→Q→III→cyt c→IV→O₂→H₂O；I、III、IV 泵質子，II 不泵；質子只能經 ATP 合成酶流回基質＝化學滲透；氰化物擋 IV、解偶聯劑漏質子只發熱；一個葡萄糖約 30–32 ATP」。
-本片 2 分 21 秒，中文旁白（AI 合成語音）＋中越雙語字幕，全部圖解為程式繪製。旁白「氰化物」念 qīng（同「氫」）。不以圖上質子數計算 ATP。
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>練習:排序</h2>
-<p class="vi">Bài tập: Sắp xếp</p>
-</div>
-<div class="flow">
-<div class="step"><b>NADH</b><span>→ · NADH</span></div>
-<div class="arw">→</div>
-<div class="step"><b>複合體 I</b><span>→ · Complex I</span></div>
-<div class="arw">→</div>
-<div class="step"><b>III → IV</b><span>→ · III → IV</span></div>
-<div class="arw">→</div>
-<div class="step"><b>氧氣</b><span>Oxygen</span></div>
-</div>
-<p style="color:var(--accent);font-weight:700">電子最後給誰?為什麼要呼吸? Electron cuối cùng cho ai?</p>
-<p class="vi">Vì sao phải hô hấp?</p>
-<aside class="notes">
-指令:請作答/兩人一組。
-白板:電子最後給氧氣。
-提問:電子最後給誰?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>練習:對或錯</h2>
-<p class="vi">Bài tập: Đúng hay sai</p>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>複合體 II 會泵質子。</p>
-<p class="vi">Phức hợp II bơm proton.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>氧氣是最終電子接受者。</p>
-<p class="vi">Oxy là chất nhận điện tử cuối cùng.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>ATP 合成酶靠質子流動來運轉。</p>
-<p class="vi">ATP synthase hoạt động nhờ dòng proton.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>氰化物擋住複合體 IV。</p>
-<p class="vi">Cyanide chặn phức hợp IV.</p>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">想一想:膜破洞讓質子漏光。還能做 ATP 嗎?</p>
-<p class="vi">Suy nghĩ: nếu proton rò hết qua lỗ thủng màng, còn tạo được ATP không?</p>
-<aside class="notes">
-指令:請作答/兩人一組。
-白板:對或錯,請選一個。
-提問:複合體二會泵質子嗎?
-</aside>
-</section>
-<section data-background-color="#163C49">
-  <div class="title-slide">
-    <p style="color:#9AAEB5;font-size:.68em;margin:0">下週 · Tuần sau</p>
-    <h1 style="font-size:1.6em">脂肪酸與胺基酸代謝</h1>
-    <p class="sub" style="font-size:.75em">Chuyển hóa acid béo &amp; amino acid</p>
-    <div style="margin-top:.8em;font-size:.72em;line-height:1.55">
-      <p style="color:#fff;margin:0">▶ 課前:看詞彙表第 16 週(17 個詞)</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em">Xem trước 17 từ của tuần 16</p>
-      <p style="color:#fff;margin:0">▶ 小測:下週前 10 分鐘,考今天的詞</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em">Kiểm tra 5 câu</p>
-      <p style="color:#fff;margin:0">▶ 提示:除了葡萄糖,脂肪也能燒</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em">Gợi ý: không chỉ glucose, mỡ cũng đốt được</p>
-    </div>
-  </div>
 </section>
 <!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>手寫動畫：氧化磷酸化</h2><p class="vi">Bài giảng viết tay</p></div><p style="font-size:.85em">先選一章；遇到題目想好後，再按「繼續」。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w15-01-electrons/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">1．電子傳遞鏈與氧的角色</a><a class="handwrite-chapter" href="../handwrite/w15-02-gradient/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">2．化學滲透：質子泵與 ATP 合成酶</a><a class="handwrite-chapter" href="../handwrite/w15-03-disrupt/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">3．缺氧、電子鏈受阻與解偶聯</a><a class="handwrite-chapter" href="../handwrite/w15-04-total/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">4．一個葡萄糖：為什麼約 30–32 ATP？</a></div><p style="font-size:1em"><a href="../handwrite/w15.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">互動實驗</a></p></section><!-- handwrite:slide:end -->
 <section id="lab15" data-background-color="#163C49" style="color:white;text-align:center">
@@ -356,6 +396,7 @@
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+<script src="../assets/class-deck.js?v=1"></script>
 <script>
 Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, height:720, margin:0, center:false, scrollActivationWidth:null,
   transition:'slide', plugins:[RevealNotes] });

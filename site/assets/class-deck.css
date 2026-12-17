@@ -1,0 +1,107 @@
+/* 上課流程元件（第 12–17 週）。搭配 class-deck.js。畫布 1280×720，基準 32px。 */
+.reveal .slide-number{right:auto;left:12px;bottom:8px}
+.reveal .ev{position:absolute!important;width:1px;height:1px;left:0;top:0;pointer-events:none}
+.reveal button{font:inherit;cursor:pointer}
+.reveal .lead{font-size:1em;font-weight:700;color:var(--accent);margin:.1em 0}
+.reveal .big{font-size:1.2em;font-weight:700;line-height:1.35;margin:.1em 0}
+.reveal .small{font-size:.66em}
+.reveal .star{display:inline-block;background:#FFF1CC;color:#7A5200;border-radius:8px;padding:.05em .5em;font-size:.55em;vertical-align:middle;margin-left:.4em}
+/* 路線圖 */
+.routemap{display:flex;align-items:center;gap:6px;margin:0 0 .35em!important;font-size:19px}
+.routemap span{flex:1;text-align:center;padding:5px 4px;border-radius:8px;background:#E4EEF1;color:#46666F;white-space:nowrap}
+.routemap span.done{background:#CFE5E0;color:#1F4E5F}
+.routemap span.here{background:var(--accent);color:#fff;font-weight:700}
+.routemap i{font-style:normal;color:#7A959E}
+/* 投票 */
+.vote{margin:.15em 0}
+.vote .qz{font-size:1.02em;font-weight:700;margin:0 0 .05em}
+.vote .opts{display:grid;gap:12px;margin-top:.35em;grid-template-columns:1fr 1fr}
+.vote.row .opts{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:1fr}
+.vote .opts button{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;text-align:left;background:#fff;border:3px solid var(--border);border-radius:14px;padding:10px 16px;color:var(--text);min-height:74px;font-size:.84em;line-height:1.25}
+.vote .opts button .n{grid-row:1/span 2;width:1.65em;height:1.65em;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.vote .opts button .vi{font-size:.68em}
+.vote .opts button:not(:has(.vi)) .zh{grid-row:1/span 2}
+.vote .opts button.pick{border-color:var(--secondary);background:#E9F5F6}
+.vote .opts button.ok{border-color:#16865A;background:#E3F4EC}
+.vote .opts button.ok .n{background:#16865A}
+.vote .opts button.no{border-color:#C8382F;background:#FBE5E3}
+.vote .fb{min-height:1.35em;font-size:.78em;font-weight:700;margin:.35em 0 0;line-height:1.35}
+.vote .fb.ok{color:#116B47}
+.vote .fb.no{color:#B3261E}
+.vote.mini{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;background:#fff;border:1px solid var(--border);border-left:5px solid var(--secondary);border-radius:8px;padding:8px 14px;margin:7px 0}
+.vote.mini .qz{font-size:.78em}
+.vote.mini>.vi{grid-column:1;font-size:.6em;margin:0}
+.vote.mini .opts{grid-column:2;grid-row:1/span 2;margin:0;gap:8px}
+.vote.mini .opts button{min-height:48px;padding:4px 14px;font-size:.66em;border-radius:10px;gap:0 8px}
+.vote.mini.ox .opts button{min-width:62px;display:flex;justify-content:center;font-weight:700;font-size:.85em}
+.vote.mini .fb{grid-column:1/-1;font-size:.64em;min-height:0;margin:.1em 0 0}
+.vote.mini .fb:empty{display:none}
+/* 四個詞 */
+.words{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:.2em}
+.words>div{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 18px;display:grid;grid-template-columns:74px 1fr;column-gap:14px;align-items:center}
+.words .em{font-size:1.9em;grid-row:1/span 4;text-align:center}
+.words b{font-size:1.12em;color:var(--primary);line-height:1.2}
+.words .py{font-size:.62em;color:#5C767F;line-height:1.25}
+.words .vi{font-size:.68em}
+.words .say{font-size:.7em;line-height:1.3}
+/* 標圖 */
+.labrow{flex:1 1 0!important;min-height:0;display:grid;grid-template-columns:1.95fr 1fr;gap:18px;align-items:start}
+.reveal .labrow>img{width:100%;margin:0;border-radius:8px;cursor:zoom-in}
+.lablist{display:grid;gap:9px}
+.lablist .it{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;background:#fff;border:2px solid var(--border);border-radius:10px;padding:7px 12px;min-height:64px}
+.lablist .it .n{width:1.5em;height:1.5em;border-radius:50%;background:#E0201B;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.lablist .it.ask{border-color:#E0A21B;background:#FFFBEF}
+.lablist .it b{font-size:.82em;color:var(--primary);display:block;line-height:1.25}
+.lablist .it .vi{font-size:.6em;display:block;line-height:1.25}
+.lablist.tight{gap:6px}.lablist.tight .it{min-height:54px;padding:3px 12px}.lablist.tight .bank{padding:4px 12px;line-height:1.4}
+.lablist .bank{font-size:.66em;background:#E9F5F6;border-radius:8px;padding:8px 12px;line-height:1.5}
+.zoomed{position:fixed;inset:0;z-index:60;background:#0d262e;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.zoomed img{width:100%;height:100%;object-fit:contain}
+/* 帳本 */
+.reveal table.book{font-size:.78em}
+.reveal table.book td:not(:first-child),.reveal table.book th:not(:first-child){text-align:center}
+.reveal table.book .ans{font-weight:700;color:#116B47}
+.reveal table.book tr.sum td{border-top:3px solid var(--primary);font-weight:700}
+/* 動起來 */
+.act{background:#FFF7E6;border:3px solid #E8B84B;border-radius:16px;padding:12px 20px}
+.reveal .act ol{margin:0 0 0 1.2em;font-size:.86em;line-height:1.4;display:block}
+.act ol li{margin:.2em 0}
+.act .vi{display:block;font-size:.7em}
+.punch{background:var(--bg-dark);color:#fff;border-radius:12px;padding:10px 20px;margin-top:.4em}
+.punch b{font-size:1.02em}
+.punch .vi{color:#9FD3DE;display:block}
+/* 為什麼鏈 */
+.why{display:grid;gap:9px;margin:.1em 0}
+.why>div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;background:#fff;border-left:6px solid var(--secondary);border-radius:8px;padding:7px 14px;box-shadow:0 2px 6px rgba(0,0,0,.06);font-size:.88em}
+.why .k{font-weight:700;color:var(--secondary)}
+.why .vi{font-size:.7em;grid-column:2}
+/* 互動圖 */
+.cw{flex:1 1 0!important;min-height:0;display:flex;flex-direction:column;gap:8px}
+.cw svg{flex:1 1 0;min-height:0;width:100%;background:#fff;border:1px solid var(--border);border-radius:14px;font-family:inherit}
+.cw .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cw .bar button{border:2px solid var(--secondary);background:#fff;color:var(--bg-dark);border-radius:12px;padding:5px 16px;min-height:50px;font-size:.66em;font-weight:700}
+.cw .bar button.on{background:var(--secondary);color:#fff}
+.cw .bar .msg{flex:1;min-width:300px;font-size:.78em;font-weight:700;color:var(--accent);line-height:1.25}
+.cw .bar .msg .vi{display:block;font-size:.76em;font-weight:400}
+.cw .flowdash{stroke-dasharray:10 12;animation:cwdash 1s linear infinite}
+@keyframes cwdash{to{stroke-dashoffset:-44}}
+.cw .spin{animation:cwspin 2.2s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cwspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cw .flowdash,.cw .spin{animation:none}}
+/* 離場卡、工具箱 */
+.say{display:grid;gap:10px}
+.say>div{background:#fff;border:1px solid var(--border);border-radius:12px;padding:9px 18px;font-size:.92em}
+.say u{text-decoration:none;display:inline-block;min-width:4.4em;border-bottom:3px solid var(--accent)}
+.say .vi{display:block;font-size:.68em}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tools>div{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;display:grid;grid-template-columns:210px 1fr;gap:16px;align-items:center}
+.reveal .tools img{width:210px;margin:0}
+.tools p{font-size:.74em}
+/* 計時與提示 */
+#classbar{position:fixed;right:132px;bottom:10px;z-index:40;display:flex;gap:8px;align-items:center;font:600 15px/1.2 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+#classbar button{border:1px solid #B9CDD3;background:rgba(255,255,255,.94);color:#1F4E5F;border-radius:18px;padding:7px 13px;font:inherit;cursor:pointer;min-height:34px}
+#classbar button.late{background:#C8382F;color:#fff;border-color:#C8382F}
+#classhint{position:fixed;left:12px;right:12px;bottom:56px;z-index:41;background:#FFF8E1;border:2px solid #E8B84B;border-radius:12px;padding:12px 18px;white-space:pre-line;font:500 18px/1.55 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#3B2F0B}
+#classhint[hidden],#classbar[hidden]{display:none}
+@media(max-width:700px){#classbar .seg{display:none}#classbar{right:96px;font-size:13px}}
+@media print{#classbar,#classhint{display:none}}

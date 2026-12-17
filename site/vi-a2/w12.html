@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/css/course.css?v=4">
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
+<link rel="stylesheet" href="../assets/class-deck.css?v=1">
 <style>
 .explainer-video-frame{position:relative;width:800px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
 .reveal .explainer-video-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;}
@@ -18,43 +19,321 @@
 </head>
 <body>
 <div class="reveal"><div class="slides">
-<section data-background-color="#163C49">
+<section data-background-color="#163C49" data-seg="">
   <div class="title-slide">
     <p style="color:#9AAEB5;font-size:.72em;margin:0">第 12 週</p>
-    <h1>生物能量學</h1>
-    <p class="sub">ΔG 與 ATP</p>
+    <h1>生物能量學<br>ΔG 與 ATP</h1>
     <p class="vi">Năng lượng sinh học</p>
+    <p style="font-size:1.05em;color:#FFCE81;margin-top:1em">方糖放在桌上，會自己燒起來嗎？</p>
+    <p class="vi">Viên đường để trên bàn có tự cháy không?</p>
   <!-- handwrite:shortcut:start --><p style="font-size:1em;margin-top:1em"><a href="#/handwrite" style="color:#9fd3de">✍ 手寫動畫／Bài giảng viết tay →</a>　<a href="#/lab12" style="color:#ffce81;white-space:nowrap">遊戲 QR · Trò chơi →</a></p><!-- handwrite:shortcut:end --></div>
+<aside class="notes">
+上課只開這一頁：一直按「下一頁」，答案和圖會一步一步出現。
+右下角有這一段的倒數；T 鍵隱藏計時，H 鍵看老師提示。
+課前印通關單：teacher/w12-pass-sheet.pdf（雙面）。
+核心約 50 分鐘（到「離場卡」）；後面是★補充。要 100 分鐘就加做★頁、遊戲和互動實驗。
+</aside>
+</section>
+<section data-seg="開場回顧|4">
+<div class="hd">
+<h2>先想一想：上次學了什麼？</h2>
+<p class="vi">Ôn nhanh: giơ ngón tay 1–3</p>
+</div>
+<div class="routemap" data-week="12"></div><div class="vote mini row" data-answer="1" data-ok="A 配 T，G 配 C。" data-no="再想一想。"><p class="qz">DNA 裡，A 和誰配對？</p><p class="vi">Trong DNA, A ghép với gì?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">T</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">G</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">C</span></button></div></div><div class="vote mini row" data-answer="1" data-ok="DNA 用 T，RNA 用 U。" data-no="再想一想。"><p class="qz">DNA 和 RNA 差在哪裡？</p><p class="vi">DNA khác RNA thế nào?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">T 和 U</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">單股和雙股相反</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">DNA 沒有磷酸</span></button></div></div><div class="vote mini row" data-answer="1" data-ok="酵素降低活化能，反應變快。" data-no="再想一想。"><p class="qz">酵素讓反應怎麼樣？（第 6 週）</p><p class="vi">Enzyme làm phản ứng thế nào?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">變快</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">變慢</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">變成別的</span></button></div></div>
+<aside class="notes">
+全班比手指，再按「下一頁」公布。每題 30 秒。
+錯的人多，就請一位同學用越南語說一次。
+同時發通關單；還沒通關的人先補。
+</aside>
+</section>
+<section data-seg="先猜＋動畫|8">
+<div class="hd">
+<h2>先猜：方糖會自己燒起來嗎？</h2>
+<p class="vi">Đoán trước</p>
+</div>
+<div class="vote" data-guess data-hold="先不公布答案。看完動畫，再猜一次！"><p class="qz">方糖放在桌上，有氧氣。糖燃燒的 ΔG 小於零。</p><p class="vi">Viên đường trên bàn, có oxy. Đốt đường có ΔG nhỏ hơn 0.</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">會，馬上燒起來</span><span class="vi">Có, cháy ngay</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">會，可是非常非常慢</span><span class="vi">Có, nhưng rất rất chậm</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">不會，ΔG 大於零</span><span class="vi">Không, vì ΔG > 0</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">不會，糖沒有能量</span><span class="vi">Không, đường không có năng lượng</span></button></div></div>
+<aside class="notes">
+全班同時比手指，數一數答對的人，記在黑板。不說答案。
+兩人一組，用越南語說 30 秒：為什麼選這個？
+學生也在通關單上圈「第一次」。
+</aside>
+</section>
+<section class="explainer-video-slide" id="explainer-video">
+<div class="hd">
+<h2>看動畫：ΔG 與 ATP</h2>
+<p class="vi">Video ôn tập: ΔG và ATP · 中文／Tiếng Việt</p>
+</div>
+<p class="explainer-video-task">觀看任務：看到「考考你」，先自己回答，再聽答案。<span class="vi"> Khi thấy「考考你」: tự trả lời trước, rồi nghe đáp án.</span></p>
+<div class="explainer-video-frame">
+<video controls playsinline preload="none" poster="../assets/videos/w12-bioenergetics-explainer-poster.jpg" data-src="../assets/videos/w12-bioenergetics-explainer.mp4" title="生物能量學 ΔG 與 ATP｜中越雙語解說動畫"></video>
+</div>
+<p class="explainer-video-link"><a href="../assets/videos/w12-bioenergetics-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
+<aside class="notes">
+這是複習，不是預測：內容前面都教過。
+觀看中：片尾出現「考考你」時按暫停，兩題都讓學生先舉手表決（對／錯），再播答案。
+觀看後：請一位學生用一句話說出「ΔG 決定什麼？活化能決定什麼？」
+老師確認「ΔG 決定會不會、活化能決定多快」，以及耦合要真正連在一起（+3、−7、−4 為假設值）。
+本片 2 分 31 秒，中文旁白（AI 合成語音，ΔG 念 Delta G）＋中越雙語字幕，全部圖解為程式繪製。
+</aside>
 </section>
 <section>
 <div class="hd">
-<h2>第 6 週欠的帳,今天還</h2>
-<p class="vi">Trả nợ tuần 6</p>
+<h2>再猜一次</h2>
+<p class="vi">Đoán lại</p>
+</div>
+<div class="vote" data-answer="2" data-ok="對！ΔG 說「會」，活化能說「很慢」。" data-no="ΔG 小於零，所以會發生。可是快不快，要看活化能。"><p class="qz">方糖放在桌上，會自己燒起來嗎？</p><p class="vi">Viên đường để trên bàn có tự cháy không?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">會，馬上燒起來</span><span class="vi">Có, cháy ngay</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">會，可是非常非常慢</span><span class="vi">Có, nhưng rất rất chậm</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">不會，ΔG 大於零</span><span class="vi">Không, vì ΔG > 0</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">不會，糖沒有能量</span><span class="vi">Không, đường không có năng lượng</span></button></div></div>
+<aside class="notes">
+再比一次手指，和第一次的人數比一比。
+請一位改變答案的同學說：為什麼改？
+按「下一頁」公布答案。
+</aside>
+</section>
+<section data-seg="① ΔG|9">
+<div class="hd">
+<h2>今天只要四個詞</h2>
+<p class="vi">4 từ quan trọng hôm nay</p>
+</div>
+<div class="words"><div><span class="em">⛷️</span><b>放能反應</b><span class="py">fàng néng fǎn yìng</span><span class="vi">Phản ứng tỏa năng</span><span class="say">ΔG 小於 0，像滾下山。</span></div><div><span class="em">🧗</span><b>吸能反應</b><span class="py">xī néng fǎn yìng</span><span class="vi">Phản ứng thu năng</span><span class="say">ΔG 大於 0，像爬上山。</span></div><div><span class="em">✂️</span><b>水解</b><span class="py">shuǐ jiě</span><span class="vi">Sự thủy phân</span><span class="say">用水把分子切開。</span></div><div><span class="em">🤝</span><b>能量耦合</b><span class="py">néng liàng ǒu hé</span><span class="vi">Sự ghép cặp năng lượng</span><span class="say">放能的幫吸能的。</span></div></div>
+<aside class="notes">
+跟我唸，每個詞兩次。做動作：放能＝手往下，吸能＝手往上。
+其他的詞在後面的★補充。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>會不會？多快？是兩件事</h2>
+<p class="vi">CÓ xảy ra không? NHANH không? Là hai việc</p>
+</div>
+<div class="cw" data-cw="hill"></div>
+<aside class="notes">
+一直按「下一頁」，圖就會一步一步走。每一步先問，再按。
+也可以請同學上來按按鈕。
+重點句：ΔG 決定會不會，活化能決定多快。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>比手指</h2>
+<p class="vi">Giơ ngón tay</p>
+</div>
+<div class="vote" data-answer="2" data-ok="對！酵素只降低山頂，不改變 ΔG。" data-no="看剛才的圖：山頂變低，兩邊高度沒變。"><p class="qz">酵素改變哪一個？</p><p class="vi">Enzyme thay đổi cái nào?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">ΔG</span><span class="vi">Chênh lệch năng lượng</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">活化能</span><span class="vi">Năng lượng hoạt hóa</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">兩個都改變</span><span class="vi">Cả hai</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">兩個都不變</span><span class="vi">Không cái nào</span></button></div></div>
+<aside class="notes">
+先比手指，再按「下一頁」公布。
+錯的人多，就回上一張圖再看一次。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>比手指（第二題）</h2>
+<p class="vi">Giơ ngón tay (câu 2)</p>
+</div>
+<div class="vote" data-answer="2" data-ok="對！ΔG 小於零，會自己發生。這題期末會考。" data-no="記住：負的會走，正的要推。"><p class="qz">哪一個配對正確？</p><p class="vi">Cặp nào đúng?</p><div class="opts"><button type="button" data-v="1"><span class="n">1</span><span class="zh">自發反應 — ΔG＞0</span></button><button type="button" data-v="2"><span class="n">2</span><span class="zh">自發反應 — ΔG＜0</span></button><button type="button" data-v="3"><span class="n">3</span><span class="zh">吸能反應 — ΔG＜0</span></button><button type="button" data-v="4"><span class="n">4</span><span class="zh">放能反應 — ΔG＞0</span></button></div></div>
+<aside class="notes">
+一題一題來：先比手指，再按「下一頁」。
+口訣：負的會走，正的要推。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>動起來：站起來還是坐下？</h2>
+<p class="vi">Đứng hay ngồi?</p>
+</div>
+<div class="act"><ol><li>吸能＝站起來。放能＝坐下。<span class="vi">Thu năng: đứng lên. Tỏa năng: ngồi xuống</span></li><li>燃燒葡萄糖。<span class="vi">Đốt glucose</span></li><li>用胺基酸做蛋白質。<span class="vi">Dùng amino acid tạo protein</span></li><li>ATP 變成 ADP＋Pi。<span class="vi">ATP → ADP + Pi</span></li><li>ADP＋Pi 變成 ATP。<span class="vi">ADP + Pi → ATP</span></li></ol></div>
+<div class="fragment"><div class="punch"><b>答案：坐、站、坐、站</b><span class="vi">Đáp án: ngồi – đứng – ngồi – đứng. Phân giải: tỏa năng. Tổng hợp: thu năng</span></div></div>
+<aside class="notes">
+老師一句一句唸，學生馬上站或坐。
+站錯沒關係，問旁邊：「為什麼？」
+</aside>
+</section>
+<section data-seg="標圖|4">
+<div class="hd">
+<h2>標圖：自由能變化</h2>
+<p class="vi">Ghi nhãn: biến thiên năng lượng tự do</p>
+</div>
+<p class="small" style="margin:0 0 .3em">① 安靜寫 30 秒，寫中文詞。② 比手指。③ 看答案。　<span class="vi">Viết 30 giây → giơ ngón tay → xem đáp án. Bấm vào hình để phóng to.</span></p>
+<div class="labrow"><img src="../assets/figures/labeled/w12_deltaG.jpg" alt="自由能變化圖（標號圖，點一下放大）"><div class="lablist"><div class="bank"><b>詞庫</b>　自發反應 · 吸能反應 · 放能反應 · 能量耦合</div><div class="it ask"><span class="n">1</span><span class="fragment"><b>放能反應</b><span class="vi">Phản ứng tỏa năng · ΔG＜0</span></span></div><div class="it ask"><span class="n">2</span><span class="fragment"><b>吸能反應</b><span class="vi">Phản ứng thu năng · ΔG＞0</span></span></div><div class="it ask"><span class="n">4</span><span class="fragment"><b>自發反應</b><span class="vi">Phản ứng tự phát</span></span></div><div class="it"><span class="n">3</span><span><b>ΔH（認得就好）</b><span class="vi">Biến thiên enthalpy</span></span></div></div></div>
+<aside class="notes">
+先安靜寫 30 秒，把中文詞寫在通關單上（12/10 有 13 人空白）。
+用手指著圖上的紅色號碼問。提醒：寫中文詞，不寫數字。
+按「下一頁」，一個一個公布。點圖可以放大。
+</aside>
+</section>
+<section data-seg="② ATP 與耦合|9">
+<div class="hd">
+<h2>ATP 為什麼能幫忙？</h2>
+<p class="vi">Vì sao ATP giúp được?</p>
+</div>
+<div class="why"><div class="fragment"><span class="k">1</span><span>ATP 有 3 個磷酸。</span><span class="vi">ATP có 3 nhóm phosphate</span></div><div class="fragment"><span class="k">2</span><span>水解，切掉 1 個磷酸。</span><span class="vi">Thủy phân: cắt 1 phosphate</span></div><div class="fragment"><span class="k">3</span><span>變成 ADP ＋ Pi，比較穩定。</span><span class="vi">Thành ADP + Pi, ổn định hơn</span></div><div class="fragment"><span class="k">4</span><span>所以放出能量。</span><span class="vi">Vì vậy tỏa năng lượng</span></div></div><div class="punch"><b>ATP 像錢：用掉，再賺回來。</b><span class="vi">ATP như tiền: tiêu rồi lại kiếm. Ăn để nạp lại ATP.</span></div>
+<aside class="notes">
+一句一句按出來，每句先問「然後呢？」。
+提醒：能量不是「裝在鍵裡面」，是切開後比較穩定。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>一個推不動，綁在一起就行</h2>
+<p class="vi">Một mình không được, ghép lại thì được</p>
+</div>
+<div class="cw" data-cw="couple"></div>
+<aside class="notes">
+一直按「下一頁」，圖就會一步一步走。每一步先問，再按。
+也可以請同學上來按按鈕。
+先請學生算，再按。+35 那題是挑戰。
+單位 kJ/mol；ATP 水解用標準值 −30.5。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>標圖：ATP 循環</h2>
+<p class="vi">Ghi nhãn: chu trình ATP</p>
+</div>
+<p class="small" style="margin:0 0 .3em">① 安靜寫 30 秒，寫中文詞。② 比手指。③ 看答案。　<span class="vi">Viết 30 giây → giơ ngón tay → xem đáp án. Bấm vào hình để phóng to.</span></p>
+<div class="labrow"><img src="../assets/figures/labeled/w12_atp_cycle.jpg" alt="ATP 循環圖（標號圖，點一下放大）"><div class="lablist"><div class="bank"><b>詞庫</b>　ADP · 高能磷酸鍵 · 異化作用 · 化學功</div><div class="it ask"><span class="n">1</span><span class="fragment"><b>高能磷酸鍵</b><span class="vi">Liên kết phosphate cao năng</span></span></div><div class="it ask"><span class="n">2</span><span class="fragment"><b>ADP</b><span class="vi">2 nhóm phosphate</span></span></div><div class="it"><span class="n">3</span><span><b>異化作用：做 ATP</b><span class="vi">Dị hóa: tạo ATP</span></span></div><div class="it"><span class="n">4</span><span><b>化學功：用 ATP</b><span class="vi">Công hóa học: dùng ATP</span></span></div><p class="small" style="margin:0">數一數磷酸：3 ＝ 2 ＋ 1</p></div></div>
+<aside class="notes">
+先安靜寫 30 秒，把中文詞寫在通關單上（12/10 有 13 人空白）。
+用手指著圖上的紅色號碼問。提醒：寫中文詞，不寫數字。
+按「下一頁」，一個一個公布。點圖可以放大。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>氧化還原：電子的搬運</h2>
+<p class="vi">Oxy hóa khử</p>
 </div>
 <div class="banner">
-<b>「酵素只降活化能,不改變 ΔG。」</b>
-<span class="vi">Enzyme chỉ hạ năng lượng hoạt hóa, không đổi ΔG.</span>
+<b>燒葡萄糖 = 把它氧化。電子交給 NADH。</b>
+<span class="vi">Đốt glucose = oxy hóa. Electron giao cho NADH.</span>
 </div>
-<p>當時 ΔG 還沒教。今天正式登場。</p>
-<p class="vi">Lúc đó chưa học ΔG. Hôm nay chính thức.</p>
-<div class="cards">
+<div class="cards c2">
+<div class="card s">
+<h4>氧化 Oxy hóa</h4>
+<p>失去電子。</p>
+<p class="vi">Mất electron</p>
+</div>
 <div class="card a">
-<h4>🔗 今天會用到的舊知識</h4>
-<p>活化能決定反應快慢(第 6 週)。</p>
-<p>ATP是細胞能量貨幣(第 1 週)。</p>
-<p class="vi">Kiến thức cũ dùng hôm nay</p>
+<h4>還原 Khử</h4>
+<p>得到電子。</p>
+<p class="vi">Nhận electron</p>
 </div>
 </div>
+<p style="color:var(--accent);font-weight:700">那些電子送去電子傳遞鏈。第 15 週講發電。</p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:酵素只降活化能,不改變ΔG。
-提問:酵素會改變ΔG嗎?
+指令：請看關鍵句。
+白板：氧化失去電子，還原得到電子。
+提問：氧化是得到還是失去電子？
+</aside>
+</section>
+<section data-seg="練習|9">
+<div class="hd">
+<h2>通關 ①：能量耦合</h2>
+<p class="vi">Qua cửa ①: ghép cặp năng lượng</p>
+</div>
+<table class="book"><tr><th>題目</th><th>算式</th><th>淨 ΔG</th><th>會發生嗎？</th></tr><tr><td>1. 反應 +20，綁 ATP −30.5</td><td><span class="ans fragment">20 − 30.5</span></td><td><span class="ans fragment">−10.5</span></td><td><span class="ans fragment">會 ⭕</span></td></tr><tr><td>2. 反應 +3，綁反應 −7</td><td><span class="ans fragment">3 − 7</span></td><td><span class="ans fragment">−4</span></td><td><span class="ans fragment">會 ⭕</span></td></tr><tr><td>3. 反應 +9，綁反應 −7</td><td><span class="ans fragment">9 − 7</span></td><td><span class="ans fragment">+2</span></td><td><span class="ans fragment">不會 ❌</span></td></tr></table><p class="lead">淨 ΔG ＝ 兩個數字加起來。</p><p class="vi">ΔG ròng = cộng hai số lại. Nhỏ hơn 0 → xảy ra.</p><p class="small">單位 kJ/mol；第 2、3 題是練習用的數字。 <span class="vi">Số ở câu 2, 3 chỉ để luyện tập.</span></p>
+<aside class="notes">
+手機放籃子。兩人一組：一人寫，一人檢查。
+老師巡堂，全對就打勾；同時看標圖格有沒有空白。
+最後按「下一頁」，一格一格對答案。
+最常見的錯：正負號弄反。
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>對或錯</h2>
+<p class="vi">Đúng hay sai</p>
+</div>
+<div class="vote mini row ox" data-answer="X" data-ok="錯。自發不等於快，快慢看活化能。" data-no="錯。自發不等於快，快慢看活化能。"><p class="qz">自發反應一定很快。</p><p class="vi">Phản ứng tự phát luôn nhanh.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="O" data-ok="對。酵素只降低活化能。" data-no="對。酵素只降低活化能。"><p class="qz">酵素不改變 ΔG。</p><p class="vi">Enzyme không thay đổi ΔG.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="O" data-ok="對。能量從食物來。" data-no="對。能量從食物來。"><p class="qz">ADP＋Pi → ATP 需要能量。</p><p class="vi">ADP + Pi → ATP cần năng lượng.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div><div class="vote mini row ox" data-answer="X" data-ok="錯。還原是得到電子，氧化是失去電子。" data-no="錯。還原是得到電子，氧化是失去電子。"><p class="qz">還原是失去電子。</p><p class="vi">Khử là mất electron.</p><div class="opts"><button type="button" data-v="O">O</button><button type="button" data-v="X">X</button></div></div>
+<aside class="notes">
+先比手勢 O／X，再按「下一頁」公布。
+每題請一位說「為什麼」，中文、越南語都可以。
+</aside>
+</section>
+<section data-seg="離場|6">
+<div class="hd">
+<h2>離場卡：說三句</h2>
+<p class="vi">Thẻ ra về: nói 3 câu</p>
+</div>
+<div class="say"><div>ΔG 小於零，反應會<u>　</u>。<span class="vi">ΔG nhỏ hơn 0 → phản ứng sẽ …</span></div><div>ATP 水解會<u>　</u>能量。<span class="vi">Thủy phân ATP … năng lượng</span></div><div>酵素不改變<u>　</u>。<span class="vi">Enzyme không thay đổi …</span></div></div>
+<p class="lead" style="margin-top:.4em">再寫：今天最難的是什麼？</p>
+<p class="vi">Viết: Hôm nay khó nhất là gì?</p>
+<div class="punch"><b>抽 2 位說一個詞：能量耦合、放能、水解</b><span class="vi">Thầy gọi 2 bạn giải thích một từ. Nói tiếng Việt cũng được.</span></div>
+<aside class="notes">
+兩人互相說三句，再寫離場卡。
+抽 2 位說一個詞，說得出來就簽名。
+收卡時看「最難的是」，下次開場先講。
+</aside>
+</section>
+<section data-background-color="#163C49" data-seg="">
+  <div class="title-slide">
+    <p style="color:#9AAEB5;font-size:.68em;margin:0">下次 · Lần sau</p>
+    <h1 style="font-size:1.6em">糖解作用</h1>
+    <p class="vi" style="font-size:.75em">Đường phân (Glycolysis)</p>
+    <p style="font-size:1.05em;color:#FFCE81;margin-top:1em">麵包為什麼會膨脹？</p>
+    <p class="vi">Vì sao bánh mì nở ra?</p>
+    <p style="font-size:.8em;color:#fff;margin-top:1em">今天不用寫作業。</p>
+    <p class="vi">Hôm nay không có bài tập về nhà.</p>
+  </div>
+</section>
+<section data-background-color="#163C49" data-seg="">
+  <div class="title-slide">
+    <h1 style="font-size:1.5em">★ 補充</h1>
+    <p class="vi">Phần thêm · 時間多再用，不用全部上</p>
+  </div>
+</section>
+<section>
+<div class="hd">
+<h2>迷思：「高能磷酸鍵」<span class="star">★ 時間多再用</span></h2>
+<p class="vi">Hiểu lầm: liên kết cao năng</p>
+</div>
+<div class="wrong"><b>錯：能量「裝在鍵裡面」。</b><span class="vi">Sai: năng lượng "chứa trong liên kết".</span></div>
+<div class="banner">
+<b>對：切開後，產物比較穩定。</b>
+<span class="vi">Đúng: sau khi cắt, sản phẩm ổn định hơn.</span>
+</div>
+<p>那個「穩定度的差」。就是放出來的能量。</p>
+<aside class="notes">
+指令：請看關鍵句。
+白板：切開後產物比較穩定。
+提問：能量裝在鍵裡面，對不對？
+</aside>
+</section>
+<section>
+<div class="hd">
+<h2>異化 vs 同化<span class="star">★ 時間多再用</span></h2>
+<p class="vi">Dị hóa vs đồng hóa</p>
+</div>
+<table>
+<tr>
+<th></th>
+<th>異化 Dị hóa</th>
+<th>同化 Đồng hóa</th>
+</tr>
+<tr>
+<td>做什麼</td>
+<td>拆解大分子</td>
+<td>合成大分子</td>
+</tr>
+<tr>
+<td>能量</td>
+<td>放能（產 ATP)</td>
+<td>吸能（耗 ATP)</td>
+</tr>
+<tr>
+<td>例子</td>
+<td>糖解（第 13 週）</td>
+<td>做肝醣、做蛋白質</td>
+</tr>
+</table>
+<p style="color:var(--accent);font-weight:700">dị = 分開，đồng = 一起。越南語剛好相反，好記。</p>
+<aside class="notes">
+指令：跟我唸。
+白板：異化拆解，同化合成。
+提問：哪一個會產生ATP?
 </aside>
 </section>
 <section>
 <div class="hd">
 <h2>先看詞</h2>
-<p class="vi">Từ vựng · 不用背,看過就好</p>
+<p class="vi">Từ vựng · 不用背，看過就好</p>
 </div>
 <table>
 <tr>
@@ -114,123 +393,11 @@
 <td>Equilibrium</td>
 </tr>
 </table>
-<p style="color:var(--accent);font-weight:700">異化 dị hóa(拆)、同化 đồng hóa(合)。dị / đồng 剛好相反,好記。</p>
+<p style="color:var(--accent);font-weight:700">異化 dị hóa（拆）、同化 đồng hóa（合）。dị / đồng 剛好相反，好記。</p>
 <aside class="notes">
-指令:跟我唸。
-白板:先看詞,不用背。
-提問:放能反應怎麼說?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>ΔG:自發還是不自發</h2>
-<p class="vi">Tự phát hay không</p>
-</div>
-<img class="r-stretch" src="../assets/figures/w12_deltaG.jpg" alt="ΔG 與反應方向 / ΔG và chiều phản ứng">
-<p>放能 ΔG &lt; 0:球從山上滾下來。自發。   |    吸能 ΔG &gt; 0:球要滾上山。不自發。</p>
-<p class="vi">Tỏa năng ΔG &lt; 0: bóng lăn xuống núi. Tự phát. | Thu năng ΔG &gt; 0: bóng lăn lên núi. Không tự phát.</p>
-<p>ΔG = 0:平衡。球停在平地。</p>
-<p class="vi">ΔG = 0: cân bằng. Bóng nằm yên trên đất bằng.</p>
-<aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:放能自發,吸能不自發。
-提問:放能反應ΔG是正還是負?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>最重要的區別</h2>
-<p class="vi">Phân biệt quan trọng nhất</p>
-</div>
-<div class="wrong"><b>自發 ≠ 快。</b><span class="vi">Tự phát ≠ nhanh.</span></div>
-<div class="banner">
-<b>酵素只動後者。這就是第 6 週那句話的完整版。</b>
-<span class="vi">Enzyme chỉ đổi cái sau.</span>
-</div>
-<div class="cards c2">
-<div class="card s">
-<h4>ΔG 決定</h4>
-<p>「會不會」發生。</p>
-<p class="vi">ΔG: CÓ xảy ra không</p>
-</div>
-<div class="card ">
-<h4>活化能決定</h4>
-<p>「多快」。</p>
-<p class="vi">Năng lượng hoạt hóa: NHANH bao nhiêu</p>
-</div>
-</div>
-<aside class="notes">
-指令:請看關鍵句。
-白板:自發不等於快。
-提問:什麼決定反應快不快?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>ATP:能量貨幣</h2>
-<p class="vi">ATP: đồng tiền năng lượng</p>
-</div>
-<img class="r-stretch" src="../assets/figures/w12_atp_cycle.jpg?v=2" alt="ATP 循環 / Chu trình ATP">
-<p>ATP → ADP + Pi:放能。細胞用它做事。   |    ADP + Pi → ATP:吸能。從食物充電。</p>
-<p class="vi">ATP → ADP + Pi: tỏa năng. Tế bào dùng để làm việc. | ADP + Pi → ATP: thu năng. Nạp năng lượng từ thức ăn.</p>
-<aside class="notes">
-指令:請看圖。問:這是什麼?
-白板:ATP變ADP放能。
-提問:ATP水解放能還是吸能?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>迷思:「高能磷酸鍵」</h2>
-<p class="vi">Hiểu lầm: liên kết cao năng</p>
-</div>
-<div class="wrong"><b>錯:能量「裝在鍵裡面」。</b><span class="vi">Sai: năng lượng "chứa trong liên kết".</span></div>
-<div class="banner">
-<b>對:切開後,產物比較穩定。</b>
-<span class="vi">Đúng: sau khi cắt, sản phẩm ổn định hơn.</span>
-</div>
-<p>那個「穩定度的差」。就是放出來的能量。</p>
-<aside class="notes">
-指令:請看關鍵句。
-白板:切開後產物比較穩定。
-提問:能量裝在鍵裡面,對不對?
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>能量耦合</h2>
-<p class="vi">Sự ghép cặp năng lượng</p>
-</div>
-<table>
-<tr>
-<th>情況</th>
-<th>ΔG</th>
-<th>會發生嗎</th>
-</tr>
-<tr>
-<td>反應 A 單獨</td>
-<td>+3</td>
-<td>不會</td>
-</tr>
-<tr>
-<td>ATP 水解單獨</td>
-<td>−7</td>
-<td>會</td>
-</tr>
-<tr>
-<td>綁在一起</td>
-<td>−4</td>
-<td>會!</td>
-</tr>
-</table>
-<p>細胞怎麼做「不自發」的事?綁一個放能反應。</p>
-<p style="color:var(--accent);font-weight:700">放能的付錢,吸能的搭便車。整個生化都這樣運作。</p>
-<p class="vi">+3、−7、−4 是假設值 · Đây là số giả định, không phải số thật.</p>
-<aside class="notes">
-指令:請看關鍵句。
-白板:放能的付錢,吸能的搭便車。
-提問:細胞怎麼做不自發的事?
-下一張進實驗室:先請學生預測「兩個反應放在一起,就算耦合嗎?」
+指令：跟我唸。
+白板：先看詞，不用背。
+提問：放能反應怎麼說？
 </aside>
 </section>
 <section class="animation-slide learning-lab-slide" id="animation">
@@ -238,196 +405,18 @@
 <p class="learning-open"><a href="../assets/animations/w12/simulation.html" target="_blank" rel="noopener">另開實驗室 ↗</a> · <a href="#/learning-return">回本週課程 →</a></p>
 <aside class="notes">放在「能量耦合」之後：學生已學 ΔG 正負號與耦合。實驗室用另一組假設值（+20、−30、−10），和上一張的 +3、−7、−4 是不同例子，都不是真實數值。
 每幕一個觀看任務。先預測，再觀察、解釋與應用；答錯可重試。模型範圍見實驗室說明。</aside></section>
-<section id="learning-return">
+<section id="learning-return" data-seg="">
 <div class="hd">
-<h2>氧化還原:電子的搬運</h2>
-<p class="vi">Oxy hóa khử</p>
+<h2>做完的人：拿手機練習</h2>
+<p class="vi">Ai xong trước: lấy điện thoại luyện tập</p>
 </div>
-<div class="banner">
-<b>燒葡萄糖 = 把它氧化。電子交給 NADH。</b>
-<span class="vi">Đốt glucose = oxy hóa. Electron giao cho NADH.</span>
-</div>
-<div class="cards c2">
-<div class="card s">
-<h4>氧化 Oxy hóa</h4>
-<p>失去電子。</p>
-<p class="vi">Mất electron</p>
-</div>
-<div class="card a">
-<h4>還原 Khử</h4>
-<p>得到電子。</p>
-<p class="vi">Nhận electron</p>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">那些電子送去電子傳遞鏈。第 15 週講發電。</p>
+<div class="tools"><div><a href="lessons/w12.html" target="_blank" rel="noopener"><img src="../assets/figures/qr/w12_lesson.png" alt="第 12 週互動課程 QR code"></a><div><h4>🎮 互動課程</h4><p class="vi">Bài học tương tác</p><p>先寫名字，再做「對或錯」。</p><p class="vi">Ghi tên trước, rồi làm 「對或錯」</p></div></div></div>
+<p class="small"><a href="#/animation">互動實驗</a> · <a href="#/handwrite">手寫動畫</a>　<span class="vi">Chọn 1 mục là được.</span></p>
 <aside class="notes">
-指令:請看關鍵句。
-白板:氧化失去電子,還原得到電子。
-提問:氧化是得到還是失去電子?
+通關的人才拿手機；選一個做就好，不用全部做完。
+遊戲約 4 分鐘，分數會上傳（先填學號和姓名）。
+網路不好就跳過這頁，不影響上課。
 </aside>
-</section>
-<section>
-<div class="hd">
-<h2>異化 vs 同化</h2>
-<p class="vi">Dị hóa vs đồng hóa</p>
-</div>
-<table>
-<tr>
-<th></th>
-<th>異化 Dị hóa</th>
-<th>同化 Đồng hóa</th>
-</tr>
-<tr>
-<td>做什麼</td>
-<td>拆解大分子</td>
-<td>合成大分子</td>
-</tr>
-<tr>
-<td>能量</td>
-<td>放能(產 ATP)</td>
-<td>吸能(耗 ATP)</td>
-</tr>
-<tr>
-<td>例子</td>
-<td>糖解(第 13 週)</td>
-<td>做肝醣、做蛋白質</td>
-</tr>
-</table>
-<p style="color:var(--accent);font-weight:700">dị = 分開,đồng = 一起。越南語剛好相反,好記。</p>
-<aside class="notes">
-指令:跟我唸。
-白板:異化拆解,同化合成。
-提問:哪一個會產生ATP?
-</aside>
-</section>
-<section class="explainer-video-slide" id="explainer-video">
-<div class="hd">
-<h2>動畫複習：ΔG 與 ATP</h2>
-<p class="vi">Video ôn tập: ΔG và ATP · 中文／Tiếng Việt</p>
-</div>
-<p class="explainer-video-task">觀看任務：看到「考考你」，先自己回答，再聽答案。<span class="vi"> Khi thấy「考考你」: tự trả lời trước, rồi nghe đáp án.</span></p>
-<div class="explainer-video-frame">
-<video controls playsinline preload="none" poster="../assets/videos/w12-bioenergetics-explainer-poster.jpg" data-src="../assets/videos/w12-bioenergetics-explainer.mp4" title="生物能量學 ΔG 與 ATP｜中越雙語解說動畫"></video>
-</div>
-<p class="explainer-video-link"><a href="../assets/videos/w12-bioenergetics-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
-<aside class="notes">
-這是複習，不是預測：內容前面都教過。
-觀看中：片尾出現「考考你」時按暫停，兩題都讓學生先舉手表決（對／錯），再播答案。
-觀看後：請一位學生用一句話說出「ΔG 決定什麼？活化能決定什麼？」
-老師確認「ΔG 決定會不會、活化能決定多快」，以及耦合要真正連在一起（+3、−7、−4 為假設值）。
-本片 2 分 31 秒，中文旁白（AI 合成語音，ΔG 念 Delta G）＋中越雙語字幕，全部圖解為程式繪製。
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>練習:判斷</h2>
-<p class="vi">Bài tập: Xác định</p>
-</div>
-<p style="color:var(--accent);font-weight:700">自發嗎? Tự phát không?</p>
-<div class="cards c3">
-<div class="card ">
-<h4>ΔG = −20 kJ/mol</h4>
-<p>________</p>
-</div>
-<div class="card ">
-<h4>ΔG = +15 kJ/mol</h4>
-<p>________</p>
-</div>
-<div class="card ">
-<h4>ΔG = 0</h4>
-<p>________</p>
-</div>
-</div>
-<p>寫:自發 / 不自發 / 平衡</p>
-<p class="vi">Viết: tự phát / không tự phát / cân bằng</p>
-<aside class="notes">
-指令:請作答/兩人一組。
-白板:看ΔG,判斷自發不自發。
-提問:ΔG等於負20,自發嗎?
-答案:−20 自發;+15 不自發;0 平衡。
-</aside>
-</section>
-<section>
-<div class="hd">
-<h2>練習:對或錯</h2>
-<p class="vi">Bài tập: Đúng hay sai</p>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>吸能反應的 ΔG 小於零。</p>
-<p class="vi">Phản ứng thu năng có ΔG nhỏ hơn 0.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>ADP + Pi → ATP 需要能量。</p>
-<p class="vi">ADP + Pi → ATP cần năng lượng.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>還原是得到電子。</p>
-<p class="vi">Khử là nhận electron.</p>
-</div>
-</div>
-<div class="cards ">
-<div class="card ">
-<h4>O / X</h4>
-<p>同化作用拆解大分子。</p>
-<p class="vi">Đồng hóa phân giải phân tử lớn.</p>
-</div>
-</div>
-<p style="color:var(--accent);font-weight:700">想一想:反應 A 是 +9,ATP 水解是 −7。綁在一起,會發生嗎?</p>
-<p class="vi">Phản ứng A: +9, ATP thủy phân: −7. Ghép lại, có xảy ra không?</p>
-<aside class="notes">
-指令:請作答/兩人一組。
-白板:對或錯,請選一個。
-提問:還原是得到電子,對不對?
-答案:X(吸能 ΔG 大於零)、O、O、X(同化是合成;拆解是異化)。
-想一想:+9 加 −7 等於 +2,還是大於零,不會發生。耦合也要看總和。
-這四題和互動課程「對或錯」不同題,互動課程的分數才有診斷力。
-</aside>
-</section>
-<section id="lesson">
-<div class="hd">
-<h2>現在:打開互動課程</h2>
-<p class="vi">Bây giờ: mở bài học tương tác</p>
-</div>
-<div style="display:grid;grid-template-columns:300px 1fr;gap:1.2em;align-items:center">
-<img src="../assets/figures/w12_lesson_qr.png" alt="互動課程 QR code" style="width:300px;margin:0">
-<div>
-<p><b>1.</b> 掃 QR code,先寫名字。</p>
-<p class="vi">Quét mã QR, ghi tên trước.</p>
-<p><b>2.</b> 做「對或錯」和「情境題」。</p>
-<p class="vi">Làm「對或錯」(Đúng hay sai) và「情境題」(Tình huống).</p>
-<p><b>3.</b> 有時間,再做其他遊戲。</p>
-<p class="vi">Còn thời gian thì làm các trò chơi khác.</p>
-<p style="font-size:.7em"><a href="lessons/w12.html" target="_blank" rel="noopener">開啟互動課程 ↗ · Mở bài học</a></p>
-</div>
-</div>
-<aside class="notes">
-指令:請拿出手機,掃 QR code。
-必做:對或錯、情境題(分數會上傳)。選做:其他三個遊戲、手寫動畫。
-提醒學生先點「登記姓名」,每週用同一個名字。
-</aside>
-</section>
-<section data-background-color="#163C49">
-  <div class="title-slide">
-    <p style="color:#9AAEB5;font-size:.68em;margin:0">下週 · Tuần sau</p>
-    <h1 style="font-size:1.6em">糖解作用</h1>
-    <p class="vi" style="font-size:.75em">Đường phân (Glycolysis)</p>
-    <div style="margin-top:.8em;font-size:.72em;line-height:1.55">
-      <p style="color:#fff;margin:0">▶ 下週開場:一起看第 13 週的詞(15 個)</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Đầu giờ tuần sau: cùng xem 15 từ của tuần 13</p>
-      <p style="color:#fff;margin:0">▶ 小測:下週前 10 分鐘,考今天的詞</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Kiểm tra 10 phút đầu giờ: từ vựng hôm nay</p>
-      <p style="color:#fff;margin:0">▶ 提示:今天學耦合、氧化還原、ATP。下週全部一起用</p>
-      <p style="color:#9AAEB5;margin:0 0 .4em 1.2em">Gợi ý: tuần sau dùng hết</p>
-    </div>
-  </div>
 </section>
 <!-- handwrite:slide:start --><section id="handwrite"><div class="hd"><h2>手寫動畫：生物能量學</h2><p class="vi">Bài giảng viết tay</p></div><p style="font-size:.85em">先選一章；遇到題目想好後，再按「繼續」。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><a class="handwrite-chapter" href="../handwrite/w12-01-dg/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">1．ΔG：方向、平衡與速度</a><a class="handwrite-chapter" href="../handwrite/w12-02-atp/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">2．ATP 水解：完整反應的能量差</a><a class="handwrite-chapter" href="../handwrite/w12-03-coupling/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">3．能量耦合：相加以前先看連動</a><a class="handwrite-chapter" href="../handwrite/w12-04-redox/player.html" target="_blank" rel="noopener" style="font-size:1em;line-height:1.5;padding:16px;border:2px solid #2e7d8a;border-radius:10px">4．氧化還原與代謝分工</a></div><p style="font-size:1em"><a href="../handwrite/w12.html" target="_blank" rel="noopener">本週動畫目錄 ↗</a> · <a href="#/animation">互動實驗</a></p></section><!-- handwrite:slide:end -->
 <section id="lab12" data-background-color="#163C49" style="color:white;text-align:center">
@@ -442,6 +431,7 @@
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+<script src="../assets/class-deck.js?v=1"></script>
 <script>
 Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, height:720, margin:0, center:false, scrollActivationWidth:null,
   transition:'slide', plugins:[RevealNotes] });
