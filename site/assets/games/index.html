@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>課堂教學遊戲 · Trò chơi trên lớp</title>
+<style>
+:root{--bg:#0d232c;--panel:#13323e;--line:#27586b;--ink:#f2f8fa;--muted:#9bc0cc;--accent:#e56b3c;--gold:#f5c542}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+h1{margin:6px 0 0;font-size:26px}
+.vn{font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color:var(--muted);font-weight:500}
+.sub{display:block;font-size:14px;margin-bottom:14px}
+.note{background:var(--panel);border-left:5px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+a.card{display:block;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;transition:.15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card b{font-size:13px;color:var(--gold)}
+a.card h2{margin:2px 0 0;font-size:20px}
+a.card .vn{display:block;font-size:13px}
+a.card p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.todo{opacity:.45;pointer-events:none}
+.back{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 回課程首頁 Về trang chính</a>
+  <h1>課堂教學遊戲</h1>
+  <span class="vn sub">Trò chơi trên lớp · 每款約 4 分鐘 · Mỗi trò khoảng 4 phút</span>
+  <div class="note">手機直立玩最好。先按 👤 登記姓名，成績會記錄給老師。<br>
+    <span class="vn">Chơi dọc trên điện thoại. Bấm 👤 nhập tên để giáo viên ghi điểm.</span></div>
+  <h3 style="margin:18px 0 8px">第 1–8 週 · Tuần 1–8</h3>
+  <div class="grid">
+    <a class="card" href="w01/index.html"><b>第 1 週 · Tuần 1</b><h2>分子分類機</h2><span class="vn">Máy phân loại phân tử</span><p>細胞構造、四大類分子、看連接</p></a>
+    <a class="card" href="w02/index.html"><b>第 2 週 · Tuần 2</b><h2>pH 守門員</h2><span class="vn">Người gác pH</span><p>溶不溶、pH 差 1 = 10 倍、緩衝溶液</p></a>
+    <a class="card" href="w03/index.html"><b>第 3 週 · Tuần 3</b><h2>胺基酸組裝</h2><span class="vn">Lắp ráp axit amin</span><p>四個部分、側鏈四類、胜肽鍵</p></a>
+    <a class="card" href="w04/index.html"><b>第 4 週 · Tuần 4</b><h2>摺疊工廠</h2><span class="vn">Nhà máy gấp protein</span><p>四個層級、α 螺旋 vs β 摺板、變性</p></a>
+    <a class="card" href="w05/index.html"><b>第 5 週 · Tuần 5</b><h2>氧氣快遞</h2><span class="vn">Chuyển phát oxy</span><p>S 型曲線、肌紅素 vs 血紅素、波耳效應</p></a>
+    <a class="card" href="w06/index.html"><b>第 6 週 · Tuần 6</b><h2>爬山捷徑</h2><span class="vn">Đường tắt qua núi</span><p>活化能、誘導契合、維生素與酶原</p></a>
+    <a class="card" href="w07/index.html"><b>第 7 週 · Tuần 7</b><h2>抑制劑對決</h2><span class="vn">Đối đầu chất ức chế</span><p>Vmax 與 Km、兩種抑制、回饋抑制</p></a>
+    <a class="card" href="w08/index.html"><b>第 8 週 · Tuần 8</b><h2>醣類分揀</h2><span class="vn">Phân loại đường</span><p>糖 vs 醣、α 和 β、澱粉 vs 肝醣</p></a>
+  </div>
+  <h3 style="margin:18px 0 8px">第 13–17 週 · Tuần 13–17</h3>
+  <div class="grid" id="grid">
+    <a class="card" href="w13/index.html"><b>第 13 週 · Tuần 13</b><h2>糖解生產線</h2><span class="vn">Dây chuyền đường phân</span><p>花 ATP、賺 ATP、PFK-1 閥門、丙酮酸去哪裡</p></a>
+    <a class="card" href="w14/index.html"><b>第 14 週 · Tuần 14</b><h2>循環轉盤</h2><span class="vn">Vòng quay chu trình</span><p>碳數轉盤、一圈產物、回補反應</p></a>
+    <a class="card" href="w15/index.html"><b>第 15 週 · Tuần 15</b><h2>質子水壩</h2><span class="vn">Đập proton</span><p>電子接力、化學滲透、毒物警報</p></a>
+    <a class="card" href="w16/index.html"><b>第 16 週 · Tuần 16</b><h2>燃料切割廠</h2><span class="vn">Xưởng cắt nhiên liệu</span><p>β-氧化 7 圈、氨變尿素、三種燃料一條線</p></a>
+    <a class="card" href="w17/index.html"><b>第 17 週 · Tuần 17</b><h2>身體調度中心</h2><span class="vn">Trung tâm điều phối cơ thể</span><p>器官分工、胰島素 vs 升糖素、餵飽腦</p></a>
+  </div>
+  <p class="vn" style="font-size:12px;margin-top:20px">Phaser 3 · 程式繪製美術（可替換為 OhMyGame 產出的圖） · W14 舊版原型：<a style="color:var(--muted)" href="w14/tca-dispatcher.html">粒線體調度員</a></p>
+</div>
+</body>
+</html>

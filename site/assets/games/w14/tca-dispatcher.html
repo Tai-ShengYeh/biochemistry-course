@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>W14 教學遊戲原型 · 粒線體調度員 | Điều phối ty thể</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Be+Vietnam+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d232c;
+  --panel:#13323e;
+  --panel-hi:#1a4252;
+  --line:#27586b;
+  --ink:#f2f8fa;
+  --muted:#9bc0cc;
+  --teal:#34b3c2;
+  --accent:#e56b3c;
+  --cyc:#49c96f;
+  --nadh:#b886f7;
+  --fadh:#f4a236;
+  --gtp:#38bdf8;
+  --co2:#f25c54;
+  --nad:#f5c542;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Be Vietnam Pro",system-ui,sans-serif;overflow-x:hidden}
+.vn{font-family:"Be Vietnam Pro","Noto Sans TC",sans-serif;color:var(--muted);font-weight:500}
+
+.app{
+  max-width:1120px;
+  margin:0 auto;
+  padding:12px 14px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:100%;
+}
+
+/* Header */
+.topbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 14px;
+}
+.brand h1{margin:0;font-size:clamp(18px,2.6vw,24px);line-height:1.15;letter-spacing:.3px}
+.brand .vn{font-size:12.5px;display:block;margin-top:2px}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:13.5px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.pill.score{color:var(--nad)}
+.icon-btn{
+  background:var(--panel-hi);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:6px 11px;
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  min-height:36px;
+}
+.icon-btn:hover{border-color:var(--teal)}
+
+/* Stage tabs */
+.stages{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.stage-btn{
+  background:var(--panel);
+  color:var(--ink);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:8px 10px;
+  text-align:left;
+  cursor:pointer;
+  font:inherit;
+  transition:border-color .15s,transform .1s,background .15s;
+}
+.stage-btn:hover{border-color:var(--teal)}
+.stage-btn.active{background:var(--panel-hi);border-color:var(--teal);box-shadow:0 0 0 2px rgba(52,179,194,.22)}
+.stage-btn.cleared{border-color:var(--cyc)}
+.stage-btn b{display:block;font-size:14.5px}
+.stage-btn .vn{font-size:11.5px;display:block;margin-top:2px}
+.stage-btn .badge{float:right;font-size:12px;color:var(--cyc)}
+
+/* Main layout */
+.main{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(270px,.85fr);
+  gap:12px;
+  align-items:stretch;
+  flex:1;
+}
+
+/* Canvas card */
+.stage-wrap{
+  position:relative;
+  background:radial-gradient(circle at 50% 45%,#163c49 0%,#0b1e26 78%);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  min-height:400px;
+  display:flex;
+  flex-direction:column;
+}
+#gameCanvas{
+  width:100%;
+  height:100%;
+  min-height:400px;
+  display:block;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+/* Floating alert banner inside canvas */
+.alert-bar{
+  position:absolute;
+  top:10px;
+  left:10px;
+  right:10px;
+  pointer-events:none;
+  display:flex;
+  justify-content:center;
+  z-index:3;
+}
+.alert-pill{
+  background:rgba(13,35,44,.92);
+  border:2px solid var(--teal);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  text-align:center;
+  max-width:94%;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  transition:transform .2s,border-color .2s;
+}
+.alert-pill.warn{border-color:var(--co2);background:rgba(68,17,17,.94);animation:pulseWarn 1s infinite}
+.alert-pill.ok{border-color:var(--cyc);background:rgba(15,54,32,.94)}
+.alert-pill .vn{display:block;font-size:12px;color:#d6eef5;margin-top:2px}
+@keyframes pulseWarn{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+
+/* Overlay modal inside canvas */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(8,22,28,.86);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:5;
+}
+.overlay.hidden{display:none}
+.modal{
+  background:var(--panel);
+  border:2px solid var(--teal);
+  border-radius:16px;
+  padding:20px 22px;
+  max-width:460px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+.modal h2{margin:0 0 6px;font-size:22px}
+.modal p{margin:6px 0;font-size:14.5px;line-height:1.5}
+.modal .vn{font-size:12.5px}
+.modal .stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  margin:14px 0;
+}
+.modal .stat{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 4px;
+}
+.modal .stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.modal .stat span{font-size:11.5px;color:var(--muted)}
+.cta-row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.cta{
+  background:var(--teal);
+  color:#072028;
+  border:none;
+  border-radius:12px;
+  padding:11px 18px;
+  font:inherit;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+  min-height:44px;
+}
+.cta.secondary{background:var(--panel-hi);color:var(--ink);border:1px solid var(--line)}
+
+/* Right HUD */
+.hud{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 14px;
+}
+.card h3{margin:0 0 8px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center}
+.card h3 .vn{font-size:11.5px}
+
+/* Resource meters */
+.meter{margin-bottom:10px}
+.meter:last-child{margin-bottom:0}
+.meter-head{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:4px}
+.meter-head .vn{font-size:11.5px;font-weight:500}
+.bar{height:14px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;transition:width .25s ease;border-radius:999px}
+.bar.low i{animation:blinkBar .6s infinite}
+@keyframes blinkBar{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* Ledger grid */
+.ledger-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:7px;
+}
+.lbox{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:7px 9px;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+}
+.lbox span{font-size:12.5px;color:var(--muted);font-weight:700}
+.lbox b{font-size:20px;font-variant-numeric:tabular-nums}
+.lbox.nadh b{color:var(--nadh)}
+.lbox.fadh b{color:var(--fadh)}
+.lbox.gtp b{color:var(--gtp)}
+.lbox.co2 b{color:var(--co2)}
+.entry-note{
+  margin-top:8px;
+  font-size:12px;
+  color:var(--muted);
+  background:rgba(13,35,44,.65);
+  border-radius:8px;
+  padding:6px 8px;
+  line-height:1.4;
+}
+
+/* Action buttons */
+.actions{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.act-btn{
+  position:relative;
+  background:var(--panel);
+  color:var(--ink);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:11px 12px;
+  text-align:left;
+  cursor:pointer;
+  font:inherit;
+  min-height:76px;
+  transition:transform .08s,border-color .15s,background .15s;
+}
+.act-btn:active{transform:scale(.97)}
+.act-btn .k{
+  position:absolute;
+  right:10px;
+  top:8px;
+  font-size:11px;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1px 6px;
+}
+.act-btn b{display:block;font-size:15.5px;padding-right:26px}
+.act-btn .sub{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.act-btn.feed{border-color:var(--teal);background:linear-gradient(180deg,#184656,#12323e)}
+.act-btn.refill{border-color:var(--cyc);background:linear-gradient(180deg,#174736,#123229)}
+.act-btn.o2{border-color:var(--nad);background:linear-gradient(180deg,#4a3b14,#2d250f)}
+.act-btn.highlight{box-shadow:0 0 0 3px rgba(242,92,84,.55);animation:pulseWarn .9s infinite}
+
+/* Misconception feedback log */
+.tip-box{
+  background:var(--panel);
+  border-left:5px solid var(--teal);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:13.5px;
+  line-height:1.45;
+  min-height:66px;
+}
+.tip-box.err{border-left-color:var(--co2);background:#2c181a}
+.tip-box.good{border-left-color:var(--cyc);background:#132e23}
+.tip-box .vn{display:block;font-size:12px;margin-top:3px}
+
+/* Responsive */
+@media(max-width:860px){
+  .main{grid-template-columns:1fr}
+  .stage-wrap,#gameCanvas{min-height:330px}
+  .actions{grid-template-columns:1fr}
+  .act-btn{min-height:60px}
+}
+@media(max-width:560px){
+  .stages{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>第 14 週教學遊戲原型 · 粒線體調度員</h1>
+      <span class="vn">Trò chơi tuần 14 · Điều phối ty thể (Chu trình acid citric)</span>
+    </div>
+    <div class="top-right">
+      <span class="pill" id="turnPill">圈數：0 / 1</span>
+      <span class="pill score" id="scorePill">分數：0</span>
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true">🔊 音效開</button>
+      <button class="icon-btn" id="resetBtn" type="button">↺ 重來</button>
+    </div>
+  </header>
+
+  <div class="stages" id="stageTabs" role="tablist">
+    <button class="stage-btn active" data-stage="0" type="button">
+      <span class="badge" id="badge0"></span>
+      <b>關卡 1：轉完 1 圈</b>
+      <span class="vn">Màn 1: Hoàn thành 1 vòng (3 NADH, 1 FADH₂, 1 GTP, 2 CO₂)</span>
+    </button>
+    <button class="stage-btn" data-stage="1" type="button">
+      <span class="badge" id="badge1"></span>
+      <b>關卡 2：1 個葡萄糖＋缺氧警報</b>
+      <span class="vn">Màn 2: 1 Glucose (2 vòng) + Báo động thiếu O₂</span>
+    </button>
+    <button class="stage-btn" data-stage="2" type="button">
+      <span class="badge" id="badge2"></span>
+      <b>關卡 3：肝細胞抽用＋回補</b>
+      <span class="vn">Màn 3: Tế bào gan rút chất trung gian + Phản ứng bổ sung</span>
+    </button>
+  </div>
+
+  <div class="main">
+    <div class="stage-wrap">
+      <div class="alert-bar">
+        <div class="alert-pill" id="alertPill">
+          按下方【送入乙醯CoA】啟動檸檬酸循環！
+          <span class="vn">Bấm "Nạp Acetyl-CoA" bên dưới để khởi động chu trình!</span>
+        </div>
+      </div>
+      <canvas id="gameCanvas" aria-label="檸檬酸循環互動遊戲畫布"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="modal" id="modalBox">
+          <h2 id="mTitle">粒線體調度員</h2>
+          <p id="mBody">把丙酮酸送進入口，讓檸檬酸循環順暢轉動！點選畫面上飛出的產物泡泡可拿額外連擊分。</p>
+          <p class="vn" id="mVn">Đưa pyruvate vào cổng, giữ chu trình acid citric chạy đều! Chạm vào bong bóng sản phẩm để nhận điểm thưởng.</p>
+          <div class="stats hidden" id="mStats">
+            <div class="stat"><b id="sNadh" style="color:var(--nadh)">0</b><span>循環 NADH</span></div>
+            <div class="stat"><b id="sFadh" style="color:var(--fadh)">0</b><span>FADH₂</span></div>
+            <div class="stat"><b id="sGtp" style="color:var(--gtp)">0</b><span>GTP</span></div>
+            <div class="stat"><b id="sCo2" style="color:var(--co2)">0</b><span>循環 CO₂</span></div>
+          </div>
+          <div class="cta-row" id="mActions">
+            <button class="cta" id="startBtn" type="button">開始挑戰 · Bắt đầu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hud">
+      <section class="card">
+        <h3>粒線體庫存 <span class="vn">Dự trữ ty thể</span></h3>
+        <div class="meter">
+          <div class="meter-head">
+            <span>NAD⁺（需要 O₂ 再生） <span class="vn">cần O₂ tái tạo</span></span>
+            <span id="nadText">6 / 6</span>
+          </div>
+          <div class="bar" id="nadBarWrap"><i id="nadBar" style="width:100%;background:var(--nad)"></i></div>
+        </div>
+        <div class="meter">
+          <div class="meter-head">
+            <span>草醯乙酸 OAA (4C) <span class="vn">Oxaloacetate</span></span>
+            <span id="oaaText">2 / 4</span>
+          </div>
+          <div class="bar" id="oaaBarWrap"><i id="oaaBar" style="width:50%;background:var(--cyc)"></i></div>
+        </div>
+        <div class="meter">
+          <div class="meter-head">
+            <span>氧氣供應 O₂ <span class="vn">Cung cấp oxy</span></span>
+            <span id="o2Text">正常 Bình thường</span>
+          </div>
+          <div class="bar" id="o2BarWrap"><i id="o2Bar" style="width:100%;background:var(--teal)"></i></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>循環產物帳本 <span class="vn">Sổ sách chu trình</span></h3>
+        <div class="ledger-grid">
+          <div class="lbox nadh"><span>NADH</span><b id="cNadh">0</b></div>
+          <div class="lbox fadh"><span>FADH₂</span><b id="cFadh">0</b></div>
+          <div class="lbox gtp"><span>GTP</span><b id="cGtp">0</b></div>
+          <div class="lbox co2"><span>CO₂</span><b id="cCo2">0</b></div>
+        </div>
+        <div class="entry-note" id="entryNote">
+          入口另計（丙酮酸 → 乙醯CoA）：<b id="eNadh">0</b> NADH、<b id="eCo2">0</b> CO₂<br>
+          <span class="vn">Cổng vào (tính riêng): Pyruvate → Acetyl-CoA</span>
+        </div>
+      </section>
+
+      <section class="tip-box" id="tipBox" role="status">
+        <b>任務提示：</b>點【送入乙醯CoA】，觀察 2C＋4C → 6C → 5C → 4C，最後草醯乙酸會再生！
+        <span class="vn">Bấm Nạp Acetyl-CoA để xem 2C + 4C → 6C → 5C → 4C và tái tạo OAA!</span>
+      </section>
+    </aside>
+  </div>
+
+  <div class="actions">
+    <button class="act-btn feed" id="btnFeed" type="button">
+      <span class="k">鍵 1</span>
+      <b>① 送入乙醯CoA (2C)</b>
+      <span class="sub">丙酮酸 3C → 入口放 1 CO₂＋1 NADH → 進循環<br><span class="vn">Nạp Acetyl-CoA (2C) vào chu trình</span></span>
+    </button>
+    <button class="act-btn refill" id="btnRefill" type="button">
+      <span class="k">鍵 2</span>
+      <b>② 回補反應：丙酮酸 → OAA</b>
+      <span class="sub">補回 +1 草醯乙酸 (4C)（肝細胞抽用時必按）<br><span class="vn">Phản ứng bổ sung: Pyruvate → OAA (4C)</span></span>
+    </button>
+    <button class="act-btn o2" id="btnO2" type="button">
+      <span class="k">鍵 3</span>
+      <b>③ 通氣供氧 O₂（再生 NAD⁺）</b>
+      <span class="sub">電子傳遞鏈把 NADH 變回 NAD⁺<br><span class="vn">Bơm O₂ giúp tái tạo NAD⁺</span></span>
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ===== Web Audio Synth (Zero external assets) =====
+  let soundOn = true;
+  let audioCtx = null;
+  function beep(freq, dur = 0.09, type = 'sine', vol = 0.08) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+  const sfx = {
+    feed: () => { beep(440, 0.08, 'triangle'); setTimeout(() => beep(587, 0.1, 'triangle'), 65); },
+    pop: () => beep(740, 0.07, 'sine', 0.07),
+    collect: () => { beep(880, 0.06, 'sine', 0.08); setTimeout(() => beep(1174, 0.09, 'sine', 0.07), 50); },
+    refill: () => { beep(392, 0.08, 'triangle'); setTimeout(() => beep(523, 0.12, 'triangle'), 70); },
+    o2: () => { beep(523, 0.07, 'sine'); setTimeout(() => beep(659, 0.09, 'sine'), 60); },
+    err: () => { beep(190, 0.14, 'sawtooth', 0.06); setTimeout(() => beep(155, 0.16, 'sawtooth', 0.05), 110); },
+    alarm: () => { beep(520, 0.1, 'square', 0.04); setTimeout(() => beep(410, 0.12, 'square', 0.04), 120); },
+    win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.14, 'triangle', 0.09), i * 90))
+  };
+
+  // ===== Stage Definitions =====
+  const STAGES = [
+    {
+      id: 0,
+      targetTurns: 1,
+      startNad: 6, maxNad: 6,
+      startOaa: 2, maxOaa: 4,
+      hypoxiaAt: null,
+      drainAt: null,
+      title: '關卡 1：轉完 1 圈檸檬酸循環',
+      desc: '送入 1 個乙醯CoA（2C），看它接上草醯乙酸（4C）變 6C，再一路變成 5C → 4C，記錄一圈產物！點飛出來的泡泡可加分。',
+      vn: 'Màn 1: Nạp 1 Acetyl-CoA (2C), quan sát 6C → 5C → 4C và ghi sổ sản phẩm 1 vòng!',
+      winMsg: '漂亮！一圈剛剛好做出 3 NADH＋1 FADH₂＋1 GTP＋2 CO₂，草醯乙酸也再生回來了。',
+      winVn: 'Tuyệt vời! 1 vòng tạo đúng 3 NADH + 1 FADH₂ + 1 GTP + 2 CO₂ và tái tạo OAA.'
+    },
+    {
+      id: 1,
+      targetTurns: 2,
+      startNad: 4, maxNad: 8,
+      startOaa: 2, maxOaa: 4,
+      hypoxiaAt: 0.45, // triggers during first turn
+      drainAt: null,
+      title: '關卡 2：1 個葡萄糖（轉 2 圈）＋缺氧警報',
+      desc: '1 個葡萄糖會變成 2 個丙酮酸，所以循環要轉 2 圈！中途會發生「心肌缺氧」，記得按【通氣供氧】幫 NAD⁺ 再生。',
+      vn: 'Màn 2: 1 Glucose = 2 vòng! Giữa chừng sẽ thiếu O₂, nhớ bấm Bơm O₂ để tái tạo NAD⁺.',
+      winMsg: '過關！1 個葡萄糖轉 2 圈：循環共 6 NADH、2 FADH₂、2 GTP、4 CO₂（加上入口 2 CO₂＝全部 6 個碳！）。',
+      winVn: 'Hoàn thành! 1 glucose quay 2 vòng: 6 NADH, 2 FADH₂, 2 GTP, 4 CO₂ (+ 2 CO₂ ở cổng = 6C!).'
+    },
+    {
+      id: 2,
+      targetTurns: 3,
+      startNad: 8, maxNad: 8,
+      startOaa: 1, maxOaa: 4,
+      hypoxiaAt: 1.5,
+      drainAt: 0.65, // drains OAA during stage
+      title: '關卡 3：肝細胞大挑戰（抽用中間物＋回補）',
+      desc: '肝細胞會把中間物抽走去做胺基酸！草醯乙酸見底時，多給乙醯CoA 沒用，要按【回補反應：丙酮酸 → OAA】救場！',
+      vn: 'Màn 3: Tế bào gan rút chất trung gian tạo axit amin! Khi hết OAA, hãy bấm Phản ứng bổ sung!',
+      winMsg: '你是合格的粒線體調度員！記住：拿走中間物 → 用回補補 OAA；缺氧 → 補 O₂ 讓 NAD⁺ 回來。',
+      winVn: 'Xuất sắc! Rút chất trung gian → dùng phản ứng bổ sung; thiếu O₂ → cần O₂ tái tạo NAD⁺.'
+    }
+  ];
+
+  // Ring stations (angle in radians; -PI/2 is 12 o'clock)
+  const STATIONS = [
+    { t: 0.00, name: '檸檬酸', en: 'Citrate', c: '6C', color: '#49c96f', prod: [] },
+    { t: 0.22, name: '異檸檬酸去氫', en: 'Isocitrate', c: '6C→5C', color: '#b886f7', prod: ['CO2', 'NADH'] },
+    { t: 0.42, name: 'α-酮戊二酸', en: 'α-KG', c: '5C→4C', color: '#b886f7', prod: ['CO2', 'NADH'] },
+    { t: 0.58, name: '琥珀醯CoA', en: 'Succinyl-CoA', c: '4C', color: '#38bdf8', prod: ['GTP'] },
+    { t: 0.74, name: '琥珀酸', en: 'Succinate', c: '4C', color: '#f4a236', prod: ['FADH2'] },
+    { t: 0.90, name: '蘋果酸→OAA', en: 'Malate→OAA', c: '4C', color: '#49c96f', prod: ['NADH'] }
+  ];
+
+  const PROD_META = {
+    NADH:  { label: 'NADH',  color: '#b886f7', text: '#160924' },
+    FADH2: { label: 'FADH₂', color: '#f4a236', text: '#241403' },
+    GTP:   { label: 'GTP',   color: '#38bdf8', text: '#051f2b' },
+    CO2:   { label: 'CO₂',   color: '#f25c54', text: '#2b0706' }
+  };
+
+  // ===== DOM Refs =====
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const turnPill = document.getElementById('turnPill');
+  const scorePill = document.getElementById('scorePill');
+  const soundBtn = document.getElementById('soundBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const alertPill = document.getElementById('alertPill');
+  const overlay = document.getElementById('overlay');
+  const mTitle = document.getElementById('mTitle');
+  const mBody = document.getElementById('mBody');
+  const mVn = document.getElementById('mVn');
+  const mStats = document.getElementById('mStats');
+  const mActions = document.getElementById('mActions');
+  const tipBox = document.getElementById('tipBox');
+
+  const nadText = document.getElementById('nadText');
+  const nadBar = document.getElementById('nadBar');
+  const nadBarWrap = document.getElementById('nadBarWrap');
+  const oaaText = document.getElementById('oaaText');
+  const oaaBar = document.getElementById('oaaBar');
+  const oaaBarWrap = document.getElementById('oaaBarWrap');
+  const o2Text = document.getElementById('o2Text');
+  const o2Bar = document.getElementById('o2Bar');
+  const o2BarWrap = document.getElementById('o2BarWrap');
+
+  const cNadh = document.getElementById('cNadh');
+  const cFadh = document.getElementById('cFadh');
+  const cGtp = document.getElementById('cGtp');
+  const cCo2 = document.getElementById('cCo2');
+  const eNadh = document.getElementById('eNadh');
+  const eCo2 = document.getElementById('eCo2');
+
+  const btnFeed = document.getElementById('btnFeed');
+  const btnRefill = document.getElementById('btnRefill');
+  const btnO2 = document.getElementById('btnO2');
+  const stageBtns = [...document.querySelectorAll('.stage-btn')];
+
+  // ===== Game State =====
+  let stageIdx = 0;
+  let cleared = [false, false, false];
+  let state = null;
+  let animId = null;
+  let lastTs = 0;
+
+  function makeState(idx) {
+    const s = STAGES[idx];
+    return {
+      stage: s,
+      playing: false,
+      won: false,
+      turns: 0,
+      score: 0,
+      combo: 0,
+      nad: s.startNad,
+      maxNad: s.maxNad,
+      oaa: s.startOaa,
+      maxOaa: s.maxOaa,
+      o2Level: 100, // 0..100
+      hypoxiaActive: false,
+      hypoxiaTriggered: false,
+      drainTriggered: false,
+      ledger: { NADH: 0, FADH2: 0, GTP: 0, CO2: 0 },
+      entry: { NADH: 0, CO2: 0 },
+      packets: [],   // orbiting carbon packets { t, carbon, visited: Set, stalled: false }
+      bubbles: [],   // floating collectible orbs { x, y, vx, vy, type, r, life, maxLife, source }
+      floats: [],    // floating text "+10!"
+      entryPulse: 0,
+      refillPulse: 0,
+      o2Pulse: 0,
+      drainPulse: 0,
+      totalProgress: 0
+    };
+  }
+
+  function setTip(zh, vn, kind = '') {
+    tipBox.className = 'tip-box' + (kind ? ' ' + kind : '');
+    tipBox.innerHTML = zh + (vn ? `<span class="vn">${vn}</span>` : '');
+  }
+
+  function setAlert(zh, vn, kind = '') {
+    alertPill.className = 'alert-pill' + (kind ? ' ' + kind : '');
+    alertPill.innerHTML = zh + (vn ? `<span class="vn">${vn}</span>` : '');
+  }
+
+  function updateHUD() {
+    const s = state;
+    turnPill.textContent = `圈數：${s.turns} / ${s.stage.targetTurns}`;
+    scorePill.textContent = `分數：${s.score}`;
+
+    nadText.textContent = `${s.nad} / ${s.maxNad}`;
+    nadBar.style.width = `${Math.max(0, (s.nad / s.maxNad) * 100)}%`;
+    nadBarWrap.classList.toggle('low', s.nad <= 1);
+
+    oaaText.textContent = `${s.oaa} / ${s.maxOaa}`;
+    oaaBar.style.width = `${Math.max(0, (s.oaa / s.maxOaa) * 100)}%`;
+    oaaBarWrap.classList.toggle('low', s.oaa === 0 && s.packets.length === 0);
+
+    o2Bar.style.width = `${s.o2Level}%`;
+    o2Bar.style.background = s.o2Level < 35 ? 'var(--co2)' : 'var(--teal)';
+    o2BarWrap.classList.toggle('low', s.o2Level < 35);
+    o2Text.textContent = s.hypoxiaActive ? '缺氧警報！Thiếu O₂' : '正常 Bình thường';
+
+    cNadh.textContent = s.ledger.NADH;
+    cFadh.textContent = s.ledger.FADH2;
+    cGtp.textContent = s.ledger.GTP;
+    cCo2.textContent = s.ledger.CO2;
+    eNadh.textContent = s.entry.NADH;
+    eCo2.textContent = s.entry.CO2;
+
+    // Button visual cues
+    const needO2 = s.hypoxiaActive || s.nad === 0;
+    const needRefill = s.oaa === 0 && s.packets.length === 0 && !s.won;
+    btnO2.classList.toggle('highlight', needO2);
+    btnRefill.classList.toggle('highlight', needRefill);
+  }
+
+  function showIntro(idx) {
+    stageIdx = idx;
+    state = makeState(idx);
+    stageBtns.forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+      b.classList.toggle('cleared', cleared[i]);
+      document.getElementById('badge' + i).textContent = cleared[i] ? '✓ 已過關' : '';
+    });
+    mTitle.textContent = state.stage.title;
+    mBody.textContent = state.stage.desc;
+    mVn.textContent = state.stage.vn;
+    mStats.classList.add('hidden');
+    mActions.innerHTML = `<button class="cta" id="startBtn" type="button">開始這關 · Bắt đầu</button>`;
+    document.getElementById('startBtn').onclick = () => {
+      overlay.classList.add('hidden');
+      state.playing = true;
+      sfx.feed();
+      setAlert('按下方【① 送入乙醯CoA】啟動循環！', 'Bấm ① Nạp Acetyl-CoA để bắt đầu!');
+      setTip('<b>開始調度：</b>送入乙醯CoA (2C)，它會和草醯乙酸 (4C) 合成檸檬酸 (6C)。', 'Nạp Acetyl-CoA (2C) để kết hợp với OAA (4C) tạo Citrate (6C).');
+      updateHUD();
+    };
+    overlay.classList.remove('hidden');
+    updateHUD();
+  }
+
+  function showWin() {
+    state.playing = false;
+    state.won = true;
+    cleared[stageIdx] = true;
+    sfx.win();
+    stageBtns[stageIdx].classList.add('cleared');
+    document.getElementById('badge' + stageIdx).textContent = '✓ 已過關';
+
+    mTitle.textContent = `🎉 關卡 ${stageIdx + 1} 通關！`;
+    mBody.textContent = state.stage.winMsg;
+    mVn.textContent = state.stage.winVn;
+    document.getElementById('sNadh').textContent = state.ledger.NADH;
+    document.getElementById('sFadh').textContent = state.ledger.FADH2;
+    document.getElementById('sGtp').textContent = state.ledger.GTP;
+    document.getElementById('sCo2').textContent = state.ledger.CO2;
+    mStats.classList.remove('hidden');
+
+    const hasNext = stageIdx < STAGES.length - 1;
+    mActions.innerHTML = `
+      ${hasNext ? `<button class="cta" id="nextBtn" type="button">下一關 · Màn tiếp theo →</button>` : ''}
+      <button class="cta secondary" id="againBtn" type="button">重玩這關 · Chơi lại</button>
+    `;
+    if (hasNext) {
+      document.getElementById('nextBtn').onclick = () => showIntro(stageIdx + 1);
+    }
+    document.getElementById('againBtn').onclick = () => showIntro(stageIdx);
+    overlay.classList.remove('hidden');
+    updateHUD();
+  }
+
+  // ===== Actions =====
+  function getGeo() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    const cx = w * 0.52;
+    const cy = h * 0.54;
+    const R = Math.min(w * 0.30, h * 0.33, 145);
+    return { w, h, cx, cy, R };
+  }
+
+  function spawnBubble(x, y, type, source) {
+    const angle = Math.random() * Math.PI * 2;
+    state.bubbles.push({
+      x, y,
+      vx: Math.cos(angle) * (24 + Math.random() * 20),
+      vy: Math.sin(angle) * (24 + Math.random() * 20) - 10,
+      type,
+      source, // 'cycle' or 'entry'
+      r: 22,
+      life: 0,
+      maxLife: 2.2
+    });
+  }
+
+  function addFloat(x, y, text, color = '#fff') {
+    state.floats.push({ x, y, text, color, life: 0, maxLife: 1.0 });
+  }
+
+  function actionFeed() {
+    if (!state.playing) return;
+    const { cx, cy, R } = getGeo();
+
+    // Check OAA first (misconception trap!)
+    if (state.oaa <= 0) {
+      sfx.err();
+      setTip(
+        '<b>草醯乙酸 (4C) 不夠！</b>多給乙醯CoA 補不了 OAA（它的 2 個碳一圈就會變成 2 個 CO₂）。請按【② 回補反應：丙酮酸 → OAA】！',
+        'Thiếu OAA (4C)! Thêm Acetyl-CoA không bù được OAA. Hãy bấm ② Phản ứng bổ sung!',
+        'err'
+      );
+      setAlert('⚠ 缺草醯乙酸 (4C)！請按【② 回補反應】', 'Thiếu OAA (4C)! Bấm ② Phản ứng bổ sung!', 'warn');
+      return;
+    }
+
+    // Check NAD+
+    if (state.nad <= 0) {
+      sfx.err();
+      setTip(
+        '<b>NAD⁺ 用完了！</b>循環本身不直接用 O₂，但沒有 O₂ 就無法把 NADH 變回 NAD⁺。請按【③ 通氣供氧 O₂】！',
+        'Hết NAD⁺! Chu trình không dùng trực tiếp O₂, nhưng cần O₂ để tái tạo NAD⁺. Bấm ③ Bơm O₂!',
+        'err'
+      );
+      setAlert('⚠ NAD⁺ 歸零！請按【③ 通氣供氧 O₂】', 'Hết NAD⁺! Bấm ③ Bơm O₂ để tái tạo NAD⁺!', 'warn');
+      return;
+    }
+
+    if (state.packets.length >= 2) {
+      sfx.err();
+      setTip('<b>循環裡已經有 2 個分子正在轉了</b>，等一圈快結束再送下一個！', 'Đang có 2 phân tử quay trong chu trình, đợi một chút nhé!');
+      return;
+    }
+
+    // Consume 1 OAA (will regenerate at end of turn) & 1 NAD+ at entry (optional: keep NAD+ focused on cycle, or cost 0 at entry so numbers are super clean)
+    state.oaa -= 1;
+    state.entry.CO2 += 1;
+    state.entry.NADH += 1;
+    state.entryPulse = 1;
+    state.score += 15;
+    sfx.feed();
+
+    // Entry bubbles near top-left
+    const ex = cx - R * 1.15;
+    const ey = cy - R * 0.95;
+    spawnBubble(ex + 18, ey - 8, 'CO2', 'entry');
+    spawnBubble(ex - 10, ey + 18, 'NADH', 'entry');
+    addFloat(cx, cy - R - 26, '2C + 4C → 檸檬酸 6C!', '#49c96f');
+
+    state.packets.push({
+      t: 0,
+      carbon: 6,
+      visited: new Set([0]),
+      stalled: false
+    });
+
+    setAlert('檸檬酸 (6C) 開始轉動！點飛出的產物泡泡拿連擊分', 'Citrate (6C) đang quay! Chạm bong bóng sản phẩm để cộng điểm!', 'ok');
+    setTip('<b>進入循環：</b>乙醯CoA (2C)＋草醯乙酸 (4C) → 檸檬酸 (6C)。入口也放了 1 CO₂ 和 1 NADH（另計）。', 'Acetyl-CoA (2C) + OAA (4C) → Citrate (6C).');
+    updateHUD();
+  }
+
+  function actionRefill() {
+    if (!state.playing) return;
+    const { cx, cy, R } = getGeo();
+    if (state.oaa >= state.maxOaa) {
+      sfx.err();
+      setTip('<b>草醯乙酸 (4C) 已經滿了</b>，現在可以直接送入乙醯CoA！', 'OAA (4C) đã đầy, có thể nạp Acetyl-CoA ngay!');
+      return;
+    }
+    state.oaa += 1;
+    state.refillPulse = 1;
+    state.score += 20;
+    sfx.refill();
+    addFloat(cx - R * 0.9, cy + R * 0.85, '+1 草醯乙酸 (4C)', '#49c96f');
+    setAlert('回補成功！草醯乙酸 (4C) 已補回，可以繼續接乙醯CoA！', 'Bổ sung thành công! OAA (4C) đã tăng lên!', 'ok');
+    setTip('<b>回補反應：</b>丙酮酸 (3C)＋CO₂ → 草醯乙酸 (4C)（消耗 1 ATP），補回被肝細胞拿走的中間物。', 'Pyruvate (3C) + CO₂ → OAA (4C), bù lại chất trung gian đã rút đi.', 'good');
+    updateHUD();
+  }
+
+  function actionO2() {
+    if (!state.playing) return;
+    const { cx, cy, R } = getGeo();
+    state.o2Level = Math.min(100, state.o2Level + 45);
+    const gained = Math.min(state.maxNad - state.nad, 3);
+    state.nad += gained;
+    state.o2Pulse = 1;
+    if (state.o2Level >= 60) {
+      state.hypoxiaActive = false;
+    }
+    state.score += 15;
+    sfx.o2();
+    addFloat(cx + R * 1.15, cy - R * 0.55, `+${gained} NAD⁺ 再生！`, '#f5c542');
+    setAlert('通氣供氧！電子傳遞鏈把 NADH 變回 NAD⁺ 了', 'Đã bơm O₂! NADH được chuyển lại thành NAD⁺!', 'ok');
+    setTip('<b>為什麼缺氧會停？</b>循環沒有一步直接用 O₂，但 NADH 要靠 O₂ 才能變回 NAD⁺，循環才能繼續轉！', 'Chu trình không dùng trực tiếp O₂, nhưng cần O₂ để tái tạo NAD⁺.', 'good');
+    updateHUD();
+  }
+
+  btnFeed.onclick = actionFeed;
+  btnRefill.onclick = actionRefill;
+  btnO2.onclick = actionO2;
+
+  soundBtn.onclick = () => {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊 音效開' : '🔇 靜音';
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+  };
+  resetBtn.onclick = () => showIntro(stageIdx);
+  stageBtns.forEach((b, i) => b.onclick = () => showIntro(i));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === '1') actionFeed();
+    else if (e.key === '2') actionRefill();
+    else if (e.key === '3') actionO2();
+    else if (e.key === ' ' && !overlay.classList.contains('hidden')) {
+      const btn = mActions.querySelector('.cta');
+      if (btn) btn.click();
+    }
+  });
+
+  // Canvas tap to pop bubbles for bonus points
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!state.playing) return;
+    const rect = canvas.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    for (let i = state.bubbles.length - 1; i >= 0; i--) {
+      const b = state.bubbles[i];
+      const d = Math.hypot(px - b.x, py - b.y);
+      if (d <= b.r + 14) {
+        state.bubbles.splice(i, 1);
+        state.combo += 1;
+        const pts = 10 + Math.min(state.combo * 2, 20);
+        state.score += pts;
+        sfx.collect();
+        addFloat(b.x, b.y - 8, `+${pts} ${PROD_META[b.type].label}!`, PROD_META[b.type].color);
+        updateHUD();
+        break;
+      }
+    }
+  });
+
+  // ===== Simulation Step =====
+  function step(dt) {
+    const s = state;
+    s.entryPulse = Math.max(0, s.entryPulse - dt * 2.2);
+    s.refillPulse = Math.max(0, s.refillPulse - dt * 2.2);
+    s.o2Pulse = Math.max(0, s.o2Pulse - dt * 2.2);
+    s.drainPulse = Math.max(0, s.drainPulse - dt * 1.4);
+
+    // Update floating text
+    for (let i = s.floats.length - 1; i >= 0; i--) {
+      const f = s.floats[i];
+      f.life += dt;
+      f.y -= 28 * dt;
+      if (f.life >= f.maxLife) s.floats.splice(i, 1);
+    }
+
+    // Update bubbles (auto-fade after maxLife; stoichiometry already recorded so numbers stay 100% accurate)
+    for (let i = s.bubbles.length - 1; i >= 0; i--) {
+      const b = s.bubbles[i];
+      b.life += dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.vx *= 0.96;
+      b.vy *= 0.96;
+      if (b.life >= b.maxLife) {
+        s.bubbles.splice(i, 1);
+      }
+    }
+
+    if (!s.playing) return;
+
+    const { cx, cy, R } = getGeo();
+
+    // Stage scripted events
+    if (s.stage.hypoxiaAt !== null && !s.hypoxiaTriggered && s.totalProgress >= s.stage.hypoxiaAt) {
+      s.hypoxiaTriggered = true;
+      s.hypoxiaActive = true;
+      s.o2Level = 15;
+      s.nad = Math.min(s.nad, 1);
+      sfx.alarm();
+      setAlert('🚨 心肌缺氧警報！O₂ 下降，NAD⁺ 快用完了！快按【③ 通氣供氧】', 'Báo động thiếu O₂! NAD⁺ sắp hết, bấm ③ Bơm O₂ ngay!', 'warn');
+      setTip('<b>缺氧事件：</b>沒有 O₂，電子傳遞鏈停下來，NAD⁺ 無法再生！快按【③ 通氣供氧 O₂】。', 'Thiếu O₂ làm NAD⁺ không tái tạo được. Bấm ③ Bơm O₂!', 'err');
+      updateHUD();
+    }
+
+    if (s.stage.drainAt !== null && !s.drainTriggered && s.totalProgress >= s.stage.drainAt) {
+      s.drainTriggered = true;
+      s.drainPulse = 1;
+      // Drain 1 OAA (or steal the regenerating one if none in pool)
+      if (s.oaa > 0) {
+        s.oaa -= 1;
+      } else if (s.packets.length > 0) {
+        s.packets[0].drained = true;
+      }
+      sfx.alarm();
+      addFloat(cx + R * 0.95, cy + R * 0.55, '肝細胞抽走 α-KG → 胺基酸!', '#f25c54');
+      setAlert('🚨 肝細胞拿走中間物去做胺基酸！草醯乙酸變少了！', 'Tế bào gan rút chất trung gian làm axit amin! Thiếu OAA!', 'warn');
+      setTip('<b>抽用事件：</b>中間物被拿去做胺基酸，草醯乙酸不夠了！別亂塞乙醯CoA，請按【② 回補反應】補回 OAA。', 'Chất trung gian bị rút đi! Hãy bấm ② Phản ứng bổ sung để bù OAA.', 'err');
+      updateHUD();
+    }
+
+    // Slow O2 drain during hypoxia
+    if (s.hypoxiaActive) {
+      s.o2Level = Math.max(8, s.o2Level - dt * 5);
+    }
+
+    // Move orbiting packets
+    const speed = 0.145; // ~7 sec per full turn
+    for (let i = s.packets.length - 1; i >= 0; i--) {
+      const p = s.packets[i];
+      // Check next station that requires NAD+
+      const nextSt = STATIONS.find((st, idx) => !p.visited.has(idx) && p.t >= st.t - 0.02);
+      if (nextSt) {
+        const needsNad = nextSt.prod.includes('NADH');
+        if (needsNad && s.nad <= 0) {
+          if (!p.stalled) {
+            p.stalled = true;
+            sfx.err();
+            setAlert('⏸ 循環卡住了！缺 NAD⁺ 無法繼續氧化，快按【③ 通氣供氧 O₂】！', 'Chu trình bị dừng vì hết NAD⁺! Bấm ③ Bơm O₂!', 'warn');
+            updateHUD();
+          }
+          continue; // pause packet until NAD+ is refilled
+        }
+        p.stalled = false;
+        const stIdx = STATIONS.indexOf(nextSt);
+        p.visited.add(stIdx);
+
+        // Update carbon count
+        if (stIdx === 1) p.carbon = 5;
+        if (stIdx === 2) p.carbon = 4;
+
+        // Produce station outputs
+        const ang = nextSt.t * Math.PI * 2 - Math.PI / 2;
+        const sx = cx + Math.cos(ang) * R;
+        const sy = cy + Math.sin(ang) * R;
+        nextSt.prod.forEach((prod, k) => {
+          s.ledger[prod] += 1;
+          if (prod === 'NADH') s.nad = Math.max(0, s.nad - 1);
+          spawnBubble(sx + (k ? 24 : -12), sy + (k ? -16 : 16), prod, 'cycle');
+        });
+        sfx.pop();
+        updateHUD();
+      }
+
+      if (!p.stalled) {
+        p.t += speed * dt;
+        s.totalProgress += speed * dt;
+      }
+
+      // Completed 1 full turn!
+      if (p.t >= 1) {
+        s.packets.splice(i, 1);
+        s.turns += 1;
+        s.score += 50;
+        if (!p.drained) {
+          s.oaa = Math.min(s.maxOaa, s.oaa + 1);
+          addFloat(cx, cy - R - 20, '草醯乙酸 (4C) 再生！+50', '#49c96f');
+        } else {
+          addFloat(cx, cy - R - 20, '這圈中間物被抽走了！(需回補)', '#f25c54');
+        }
+        sfx.collect();
+        updateHUD();
+
+        if (s.turns >= s.stage.targetTurns) {
+          showWin();
+          return;
+        } else {
+          setAlert(`已完成 ${s.turns} 圈！再送入乙醯CoA 完成第 ${s.turns + 1} 圈`, `Xong vòng ${s.turns}! Nạp tiếp Acetyl-CoA cho vòng ${s.turns + 1}!`, 'ok');
+        }
+      }
+    }
+  }
+
+  // ===== Render =====
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw() {
+    resizeCanvas();
+    const { w, h, cx, cy, R } = getGeo();
+    const s = state;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle mitochondrial membrane rings
+    ctx.save();
+    ctx.strokeStyle = 'rgba(52, 179, 194, 0.12)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, R * 1.65, R * 1.25, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Entry pipe (top-left -> 12 o'clock)
+    const ex = cx - R * 1.15;
+    const ey = cy - R * 0.95;
+    ctx.save();
+    ctx.strokeStyle = s.entryPulse > 0 ? '#49c96f' : 'rgba(155, 192, 204, 0.45)';
+    ctx.lineWidth = s.entryPulse > 0 ? 6 : 4;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.quadraticCurveTo(cx - R * 0.55, cy - R * 1.15, cx - 10, cy - R - 4);
+    ctx.stroke();
+    // Entry label
+    ctx.fillStyle = '#9bc0cc';
+    ctx.font = '700 12.5px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('入口：丙酮酸 3C → 乙醯CoA 2C', ex + 18, ey - 16);
+    ctx.fillStyle = '#6f9aa8';
+    ctx.font = '500 11px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('Cổng vào: Pyruvate → Acetyl-CoA', ex + 18, ey - 2);
+    ctx.restore();
+
+    // Refill pipe (bottom-left -> 11 o'clock)
+    const rx = cx - R * 1.05;
+    const ry = cy + R * 0.82;
+    ctx.save();
+    ctx.strokeStyle = s.refillPulse > 0 ? '#49c96f' : 'rgba(73, 201, 111, 0.35)';
+    ctx.lineWidth = s.refillPulse > 0 ? 6 : 3;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.quadraticCurveTo(cx - R * 1.15, cy - R * 0.1, cx - R * 0.65, cy - R * 0.78);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#7fe09d';
+    ctx.font = '700 12px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('回補：丙酮酸 → OAA', rx + 6, ry + 18);
+    ctx.restore();
+
+    // O2 / ETC pipe (right side)
+    const ox = cx + R * 1.22;
+    const oy = cy - R * 0.45;
+    ctx.save();
+    ctx.strokeStyle = s.hypoxiaActive ? '#f25c54' : (s.o2Pulse > 0 ? '#f5c542' : 'rgba(245, 197, 66, 0.4)');
+    ctx.lineWidth = s.o2Pulse > 0 ? 6 : 3;
+    ctx.beginPath();
+    ctx.moveTo(cx + R + 12, cy - 10);
+    ctx.lineTo(ox, oy);
+    ctx.stroke();
+    ctx.fillStyle = s.hypoxiaActive ? '#ff8b85' : '#f5c542';
+    ctx.font = '700 12.5px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(s.hypoxiaActive ? '⚠ 缺氧！NAD⁺停擺' : 'O₂ → 再生 NAD⁺', ox, oy - 12);
+    ctx.restore();
+
+    // Liver amino acid drain pipe (Stage 3)
+    if (s.stage.id === 2) {
+      const dx = cx + R * 1.15;
+      const dy = cy + R * 0.65;
+      ctx.save();
+      ctx.strokeStyle = s.drainPulse > 0 ? '#f25c54' : 'rgba(242, 92, 84, 0.38)';
+      ctx.lineWidth = s.drainPulse > 0 ? 6 : 3;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(cx + R * 0.55, cy + R * 0.85);
+      ctx.lineTo(dx, dy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#ff9892';
+      ctx.font = '700 12px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('肝細胞抽用 → 胺基酸', dx, dy + 16);
+      ctx.restore();
+    }
+
+    // Main Cycle Ring
+    ctx.save();
+    ctx.strokeStyle = '#1f5366';
+    ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#34b3c2';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Center title
+    ctx.fillStyle = '#e7f6fa';
+    ctx.font = '900 19px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('檸檬酸循環', cx, cy - 10);
+    ctx.fillStyle = '#9bc0cc';
+    ctx.font = '600 12px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('Chu trình acid citric', cx, cy + 10);
+    ctx.fillStyle = s.oaa > 0 ? '#7fe09d' : '#ff8b85';
+    ctx.font = '700 13px "Noto Sans TC", sans-serif';
+    ctx.fillText(`待命 OAA (4C)：${s.oaa}`, cx, cy + 32);
+    ctx.restore();
+
+    // Stations around ring
+    STATIONS.forEach((st) => {
+      const ang = st.t * Math.PI * 2 - Math.PI / 2;
+      const sx = cx + Math.cos(ang) * R;
+      const sy = cy + Math.sin(ang) * R;
+
+      ctx.save();
+      ctx.fillStyle = '#0d232c';
+      ctx.strokeStyle = st.color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fff';
+      ctx.font = '700 10.5px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(st.c, sx, sy);
+
+      // Station label outside ring
+      const lx = cx + Math.cos(ang) * (R + 34);
+      const ly = cy + Math.sin(ang) * (R + 30);
+      ctx.fillStyle = '#d8eef4';
+      ctx.font = '700 12px "Noto Sans TC", sans-serif';
+      ctx.fillText(st.name, lx, ly);
+      ctx.restore();
+    });
+
+    // Orbiting carbon packets
+    s.packets.forEach((p) => {
+      const ang = p.t * Math.PI * 2 - Math.PI / 2;
+      const px = cx + Math.cos(ang) * R;
+      const py = cy + Math.sin(ang) * R;
+
+      ctx.save();
+      ctx.shadowColor = p.stalled ? '#f25c54' : '#49c96f';
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = p.stalled ? '#f25c54' : '#49c96f';
+      ctx.beginPath();
+      ctx.arc(px, py, 19, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#072018';
+      ctx.font = '900 13px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(p.stalled ? '停!' : `${p.carbon}C`, px, py);
+      ctx.restore();
+    });
+
+    // Collectible product bubbles
+    s.bubbles.forEach((b) => {
+      const meta = PROD_META[b.type];
+      const alpha = b.life > b.maxLife - 0.4 ? (b.maxLife - b.life) / 0.4 : 1;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.shadowColor = meta.color;
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = meta.color;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = meta.text;
+      ctx.font = '900 11.5px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(meta.label, b.x, b.y);
+      ctx.restore();
+    });
+
+    // Floating score texts
+    s.floats.forEach((f) => {
+      const alpha = 1 - f.life / f.maxLife;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = f.color;
+      ctx.font = '900 15px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(f.text, f.x, f.y);
+      ctx.restore();
+    });
+  }
+
+  function loop(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    step(dt);
+    draw();
+    animId = requestAnimationFrame(loop);
+  }
+
+  // Boot
+  showIntro(0);
+  animId = requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
