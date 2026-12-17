@@ -22,3 +22,21 @@ Thumbs.db
 # Weekly animation narration and render intermediates
 .render-cache/
 *.wav
+
+# 期中考（考後再移除這段並 commit）
+# 2026-10-29 補回：10/15 的這段在雲端同步衝突時掉了（見「 [conflicted].gitignore」），repo 是公開的
+第9週_期中考_*
+scripts/build_midterm.py
+scripts/build_exam_figures.py
+assets/exam/
+docs/期中考設計_W09.md
+banks/期中複習*_Kahoot匯入.xlsx
+tmp/exam_pdf/
+tmp/_舊版_1015/
+tmp/build_midterm_1015備份.py
+
+# 雲端同步衝突時被換下來的舊版(本機)
+_舊版_同步衝突/
+
+# 學生名單（個資，不進 git）
+roster/

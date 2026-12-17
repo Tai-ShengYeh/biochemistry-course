@@ -195,9 +195,29 @@ service cloud.firestore {
                     && request.resource.data.session.size() <= 40;
     }
     match /student_events/{doc} {
-      allow read: if true;
-      allow create: if request.resource.data.session is string
-                    && request.resource.data.session.size() <= 40;
+      // 2026-09-18 合併：舊版白名單（food_analysis/chemometrics/food-analysis-statistics 等站）
+      //             OR 2026-09 通用事件版（只要求 session 字串）
+      allow create: if (request.resource.data.student_id is string
+                    && request.resource.data.student_id.size() >= 1
+                    && request.resource.data.student_id.size() <= 20
+                    && request.resource.data.course_id in [
+                         '4y_food_analysis', '5z_food_analysis',
+                         '4y_food_chem', 'glp1_chinese', 'vn_chinese'
+                       ]
+                    && request.resource.data.class_id is string
+                    && request.resource.data.class_id.size() <= 10
+                    && request.resource.data.chapter is string
+                    && request.resource.data.chapter.size() <= 20
+                    && request.resource.data.game is string
+                    && request.resource.data.game.size() <= 30
+                    && request.resource.data.event_type in ['answer', 'session_start', 'session_complete', 'attempt_complete', 'review_open', 'reveal', 'self_check']
+                    && request.resource.data.timestamp == request.time)
+                    || (request.resource.data.session is string
+                        && request.resource.data.session.size() <= 40);
+      // 含學號與作答內容：只有授課教師登入可讀；教師端腳本用 service account 不受此限
+      allow read: if request.auth != null
+                  && request.auth.uid == 'iyysgQyg9EhHfitzdAqgaXfBsiv2';
+      allow update, delete: if false;
     }
     match /decision_tree_responses/{doc} {
       allow read: if true;
@@ -234,6 +254,46 @@ service cloud.firestore {
     // 預留：未來新課程一律用 {coursecode}_results 格式
     // 加新課時，把對應 match 區塊加在這上面
     // =====================================================
+   // 飲料設計師實驗室：盲測投票（學生只能投、不能改不能刪）
+    match /bevlab_votes/{document} {
+      allow create: if request.resource.data.choice in ['yes', 'no'];
+      allow read: if true;
+    }
+
+    // 飲料設計師實驗室：測驗成績回收（只收座號字串＋分數數字）
+    match /bevlab_scores/{document} {
+      allow create: if request.resource.data.seat is string
+                    && request.resource.data.score is number;
+      allow read: if true;
+    }
+
+    // 飲料設計師實驗室：儀表板「開新一輪」控制
+    match /bevlab_control/{document} {
+      allow read, write: if true;
+    }
+
+    // =====================================================
+    // 微塑膠偵探社（microplastic-teaching，2026-09-01）
+    // 來源：slides.html mplabSendVote / mplabSendScore
+    // =====================================================
+
+    // 投票：poll='bottle'（瓶裝水之謎）或 'policy'（政策表決），choice 為選項白名單
+    match /mplab_votes/{document} {
+      allow create: if request.resource.data.poll in ['bottle', 'policy']
+                    && request.resource.data.choice in
+                       ['single', 'reuse', 'glass', 'now', 'monitor', 'wait'];
+      allow read: if true;
+    }
+
+    // 測驗成績回收（只收座號字串＋0–10 分數）
+    match /mplab_scores/{document} {
+      allow create: if request.resource.data.seat is string
+                    && request.resource.data.seat.size() <= 10
+                    && request.resource.data.score is number
+                    && request.resource.data.score >= 0
+                    && request.resource.data.score <= 10;
+      allow read: if true;
+    }
 
     // 預設拒絕（安全網，避免攻擊者寫到任意 collection）
     match /{document=**} {
