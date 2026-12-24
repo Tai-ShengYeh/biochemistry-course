@@ -1,0 +1,19 @@
+.reveal .slides > #explainer-video { padding:0 16px 8px !important; background:#f7f8f4 }
+.reveal .slides > #explainer-video iframe {
+  flex:1 1 0; min-height:0; width:100%; max-width:none; max-height:none; border:0; margin:0;
+}
+.reveal #explainer-video .guide-links {
+  display:flex; justify-content:center; gap:24px; font-size:19px; margin:0; padding:6px 0;
+}
+@media(max-width:900px),(max-height:540px){
+  .reveal .slides:has(> #explainer-video.present) {
+    width:100% !important; height:100% !important; top:0 !important; left:0 !important;
+    margin:0 !important; transform:none !important; perspective:none !important;
+  }
+  .reveal .slides > #explainer-video.present {
+    top:0 !important; width:100% !important; height:calc(100dvh - 54px) !important;
+    transform:none !important; padding:0 !important;
+  }
+  .reveal #explainer-video .guide-links {font-size:14px; gap:12px}
+  body:has(#explainer-video.present) .reveal .controls {bottom:0; font-size:8px}
+}

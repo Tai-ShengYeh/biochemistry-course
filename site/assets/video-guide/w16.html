@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W16｜脂肪酸與胺基酸代謝 · 中文與 Tiếng Việt</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+#chain{display:flex;gap:1%;background:#e3f1fa;padding:30px 1%;margin:16px 0;align-items:center;justify-content:center}
+#chain b{border:2px solid #2a6a7e;background:#fff;width:11.4%;text-align:center;font:700 clamp(13px,2.3vw,27px)/2.1 Arial;border-radius:28px;position:relative;transition:transform .3s}
+#chain b:not(:last-child):after{position:absolute;left:100%;top:50%;width:17%;height:3px;background:#2a6a7e;content:""}
+#chain b.out{background:#b44c04;color:white;border-color:#b44c04;transform:translateY(-10px)}
+#chain b.out:after{display:none}
+.metrics{margin-bottom:16px;font-size:21px}
+.metrics button{font-size:18px}
+@media(max-width:720px){.metrics button{font-size:15px;padding:9px}.metrics{font-size:17px}#chain b{border-width:1px;font-size:12px}}
+</style>
+<main>
+<header><strong><b>W16</b>脂肪酸與胺基酸代謝</strong><nav aria-label="導讀">
+<button data-page="movie" aria-current="true">影片<span lang="vi">Video</span></button>
+<button data-page="entry" >過內膜<span lang="vi">Qua màng</span></button>
+<button data-page="cut" >切碳鏈<span lang="vi">Cắt mạch</span></button>
+<button data-page="nitrogen" >追蹤氮<span lang="vi">Theo dấu N</span></button>
+</nav></header>
+<section id="movie">
+<h1>脂肪酸怎麼切？胺基酸的氮去哪裡？</h1><p lang="vi">Axit béo được cắt thế nào? Nitơ của axit amin đi đâu?</p>
+<video playsinline controls controlslist="nofullscreen" disablepictureinpicture preload="metadata" poster="../videos/w16-fat-protein-explainer-poster.jpg" src="../videos/w16-fat-protein-explainer.mp4"></video>
+<div class="row"><div><p>影片會暫停 3 次，讓你看圖、試一試。</p><small lang="vi">Video sẽ dừng 3 lần để bạn xem hình và làm bài.</small></div>
+<button data-page="entry" class="go">先看圖解 →<span lang="vi">Xem hình trước</span></button></div>
+</section>
+<section id="entry" data-stop="24.04" hidden>
+<h2>肉鹼帶什麼過內膜？</h2><p lang="vi">Carnitine mang gì qua màng trong ty thể?</p>
+<div class="flow"><div>活化<span lang="vi">Hoạt hóa</span></div><i>→</i><div>肉鹼接手<span lang="vi">Carnitine nhận</span></div><i>→</i><div>進入基質<span lang="vi">Vào chất nền</span></div></div><p class="copy">先花 ATP，把長鏈脂肪酸接上 CoA，這叫<em>活化</em>。肉鹼接走脂醯基，帶它過內膜。到了基質，脂醯基再接上 CoA。<span lang="vi">ATP giúp gắn axit béo chuỗi dài với CoA. Carnitine nhận nhóm acyl và đưa nó qua màng trong. Trong chất nền, nhóm acyl lại gắn với CoA.</span></p><div class="check"><p class="copy">過內膜時，脂醯基跟誰在一起？<span lang="vi">Khi qua màng trong, nhóm acyl gắn với gì?</span></p>
+<div class="choices"><button data-right="false">CoA<span lang="vi">Coenzym A</span></button><button data-right="true">肉鹼<span lang="vi">Carnitine</span></button></div>
+<div class="feedback ok" hidden role="status"><p class="copy">對！肉鹼來回運送，所以叫「肉鹼穿梭」。<span lang="vi">Đúng! Carnitine đi qua rồi quay lại. Đó là hệ thống vận chuyển carnitine.</span></p></div>
+<div class="feedback" hidden role="status"><p class="copy">先看中間那一步。CoA 在膜外把脂醯基交給誰？<span lang="vi">Xem bước giữa. Nhóm acyl được chuyển từ CoA sang chất nào?</span></p></div></div>
+<footer><button data-page="movie" class="go">繼續看影片 ▶<span lang="vi">Xem tiếp video</span></button>
+<button data-page="cut" >切碳鏈 →<span lang="vi">Cắt mạch</span></button></footer>
+</section>
+<section id="cut" data-stop="42.26" hidden>
+<h2>16 個碳，要切幾圈？</h2><p lang="vi">Axit béo no có 16 carbon cần bao nhiêu vòng β-oxy hóa?</p>
+<div id="chain" aria-label="八組碳，每組兩個"></div>
+<div class="row metrics"><strong id="counts" role="status"></strong><div><button id="reset">重來 · Làm lại</button> <button id="slice" class="go">切一圈 · Cắt 1 vòng</button></div></div>
+<div id="cutNote" aria-live="polite"></div><p class="copy">每圈還會產生 1 NADH 和 1 FADH₂，幫忙把電子送入上週的電子傳遞鏈。<span lang="vi">Mỗi vòng còn tạo 1 NADH và 1 FADH₂, giúp chuyển electron vào chuỗi vận chuyển đã học tuần trước.</span></p>
+<footer><button data-page="movie" class="go">繼續看影片 ▶<span lang="vi">Xem tiếp video</span></button>
+<button data-page="nitrogen" >追蹤氮 →<span lang="vi">Theo dấu N</span></button></footer>
+</section>
+<section id="nitrogen" data-stop="90.17" hidden>
+<h2>胺基酸的氮去哪裡？</h2><p lang="vi">Nitơ của axit amin đi đâu?</p>
+<div class="flow"><div>轉胺<span lang="vi">Chuyển amin</span></div><i>→</i><div>去胺<span lang="vi">Khử amin</span></div><i>→</i><div>肝臟做尿素<span lang="vi">Gan tạo urê</span></div></div><p class="copy">以肝臟為例。<em>轉胺</em>把胺基交給另一個碳架，形成麩胺酸。麩胺酸<em>去胺</em>時，才釋出銨（NH₄⁺）。<span lang="vi">Ví dụ ở gan, nhóm amin được chuyển sang một khung carbon khác để tạo glutamat. Khi glutamat bị khử amin, ion amoni (NH₄⁺) được giải phóng.</span></p><div class="check"><p class="copy">哪一步把胺基搬到另一個碳架？<span lang="vi">Bước nào chuyển nhóm amin sang khung carbon khác?</span></p>
+<div class="choices"><button data-right="true">轉胺<span lang="vi">Chuyển amin</span></button><button data-right="false">去胺<span lang="vi">Khử amin</span></button></div>
+<div class="feedback ok" hidden role="status"><p class="copy">對！原來的碳架能用來產生能量。肝臟把多餘的氮做成尿素，腎臟再把尿素排入尿液。<span lang="vi">Đúng! Khung carbon có thể cung cấp năng lượng. Gan chuyển nitơ dư thành urê. Thận thải urê qua nước tiểu.</span></p></div>
+<div class="feedback" hidden role="status"><p class="copy">去胺時，銨離開麩胺酸。想想哪個字有「轉交」的意思。<span lang="vi">Khi khử amin, glutamat giải phóng ion amoni. Hãy tìm bước chuyển nhóm amin.</span></p></div></div>
+<footer><button data-page="movie" class="go">繼續看影片 ▶<span lang="vi">Xem tiếp video</span></button>
+<button data-page="entry" >回看圖解<span lang="vi">Xem lại</span></button></footer>
+</section>
+</main>
+<script src="player.js"></script>
+<script>
+const pairs = Array.from({length:8}, () => {
+  const pair = document.createElement('b');
+  pair.textContent = 'C–C';
+  $('#chain').append(pair);
+  return pair;
+});
+function cut(round) {
+  const products = round === 7 ? 8 : round;
+  pairs.forEach((pair,i) => pair.classList.toggle('out',i < products));
+  $('#counts').textContent = round + ' 圈 / vòng  ·  ' + products + ' 乙醯CoA / acetyl-CoA';
+  $('#slice').disabled = round === 7;
+  const [zh, vi] = round === 7
+    ? ['最後 4 個碳分成兩組，兩組都變成乙醯CoA。切 7 圈就得到 8 個乙醯CoA。','4 carbon cuối tách thành hai nhóm, tạo 2 acetyl-CoA. Tổng cộng 7 vòng tạo 8 acetyl-CoA.']
+    : round === 6
+    ? ['剩 4 個碳。再切一次，會得到幾個乙醯CoA？','Còn 4 carbon. Cắt thêm một lần sẽ tạo mấy acetyl-CoA?']
+    : ['每個 C 是一個碳。按「切一圈」，看兩個碳變成一個乙醯CoA（橘色）。還有 '+(16-2*round)+' 個碳相連。','Mỗi chữ C là một carbon. Bấm “Cắt 1 vòng” để tách 2 carbon thành một acetyl-CoA màu cam. Còn '+(16-2*round)+' carbon nối nhau.'];
+  $('#cutNote').innerHTML = '<p class="copy">'+zh+'<span lang="vi">'+vi+'</span></p>';
+  $('#slice').onclick = () => cut(Math.min(round+1,7));
+}
+$('#reset').onclick = () => cut(0);
+$('#cut').addEventListener('guidepause', () => cut(0));
+cut(0);
+</script>
+</html>

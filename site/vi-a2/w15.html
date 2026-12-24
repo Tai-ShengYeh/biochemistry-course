@@ -10,12 +10,7 @@
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
 <link rel="stylesheet" href="../assets/class-deck.css?v=1">
-<style>
-.explainer-video-frame{position:relative;width:800px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
-.reveal .explainer-video-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;}
-.reveal .explainer-video-task{font-size:.74em;}
-.reveal .explainer-video-link{font-size:.65em;text-align:center;}
-</style>
+<link rel="stylesheet" href="../assets/video-guide/deck.css">
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -60,19 +55,16 @@
 </aside>
 </section>
 <section class="explainer-video-slide" id="explainer-video">
-<div class="hd">
-<h2>看動畫：氧化磷酸化</h2>
-<p class="vi">Video ôn tập: Phosphoryl hóa oxy hóa · 中文／Tiếng Việt</p>
-</div>
-<p class="explainer-video-task">觀看任務：哪些複合體會泵質子？質子要經過什麼才能流回基質？</p>
-<div class="explainer-video-frame">
-<video controls playsinline preload="none" poster="../assets/videos/w15-oxphos-explainer-poster.jpg" data-src="../assets/videos/w15-oxphos-explainer.mp4" title="氧化磷酸化｜中越雙語解說動畫"></video>
-</div>
-<p class="explainer-video-link"><a href="../assets/videos/w15-oxphos-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
+<iframe src="../assets/video-guide/w15.html" title="複合體與電子傳遞鏈｜中越雙語影片與互動導讀" loading="lazy"></iframe>
+<p class="guide-links">
+<a href="../assets/video-guide/w15.html" target="_blank" rel="noopener">另開導讀 ↗ · Mở bài học</a>
+<a href="../assets/videos/w15-oxphos-explainer.mp4" target="_blank" rel="noopener">原片 ↗ · Video gốc</a>
+</p>
 <aside class="notes">
-觀看前：請學生預測，電子最後交給誰。
-觀看後：確認「電子 I→Q→III→cyt c→IV→O₂→H₂O；I、III、IV 泵質子，II 不泵；質子只能經 ATP 合成酶流回基質＝化學滲透；氰化物擋 IV、解偶聯劑漏質子只發熱；一個葡萄糖約 30–32 ATP」。
-本片 2 分 21 秒，中文旁白（AI 合成語音）＋中越雙語字幕，全部圖解為程式繪製。旁白「氰化物」念 qīng（同「氫」）。不以圖上質子數計算 ATP。
+約 00:23 先看蛋白質如何組成複合體，切換 I 與 II，請學生指出電子在哪裡會合。
+約 00:58 問「II 不泵 H⁺，還能傳電子嗎？」請學生分別指出電子和質子的方向。
+看完再問「電子最後交給誰？H⁺ 經過哪一組蛋白質流回基質，帶動 ATP 合成？」
+原片保留中文旁白與中越字幕，互動圖解由學生按鍵操作。另開「原片」可連續觀看。
 </aside>
 </section>
 <section>
@@ -403,5 +395,6 @@ Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, he
 </script>
 <script src="../assets/animation-controls.js"></script>
 <script src="../assets/learning-lab-route.js"></script>
+<script src="../assets/video-guide/deck.js"></script>
 </body>
 </html>
