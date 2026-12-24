@@ -5,6 +5,7 @@ Rerun after embedding/exporting the weekly labs. Never copies synthesis cache or
 """
 import argparse,hashlib,html,json,re,shutil
 from patch_handwrite_player import patch as patch_player
+from fit_handwrite_player import patch as fit_player
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/'site';OUT=SITE/'handwrite'
 TITLES={1:'細胞與生物分子',2:'水、pH 與緩衝溶液',3:'胺基酸與胜肽',4:'蛋白質三維結構',5:'肌紅蛋白與血紅蛋白',6:'酵素的催化作用',7:'酵素動力學與調節',8:'碳水化合物',10:'脂質與生物膜',11:'核苷酸與核酸',12:'生物能量學',13:'糖解作用',14:'檸檬酸循環',15:'氧化磷酸化',16:'脂肪酸與胺基酸代謝',17:'代謝整合與激素調節'}
@@ -100,6 +101,7 @@ def main():
         content=re.sub(r'<nav id="course-nav".*?</nav>',nav,content,count=1,flags=re.S)
         if w in PLACEMENT:content=patch_player(content)  # classroom fixes for polished weeks (see docs)
         content=content.replace('無法讀取動畫。若瀏覽器限制本機檔案，請在專案資料夾執行 python -m http.server 8000，再開啟 http://localhost:8000/player.html','動畫暫時無法載入，請重新整理，或回本週動畫目錄重試。')
+        content=fit_player(content)  # keep the paper and the play button in one screen (all weeks)
         path.write_text(content,encoding='utf-8')
     week_links='<a href="index.html">動畫總覽</a>'+''.join(f'<a href="w{w:02}.html">第 {w} 週</a>' for w in TITLES)
     total=sum(r['minutes'] for r in records);scenes=sum(r['scenes'] for r in records);pauses=sum(r['pauses'] for r in records)
