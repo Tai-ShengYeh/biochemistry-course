@@ -14,7 +14,10 @@
  /* 路線圖 */
  const ROUTE=[[12,'能量規則'],[13,'葡萄糖→丙酮酸'],[14,'乙醯CoA→循環'],[15,'電子鏈→ATP'],[16,'脂肪、胺基酸'],[17,'誰決定燒哪個']];
  $('.routemap').forEach(m=>{const w=+m.dataset.week;
-  m.innerHTML=ROUTE.map(([k,t])=>`<span class="${k===w?'here':k<w?'done':''}">${k===w?'📍':''}W${k} ${t}</span>`).join('<i>›</i>');});
+  m.innerHTML=ROUTE.map(([k,t])=>k<w
+   ?`<a class="done" href="w${k}.html" target="_blank" rel="noopener" title="開第 ${k} 週投影片 · Mở bài tuần ${k}">W${k} ${t} ↗</a>`
+   :`<span class="${k===w?'here':''}">${k===w?'📍':''}W${k} ${t}</span>`).join('<i>›</i>');
+  $('a',m).forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));});
 
  /* 投票：有 data-answer → 按下一頁公布；data-guess → 只先猜，不公布 */
  $('.vote').forEach(v=>{

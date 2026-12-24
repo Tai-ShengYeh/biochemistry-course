@@ -8,8 +8,9 @@
 .reveal .star{display:inline-block;background:#FFF1CC;color:#7A5200;border-radius:8px;padding:.05em .5em;font-size:.55em;vertical-align:middle;margin-left:.4em}
 /* 路線圖 */
 .routemap{display:flex;align-items:center;gap:6px;margin:0 0 .35em!important;font-size:19px}
-.routemap span{flex:1;text-align:center;padding:5px 4px;border-radius:8px;background:#E4EEF1;color:#46666F;white-space:nowrap}
-.routemap span.done{background:#CFE5E0;color:#1F4E5F}
+.routemap span,.routemap a{flex:1;text-align:center;padding:5px 4px;border-radius:8px;background:#E4EEF1;color:#46666F;white-space:nowrap}
+.routemap a.done{background:#CFE5E0;color:#1F4E5F;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.routemap a.done:hover,.routemap a.done:focus{background:#1F4E5F;color:#fff}
 .routemap span.here{background:var(--accent);color:#fff;font-weight:700}
 .routemap i{font-style:normal;color:#7A959E}
 /* 投票 */
