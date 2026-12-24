@@ -89,10 +89,10 @@
 提問:己糖激酶用哪個字?
 </aside>
 </section>
-<section id="concept-guide">
-<iframe src="../assets/video-guide/w06.html" title="酵素與催化｜中越雙語圖解練習" loading="lazy"></iframe>
-<p class="guide-links"><a href="../assets/video-guide/w06.html" target="_blank" rel="noopener">另開圖解 ↗ · Mở bài học</a><a href="#" class="guide-next">下一頁 → · Tiếp</a></p>
-<aside class="notes">請學生先指圖再回答。酵素把哪一段變低了？ 乳糖酶和乳糖，哪個在工作？ 可用越南語解釋，再用中文說一次。</aside>
+<section id="explainer-video" class="explainer-video-slide">
+<iframe src="../assets/video-guide/w06.html?v=2" title="酵素與催化｜中越雙語影片分段導讀" loading="lazy"></iframe>
+<p class="guide-links"><a href="../assets/video-guide/w06.html?v=2" target="_blank" rel="noopener">導讀 ↗ · Mở bài</a><a href="../assets/videos/w06-guided.mp4" target="_blank" rel="noopener">原片 ↗ · MP4</a><a href="#" class="guide-next">下一頁 · Tiếp</a></p>
+<aside class="notes">先播放手寫短片，約 0:36 和 1:16 自動暫停。按「繼續看影片」接回原處。請學生先指圖再回答。酵素把哪一段變低了？ 乳糖酶和乳糖，哪個在工作？ 可用越南語解釋，再用中文說一次。</aside>
 </section>
 <section class="animation-slide learning-lab-slide" id="animation">
 <iframe class="learning-frame" data-week="6" src="../assets/animations/w06/simulation.html" title="W06 六幕互動實驗室"></iframe>
@@ -516,6 +516,8 @@
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
 <script>
+// Preserve bookmarks to the earlier illustrated exercises.
+if (location.hash === '#/concept-guide') history.replaceState(null, '', '#/explainer-video');
 Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, height:720, margin:0, center:false, scrollActivationWidth:null,
   transition:'slide', plugins:[RevealNotes] });
 </script>

@@ -52,10 +52,10 @@
   </aside>
 </section>
 
-<section id="concept-guide">
-<iframe src="../assets/video-guide/w01.html" title="生物化學是什麼？｜中越雙語圖解練習" loading="lazy"></iframe>
-<p class="guide-links"><a href="../assets/video-guide/w01.html" target="_blank" rel="noopener">另開圖解 ↗ · Mở bài học</a><a href="#" class="guide-next">下一頁 → · Tiếp</a></p>
-<aside class="notes">請學生先指圖再回答。白飯裡的澱粉，細胞能直接用嗎？ 「單體」和「官能基」差在哪裡？ 可用越南語解釋，再用中文說一次。</aside>
+<section id="explainer-video" class="explainer-video-slide">
+<iframe src="../assets/video-guide/w01.html?v=2" title="生物化學是什麼？｜中越雙語影片分段導讀" loading="lazy"></iframe>
+<p class="guide-links"><a href="../assets/video-guide/w01.html?v=2" target="_blank" rel="noopener">導讀 ↗ · Mở bài</a><a href="../assets/videos/w01-guided.mp4" target="_blank" rel="noopener">原片 ↗ · MP4</a><a href="#" class="guide-next">下一頁 · Tiếp</a></p>
+<aside class="notes">先播放手寫短片，約 0:20 和 0:57 自動暫停。按「繼續看影片」接回原處。請學生先指圖再回答。白飯裡的澱粉，細胞能直接用嗎？ 「單體」和「官能基」差在哪裡？ 可用越南語解釋，再用中文說一次。</aside>
 </section>
 <section>
   <div class="hd"><h2>先看詞</h2><p class="vi">Từ vựng trước · 不用背，看過就好</p></div>
@@ -295,6 +295,8 @@
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
 <script>
+// Preserve bookmarks to the earlier illustrated exercises.
+if (location.hash === '#/concept-guide') history.replaceState(null, '', '#/explainer-video');
 Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, height:720, margin:0,
   center:false, scrollActivationWidth:null, transition:'slide', plugins:[RevealNotes] });
 </script>

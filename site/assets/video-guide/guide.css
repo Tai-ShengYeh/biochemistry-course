@@ -96,3 +96,8 @@ button.go:disabled{background:#e4eeec;color:#4c6469}
 @media(min-width:1000px) and (max-height:720px) {
   section:has(.check) .graph svg{max-height:145px}
 }
+
+.mobile-sub{display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;min-height:42px}
+.mobile-sub button{flex:none;padding:8px 7px;font-size:14px}
+.mobile-sub button[aria-pressed=true]{background:#123a48;color:#fff}
+.mobile-sub span{font:600 17px/1.38 "Segoe UI",Arial,sans-serif;color:#163c49}

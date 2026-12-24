@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:04.229 line:1%
+Tuần trước ta học cách enzym hạ rào cản hoạt hóa.
+
+00:00:04.229 --> 00:00:09.021 line:1%
+Giữ lượng enzym cố định, tăng dần cơ chất rồi đo tốc độ ban đầu.
+
+00:00:09.021 --> 00:00:12.942 line:1%
+Hãy đọc tên các trục trước khi so sánh số liệu.
+
+00:00:13.700 --> 00:00:19.638 line:1%
+Trong mô hình Michaelis–Menten đơn giản, tốc độ tăng khi tăng cơ chất,
+
+00:00:19.638 --> 00:00:23.352 line:1%
+sau đó dần tiến gần tốc độ tối đa.
+
+00:00:23.352 --> 00:00:28.186 line:1%
+Hình dùng đơn vị tương đối với Vmax = 10 và Km = 2.
+
+00:00:28.950 --> 00:00:33.933 line:1%
+Vmax là giới hạn mà tốc độ tiến gần tới. Đơn vị là nồng độ chia cho thời gian.
+
+00:00:33.933 --> 00:00:37.714 line:1%
+Km là nồng độ cơ chất khi tốc độ bằng một nửa Vmax.
+
+00:00:37.714 --> 00:00:40.506 line:1%
+Đơn vị của Km là đơn vị nồng độ.
+
+00:00:41.700 --> 00:00:45.513 line:1%
+Trong mô hình này Vmax bằng 10, Km bằng 2.
+
+00:00:45.513 --> 00:00:50.111 line:1%
+Khi nồng độ cơ chất bằng 2, tốc độ ban đầu là bao nhiêu?
+
+00:00:50.867 --> 00:00:55.085 line:1%
+Thay số vào công thức được 5, đúng bằng một nửa Vmax.
+
+00:00:55.085 --> 00:01:00.186 line:1%
+Muốn tìm Km, hãy tìm nửa Vmax trên trục dọc, dóng ngang đến đường cong,
+
+00:01:00.186 --> 00:01:03.584 line:1%
+rồi dóng xuống để đọc nồng độ cơ chất.
+
+00:01:04.367 --> 00:01:08.675 line:1%
+So sánh hai mô hình ức chế lý tưởng với đường bình thường.
+
+00:01:08.675 --> 00:01:14.114 line:1%
+Ức chế cạnh tranh và không cạnh tranh thuần túy làm thay đổi các tham số khác nhau.
+
+00:01:14.114 --> 00:01:17.715 line:1%
+Không thể chỉ dựa vào vị trí vẽ chất ức chế.
+
+00:01:18.450 --> 00:01:23.539 line:1%
+Xanh lam là bình thường, cam là cạnh tranh, xanh lá là không cạnh tranh thuần túy.
+
+00:01:23.539 --> 00:01:27.276 line:1%
+Đường cam cần nhiều cơ chất hơn để đạt cùng tốc độ.
+
+00:01:27.276 --> 00:01:30.467 line:1%
+Đường xanh lá có tốc độ tối đa thấp hơn.
+
+00:01:31.700 --> 00:01:37.431 line:1%
+Trong một mô hình đơn giản, Km biểu kiến tăng nhưng Vmax không đổi.
+
+00:01:37.431 --> 00:01:41.791 line:1%
+Số liệu này phù hợp hơn với kiểu ức chế nào?
+
+00:01:42.533 --> 00:01:48.352 line:1%
+Trong ức chế cạnh tranh thuận nghịch, cơ chất và chất ức chế không thể cùng gắn vào enzym.
+
+00:01:48.352 --> 00:01:52.677 line:1%
+Tăng cơ chất làm giảm tác động tương đối của chất ức chế.
+
+00:01:52.677 --> 00:01:56.750 line:1%
+Tốc độ tiến gần Vmax cũ khi nồng độ cơ chất rất cao.

@@ -3,34 +3,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>W07｜酵素速率與抑制 · 中文與 Tiếng Việt</title>
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide.css?v=2">
 
 <main>
-<header><strong><b>W07</b>酵素速率與抑制</strong><nav aria-label="導讀">
+<header><strong><b>W07</b>酵素速率與抑制</strong><nav aria-label="影片分段導讀">
+<button data-page="movie" aria-current="true">影片<span lang="vi">Video</span></button>
 
-<button data-page="step0" aria-current="true">從圖讀 Km<span lang="vi">Đọc Km</span></button>
+<button data-page="step0">從圖讀 Km<span lang="vi">Đọc Km</span></button>
 <button data-page="step1" >比較抑制<span lang="vi">So sánh ức chế</span></button>
 </nav></header>
 
-<section id="step0">
+<section id="movie">
+<h1>看曲線，怎麼知道酵素有沒有被抑制？</h1><p lang="vi">Nhìn đường cong, làm sao biết enzym bị ức chế?</p>
+<video controls playsinline preload="metadata" controlslist="nofullscreen" disablepictureinpicture poster="../videos/w07-guided-poster.jpg" src="../videos/w07-guided.mp4" aria-label="第 7 週影片分段導讀">
+<track kind="subtitles" srclang="vi" label="Tiếng Việt" src="../videos/w07-guided.vi.vtt" default>
+</video>
+<div class="mobile-sub" hidden><button type="button" aria-pressed="true" aria-label="越南文字幕 · Phụ đề tiếng Việt">CC · VI</button><span lang="vi"></span></div>
+<div class="row"><div><p>影片會在約 0:41 和 1:31 暫停，請看圖作答。</p>
+<small lang="vi">Video dừng ở 0:41 và 1:31 để bạn trả lời.</small></div>
+<button data-page="step0" class="go">先看圖解 →<span lang="vi">Xem hình trước</span></button></div>
+</section>
+<section id="step0" data-stop="40.93" hidden>
 <h2>半速在哪裡？沿虛線找 Km。</h2><p lang="vi">Tìm nửa tốc độ tối đa rồi dò nét đứt để đọc Km.</p>
 <div class="graph"><svg viewBox="0 0 800 210" role="img" aria-label="最大速率 100，速率 50 時受質濃度為 2 mM"><path d="M125 12V170H748" stroke="#123a48" fill="none" stroke-width="3"/><path d="M125 20H735M125 95H278V170" stroke-dasharray="9 6" stroke="#b04b08" fill="none" stroke-width="3"/><path d="M125 170 L132.65 163 L140.3 156 L147.95 150 L155.6 145 L163.25 140 L170.9 135 L178.55 131 L186.2 127 L193.85000000000002 123 L201.5 120 L209.15 117 L216.8 114 L224.45 111 L232.10000000000002 108 L239.75 106 L247.4 103 L255.05 101 L262.70000000000005 99 L270.35 97 L278 95 L285.65 93 L293.3 91 L300.95000000000005 90 L308.6 88 L316.25 87 L323.9 85 L331.55 84 L339.20000000000005 83 L346.85 81 L354.5 80 L362.15 79 L369.8 78 L377.45000000000005 77 L385.1 76 L392.75 75 L400.40000000000003 74 L408.05 73 L415.7 72 L423.35 71 L431 70 L438.65000000000003 69 L446.3 68 L453.95 68 L461.6 67 L469.25 66 L476.90000000000003 65 L484.55 65 L492.20000000000005 64 L499.85 63 L507.5 63 L515.1500000000001 62 L522.8 62 L530.45 61 L538.1 61 L545.75 60 L553.4000000000001 59 L561.05 59 L568.7 58 L576.35 58 L584 58 L591.6500000000001 57 L599.3 57 L606.95 56 L614.6 56 L622.25 55 L629.9000000000001 55 L637.5500000000001 54 L645.2 54 L652.85 54 L660.5 53 L668.15 53 L675.8000000000001 53 L683.45 52 L691.1 52 L698.75 52 L706.4 51 L714.0500000000001 51 L721.7 51 L729.35 50 L737 50" stroke="#15736e" stroke-width="6" fill="none"/><circle cx="278" cy="95" r="8" fill="#b04b08"/><g class="txt"><text x="74" y="28">100</text><text x="74" y="102">50</text><text x="278" y="201">2</text><text x="613" y="201">[S] (mM)</text><text x="470" y="147">v = ½ Vmax</text></g></svg></div><p class="copy">縱軸是初速率 v，橫軸是受質濃度 [S]。Vmax 是 100。從 50 往右碰到曲線，再向下讀。<span lang="vi">Trục dọc là tốc độ ban đầu v, trục ngang là nồng độ cơ chất [S]. Từ 50 đi sang phải tới đường cong rồi dóng xuống.</span></p><div class="check"><p class="copy">圖中 Km 是多少？<span lang="vi">Km trong hình bằng bao nhiêu?</span></p>
 <div class="choices"><button data-right="true">2 mM<span lang="vi">[S]</span></button><button data-right="false">50<span lang="vi">v</span></button></div>
 <div class="feedback ok" hidden role="status"><p class="copy">對！Km 是達到半最大速率的受質濃度。光看 Km 不一定能判斷結合強弱。<span lang="vi">Đúng! Km là nồng độ cơ chất ở nửa Vmax. Chỉ dựa vào Km chưa chắc biết ái lực.</span></p></div>
 <div class="feedback" hidden role="status"><p class="copy">50 是速率。再沿橘色虛線往下看。<span lang="vi">50 là tốc độ. Hãy dò nét đứt xuống trục ngang.</span></p></div></div>
-<footer>
-<button data-page="step1" class="go">比較抑制 →<span lang="vi">So sánh ức chế</span></button></footer>
+<footer><button data-page="movie" class="go">繼續看影片 ▶<span lang="vi">Xem tiếp video</span></button>
+<button data-page="step1">下一題 →<span lang="vi">Câu tiếp theo</span></button></footer>
 </section>
-<section id="step1" hidden>
+<section id="step1" data-stop="90.93" hidden>
 <h2>加很多受質，還能接近原本的 Vmax 嗎？</h2><p lang="vi">Thêm nhiều cơ chất có thể đưa tốc độ về gần Vmax ban đầu không?</p>
 <div class="formula">Vmax　100 → 100　　Km　2 → 6 mM<span lang="vi">加入抑制劑前 → 後 · Trước → sau khi thêm chất ức chế</span></div><p class="copy">競爭性抑制時，受質和抑制劑搶位置。加很多受質，仍可接近原本的最大速率。純非競爭性抑制則會降低最大速率。<span lang="vi">Khi ức chế cạnh tranh, cơ chất và chất ức chế tranh vị trí. Thêm nhiều cơ chất giúp tốc độ gần Vmax cũ. Ức chế không cạnh tranh thuần túy làm Vmax giảm.</span></p><div class="check"><p class="copy">上面的數字符合哪一種抑制？<span lang="vi">Số liệu trên phù hợp với kiểu ức chế nào?</span></p>
 <div class="choices"><button data-right="false">純非競爭性<span lang="vi">Không cạnh tranh thuần túy</span></button><button data-right="true">競爭性<span lang="vi">Cạnh tranh</span></button></div>
 <div class="feedback ok" hidden role="status"><p class="copy">對！最大速率沒變，達到半速需要更多受質。<span lang="vi">Đúng! Vmax giữ nguyên, nhưng cần nhiều cơ chất hơn để đạt nửa Vmax.</span></p></div>
 <div class="feedback" hidden role="status"><p class="copy">先比較兩個 Vmax。有下降嗎？<span lang="vi">So sánh hai giá trị Vmax. Vmax có giảm không?</span></p></div></div>
 <footer><button data-page="step0" >← 上一步<span lang="vi">Quay lại</span></button>
-<button data-page="step0" >回看圖解<span lang="vi">Xem lại</span></button></footer>
+<button data-page="movie" class="go">繼續看影片 ▶<span lang="vi">Xem tiếp video</span></button></footer>
 </section>
 </main>
-<script src="player.js"></script>
+<script src="player.js?v=2"></script>
+<script src="short-captions.js"></script>
 
 </html>

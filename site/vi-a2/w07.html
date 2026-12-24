@@ -54,10 +54,10 @@
 提問:這週要學什麼?
 </aside>
 </section>
-<section id="concept-guide">
-<iframe src="../assets/video-guide/w07.html" title="酵素速率與抑制｜中越雙語圖解練習" loading="lazy"></iframe>
-<p class="guide-links"><a href="../assets/video-guide/w07.html" target="_blank" rel="noopener">另開圖解 ↗ · Mở bài học</a><a href="#" class="guide-next">下一頁 → · Tiếp</a></p>
-<aside class="notes">請學生先指圖再回答。半速在哪裡？沿虛線找 Km。 加很多受質，還能接近原本的 Vmax 嗎？ 可用越南語解釋，再用中文說一次。</aside>
+<section id="explainer-video" class="explainer-video-slide">
+<iframe src="../assets/video-guide/w07.html?v=2" title="酵素速率與抑制｜中越雙語影片分段導讀" loading="lazy"></iframe>
+<p class="guide-links"><a href="../assets/video-guide/w07.html?v=2" target="_blank" rel="noopener">導讀 ↗ · Mở bài</a><a href="../assets/videos/w07-guided.mp4" target="_blank" rel="noopener">原片 ↗ · MP4</a><a href="#" class="guide-next">下一頁 · Tiếp</a></p>
+<aside class="notes">先播放手寫短片，約 0:41 和 1:31 自動暫停。按「繼續看影片」接回原處。請學生先指圖再回答。半速在哪裡？沿虛線找 Km。 加很多受質，還能接近原本的 Vmax 嗎？ 可用越南語解釋，再用中文說一次。</aside>
 </section>
 <section>
 <div class="hd">
@@ -411,6 +411,8 @@
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
 <script>
+// Preserve bookmarks to the earlier illustrated exercises.
+if (location.hash === '#/concept-guide') history.replaceState(null, '', '#/explainer-video');
 Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, height:720, margin:0, center:false, scrollActivationWidth:null,
   transition:'slide', plugins:[RevealNotes] });
 </script>
