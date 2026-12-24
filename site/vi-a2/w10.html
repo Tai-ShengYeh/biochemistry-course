@@ -9,12 +9,7 @@
 <link rel="stylesheet" href="../assets/css/course.css?v=4">
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
-<style>
-.explainer-video-frame{position:relative;width:800px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
-.reveal .explainer-video-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;}
-.reveal .explainer-video-task{font-size:.74em;}
-.reveal .explainer-video-link{font-size:.65em;text-align:center;}
-</style>
+<link rel="stylesheet" href="../assets/video-guide/deck.css">
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -313,19 +308,16 @@
 </aside>
 </section>
 <section class="explainer-video-slide" id="explainer-video">
-<div class="hd">
-<h2>動畫複習：脂質與生物膜</h2>
-<p class="vi">Video ôn tập: Lipid và màng sinh học · 中文／Tiếng Việt</p>
-</div>
-<p class="explainer-video-task">觀看任務：哪一種運輸要用 ATP？</p>
-<div class="explainer-video-frame">
-<video controls playsinline preload="none" poster="../assets/videos/w10-membrane-explainer-poster.jpg" data-src="../assets/videos/w10-membrane-explainer.mp4" title="脂質與生物膜｜中越雙語解說動畫"></video>
-</div>
-<p class="explainer-video-link"><a href="../assets/videos/w10-membrane-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
+<iframe src="../assets/video-guide/w10.html" title="脂質與生物膜｜中越雙語影片與互動導讀" loading="lazy"></iframe>
+<p class="guide-links">
+<a href="../assets/video-guide/w10.html" target="_blank" rel="noopener">另開導讀 ↗ · Mở bài học</a>
+<a href="../assets/videos/w10-membrane-explainer.mp4" target="_blank" rel="noopener">原片 ↗ · Video gốc</a>
+</p>
 <aside class="notes">
-觀看前：請學生預測，哪一種運輸要用 ATP。
-觀看後：確認「逆梯度＋ATP＝主動運輸」，鈉鉀幫浦送出 3 Na⁺、送入 2 K⁺。
-本片 2 分 49 秒，中文旁白（AI 合成語音）＋中越雙語字幕，全部圖解為程式繪製。
+約 50 秒，請學生指圖回答「有雙鍵，尾巴就一定彎嗎？」
+約 61 秒，請學生指圖回答「細胞裡外都有水，尾巴要朝哪裡？」
+約 102 秒，請學生指圖回答「靠蛋白質過膜，一定要用 ATP 嗎？」
+原片保留中文旁白與中越字幕，互動圖解由學生按鍵操作。另開「原片」可連續觀看。
 </aside>
 </section>
 <section>
@@ -398,5 +390,6 @@ Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, he
 </script>
 <script src="../assets/animation-controls.js"></script>
 <script src="../assets/learning-lab-route.js"></script>
+<script src="../assets/video-guide/deck.js"></script>
 </body>
 </html>

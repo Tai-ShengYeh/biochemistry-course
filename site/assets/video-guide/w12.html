@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W12｜生物能量學 · 中文與 Tiếng Việt</title>
+<link rel="stylesheet" href="guide.css">
+
+<main>
+<header><strong><b>W12</b>生物能量學</strong><nav aria-label="導讀">
+<button data-page="movie" aria-current="true">影片<span lang="vi">Video</span></button>
+<button data-page="energy" >方向與速度<span lang="vi">Chiều và tốc độ</span></button>
+<button data-page="coupling" >能量耦合<span lang="vi">Ghép phản ứng</span></button>
+<button data-page="redox" >電子載體<span lang="vi">Chất mang</span></button>
+</nav></header>
+<section id="movie">
+<h1>糖放在桌上，為什麼不會立刻燒起來？</h1><p lang="vi">Vì sao đường để trên bàn không cháy ngay?</p>
+<video playsinline controls controlslist="nofullscreen" disablepictureinpicture preload="metadata" poster="../videos/w12-bioenergetics-explainer-poster.jpg" src="../videos/w12-bioenergetics-explainer.mp4"></video>
+<div class="row"><div><p>影片會暫停 3 次，讓你看圖、試一試。</p><small lang="vi">Video sẽ dừng 3 lần để bạn xem hình và làm bài.</small></div>
+<button data-page="energy" class="go">先看圖解 →<span lang="vi">Xem hình trước</span></button></div>
+</section>
+<section id="energy" data-stop="37.31" hidden>
+<h2>ΔG 小於零，為什麼還要等？</h2><p lang="vi">Vì sao ΔG âm mà phản ứng vẫn có thể chậm?</p>
+<div class="graph"><svg viewBox="0 0 810 180" role="img" aria-label="反應的最高點高於起點，終點卻低於起點"><path d="M64 84H175C252 84 258 17 359 17S451 149 600 149H750" fill="none" stroke="#18665e" stroke-width="7"/><path d="M172 84H679M353 22V84M665 90V143" stroke="#b44c04" stroke-width="3" stroke-dasharray="7 4"/><g class="txt"><text x="123" y="62">反應物</text><text x="650" y="174">產物</text><text x="263" y="120">活化能 ↑</text><text x="607" y="123">ΔG ↓</text></g></svg></div><p class="copy">先比起點和終點。終點較低，ΔG 就是負的。再看中間的高峰。反應要先跨過它，可能要等很久。<span lang="vi">Nếu điểm cuối thấp hơn điểm đầu thì ΔG âm. Phản ứng vẫn cần vượt qua rào cản năng lượng ở giữa nên có thể rất chậm.</span></p><div class="check"><p class="copy">酵素讓反應變快，改變了哪一個？<span lang="vi">Enzym làm phản ứng nhanh hơn bằng cách thay đổi gì?</span></p>
+<div class="choices"><button data-right="true">降低活化能<span lang="vi">Giảm năng lượng hoạt hóa</span></button><button data-right="false">降低 ΔG<span lang="vi">Giảm ΔG</span></button></div>
+<div class="feedback ok" hidden role="status"><p class="copy">對！酵素降低中間的高峰，起點和終點的能量差不變。<span lang="vi">Đúng! Enzym hạ đỉnh ở giữa, giữ nguyên chênh lệch giữa hai đầu.</span></p></div>
+<div class="feedback" hidden role="status"><p class="copy">再看起點和終點。酵素會把終點往下移嗎？<span lang="vi">Enzym có làm điểm cuối thấp hơn không?</span></p></div></div>
+<footer><button data-page="movie" class="go">繼續看影片 ▶<span lang="vi">Xem tiếp video</span></button>
+<button data-page="coupling" >能量耦合 →<span lang="vi">Ghép phản ứng</span></button></footer>
+</section>
+<section id="coupling" data-stop="89.22" hidden>
+<h2>一個反應需要能量，細胞怎麼幫忙？</h2><p lang="vi">Tế bào làm gì khi một phản ứng cần năng lượng?</p>
+<div class="formula">ΔG₁ = +3　　ΔG₂ = −7<span lang="vi">相同條件與單位 · Cùng điều kiện và đơn vị</span></div><p class="copy">細胞可以用同一個酵素，把 ATP 的磷酸基轉到另一個分子上，讓兩個反應連在一起。這叫耦合。<span lang="vi">Enzym có thể chuyển nhóm phosphat từ ATP sang phân tử khác, nối hai phản ứng với nhau. Đó là sự ghép cặp phản ứng.</span></p><div class="check"><p class="copy">兩個反應已經耦合，總 ΔG 是多少？<span lang="vi">Khi hai phản ứng đã ghép cặp, tổng ΔG là bao nhiêu?</span></p>
+<div class="choices"><button data-right="false">+10<span lang="vi">3 + 7</span></button><button data-right="true">−4<span lang="vi">3 + (−7)</span></button></div>
+<div class="feedback ok" hidden role="status"><p class="copy">對！總 ΔG 小於零，整體反應往前有利。只把兩種物質放在一起，未必能耦合。<span lang="vi">Đúng! Tổng ΔG âm nên chiều thuận có lợi. Chỉ trộn hai chất chưa chắc đã ghép được phản ứng.</span></p></div>
+<div class="feedback" hidden role="status"><p class="copy">請保留第二個數的負號。<span lang="vi">Hãy giữ dấu âm của số thứ hai.</span></p></div></div>
+<footer><button data-page="movie" class="go">繼續看影片 ▶<span lang="vi">Xem tiếp video</span></button>
+<button data-page="redox" >電子載體 →<span lang="vi">Chất mang</span></button></footer>
+</section>
+<section id="redox" data-stop="113.06" hidden>
+<h2>NAD⁺ 和 NADH 是什麼關係？</h2><p lang="vi">NAD⁺ và NADH liên hệ với nhau thế nào?</p>
+<div class="formula">NAD⁺ + 2 e⁻ + H⁺ → <em>NADH</em></div><p class="copy">NAD⁺ 能接電子。它接了兩個電子和一個 H⁺，就變成 NADH。NADH 也能把電子交出去，再變回 NAD⁺。<span lang="vi">NAD⁺ nhận hai electron và một H⁺ để tạo NADH. NADH có thể nhường electron và trở lại thành NAD⁺.</span></p><div class="check"><p class="copy">NAD⁺ 接到電子，發生什麼事？<span lang="vi">Điều gì xảy ra khi NAD⁺ nhận electron?</span></p>
+<div class="choices"><button data-right="true">還原<span lang="vi">Bị khử</span></button><button data-right="false">氧化<span lang="vi">Bị oxy hóa</span></button></div>
+<div class="feedback ok" hidden role="status"><p class="copy">得到電子叫還原。下一週看糖解時，記得找誰把電子交給 NAD⁺。<span lang="vi">Nhận electron là bị khử. Tuần sau hãy tìm chất nhường electron cho NAD⁺ trong đường phân.</span></p></div>
+<div class="feedback" hidden role="status"><p class="copy">氧化是失去電子。看箭頭左邊是誰收到電子。<span lang="vi">Oxy hóa là mất electron. Hãy xem chất nào nhận electron.</span></p></div></div>
+<footer><button data-page="movie" class="go">繼續看影片 ▶<span lang="vi">Xem tiếp video</span></button>
+<button data-page="energy" >回看圖解<span lang="vi">Xem lại</span></button></footer>
+</section>
+</main>
+<script src="player.js"></script>
+
+</html>

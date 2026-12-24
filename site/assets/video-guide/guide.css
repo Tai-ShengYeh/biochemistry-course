@@ -93,3 +93,6 @@ button.go:disabled{background:#e4eeec;color:#4c6469}
   section[id^=step] .formula{padding:8px 4px;margin:7px 0}
 }
 @media(max-width:365px){nav:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px) and (max-height:720px) {
+  section:has(.check) .graph svg{max-height:145px}
+}

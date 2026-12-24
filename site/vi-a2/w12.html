@@ -10,12 +10,7 @@
 <link rel="stylesheet" href="../assets/css/animations.css">
 <link rel="stylesheet" href="../assets/learning-lab-route.css">
 <link rel="stylesheet" href="../assets/class-deck.css?v=2">
-<style>
-.explainer-video-frame{position:relative;width:800px;max-width:100%;aspect-ratio:16/9;margin:.25em auto;background:#000;border-radius:8px;overflow:hidden;}
-.reveal .explainer-video-frame video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;}
-.reveal .explainer-video-task{font-size:.74em;}
-.reveal .explainer-video-link{font-size:.65em;text-align:center;}
-</style>
+<link rel="stylesheet" href="../assets/video-guide/deck.css">
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -59,21 +54,16 @@
 </aside>
 </section>
 <section class="explainer-video-slide" id="explainer-video">
-<div class="hd">
-<h2>看動畫：ΔG 與 ATP</h2>
-<p class="vi">Video ôn tập: ΔG và ATP · 中文／Tiếng Việt</p>
-</div>
-<p class="explainer-video-task">觀看任務：看到「考考你」，先自己回答，再聽答案。<span class="vi"> Khi thấy「考考你」: tự trả lời trước, rồi nghe đáp án.</span></p>
-<div class="explainer-video-frame">
-<video controls playsinline preload="none" poster="../assets/videos/w12-bioenergetics-explainer-poster.jpg" data-src="../assets/videos/w12-bioenergetics-explainer.mp4" title="生物能量學 ΔG 與 ATP｜中越雙語解說動畫"></video>
-</div>
-<p class="explainer-video-link"><a href="../assets/videos/w12-bioenergetics-explainer.mp4" target="_blank" rel="noopener noreferrer">另開影片 ↗ · Mở video</a></p>
+<iframe src="../assets/video-guide/w12.html" title="生物能量學｜中越雙語影片與互動導讀" loading="lazy"></iframe>
+<p class="guide-links">
+<a href="../assets/video-guide/w12.html" target="_blank" rel="noopener">另開導讀 ↗ · Mở bài học</a>
+<a href="../assets/videos/w12-bioenergetics-explainer.mp4" target="_blank" rel="noopener">原片 ↗ · Video gốc</a>
+</p>
 <aside class="notes">
-這是複習，不是預測：內容前面都教過。
-觀看中：片尾出現「考考你」時按暫停，兩題都讓學生先舉手表決（對／錯），再播答案。
-觀看後：請一位學生用一句話說出「ΔG 決定什麼？活化能決定什麼？」
-老師確認「ΔG 決定會不會、活化能決定多快」，以及耦合要真正連在一起（+3、−7、−4 為假設值）。
-本片 2 分 31 秒，中文旁白（AI 合成語音，ΔG 念 Delta G）＋中越雙語字幕，全部圖解為程式繪製。
+約 37 秒，請學生指圖回答「ΔG 小於零，為什麼還要等？」
+約 89 秒，請學生指圖回答「一個反應需要能量，細胞怎麼幫忙？」
+約 113 秒，請學生指圖回答「NAD⁺ 和 NADH 是什麼關係？」
+原片保留中文旁白與中越字幕，互動圖解由學生按鍵操作。另開「原片」可連續觀看。
 </aside>
 </section>
 <section>
@@ -438,5 +428,6 @@ Reveal.initialize({ hash:true, display:'flex', slideNumber:'c/t', width:1280, he
 </script>
 <script src="../assets/animation-controls.js"></script>
 <script src="../assets/learning-lab-route.js"></script>
+<script src="../assets/video-guide/deck.js"></script>
 </body>
 </html>
