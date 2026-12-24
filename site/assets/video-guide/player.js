@@ -3,11 +3,11 @@ const $ = selector => document.querySelector(selector);
 const video = $('video');
 const stops = [...document.querySelectorAll('section[data-stop]')];
 const seen = new Set();
-let active = 'movie';
+let active = video ? 'movie' : $('section').id;
 
 function show(id) {
   active = id;
-  if (id !== 'movie') video.pause();
+  if (id !== 'movie') video?.pause();
   document.querySelectorAll('section').forEach(el => el.hidden = el.id !== id);
   document.querySelectorAll('nav button').forEach(el => {
     el.setAttribute('aria-current', String(el.dataset.page === id));
@@ -32,7 +32,7 @@ function checkTime() {
     break;
   }
 }
-video.addEventListener('seeked', () => {
+video?.addEventListener('seeked', () => {
   for (const step of stops) {
     const delta = video.currentTime - Number(step.dataset.stop);
     if (delta < -.5) seen.delete(step);
@@ -40,19 +40,19 @@ video.addEventListener('seeked', () => {
   }
   checkTime();
 });
-video.addEventListener('timeupdate', checkTime);
-video.addEventListener('play', () => {
+video?.addEventListener('timeupdate', checkTime);
+video?.addEventListener('play', () => {
   if (active !== 'movie') video.pause();
 });
-video.addEventListener('ended', () => seen.clear());
+video?.addEventListener('ended', () => seen.clear());
 document.querySelectorAll('[data-page]').forEach(button => {
   button.onclick = () => show(button.dataset.page);
 });
 
 // Match the course's keyboard controls even while the frame has focus.
-if (window.parent !== window) {
+if (window.parent !== window && !location.pathname.endsWith('/w09.html')) {
   window.addEventListener('message', event => {
-    if (event.source === parent && event.origin === location.origin && event.data === 'guide-pause') video.pause();
+    if (event.source === parent && event.origin === location.origin && event.data === 'guide-pause') video?.pause();
   });
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;

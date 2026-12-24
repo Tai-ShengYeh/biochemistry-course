@@ -1,5 +1,7 @@
 (() => {
-  const slide = document.getElementById('explainer-video');
+  const slide = document.querySelector('#explainer-video, #concept-guide');
+  const next = slide.querySelector('.guide-next');
+  if (next) next.onclick = event => {event.preventDefault(); Reveal.next();};
   const guide = slide.querySelector('iframe');
   Reveal.on('slidechanged', ({previousSlide}) => {
     if (previousSlide === slide) {
