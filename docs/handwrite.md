@@ -16,6 +16,12 @@ python -X utf8 tools/integrate_handwrite.py --source-root <三包教材的上層
 
 來源目錄應包含 `biochemistry-w01-w02`、`biochemistry-w03-w08` 及 `biochemistry-w10-w17`。工具以已完成的 `course-manifest.json`、`layout.json` 檢查音訊數量，複製公開播放檔案並加入入口。若重跑原互動實驗的 build/embed 或其他網站輸出工具，請最後再跑本工具。
 
+播放頁的紙張和播放鍵要同時留在一個畫面內，由 `tools/fit_handwrite_player.py` 處理，上面的整合工具會自動套用到每一章，重跑不會改回去。單獨執行：
+
+```powershell
+python -X utf8 tools/fit_handwrite_player.py "site/handwrite/*/player.html"
+```
+
 整合驗收：
 
 ```powershell
