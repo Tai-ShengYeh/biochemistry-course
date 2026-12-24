@@ -50,7 +50,7 @@ document.querySelectorAll('[data-page]').forEach(button => {
 });
 
 // Match the course's keyboard controls even while the frame has focus.
-if (window.parent !== window && !location.pathname.endsWith('/w09.html')) {
+if (window.parent !== window && !document.body.hasAttribute('data-review')) {
   window.addEventListener('message', event => {
     if (event.source === parent && event.origin === location.origin && event.data === 'guide-pause') video?.pause();
   });
